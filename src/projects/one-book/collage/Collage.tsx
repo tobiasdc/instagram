@@ -19,7 +19,7 @@ export const COLLAGE_TOTAL = TOTAL;
 export const MIX_SRC = "one-book/collage/mix.mp3";
 
 /** Safe box for Instagram's UI (style/04): nothing that matters above y 215, below 1290, right of 950. Captions live at 1330. */
-const SX = 70;
+export const SX = 70;
 
 /** Put a group of absolutely placed pieces into the safe box without redrawing them. */
 const Fit: React.FC<{ tx?: number; ty?: number; s?: number; children: React.ReactNode }> = ({ tx = 0, ty = 0, s = 1, children }) => (
@@ -27,17 +27,17 @@ const Fit: React.FC<{ tx?: number; ty?: number; s?: number; children: React.Reac
 );
 
 /** A centred line of type inside a piece of paper. */
-const Label: React.FC<{ size: number; color: string; align?: "center" | "left"; pad?: number; children: React.ReactNode }> = ({ size, color, align = "center", pad = 0, children }) => (
+export const Label: React.FC<{ size: number; color: string; align?: "center" | "left"; pad?: number; children: React.ReactNode }> = ({ size, color, align = "center", pad = 0, children }) => (
   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: align === "center" ? "center" : "flex-start", paddingLeft: pad, fontFamily: fonts.sans, fontWeight: KRAFTIG,
     fontSize: size, letterSpacing: "-0.02em", color, whiteSpace: "nowrap" }}>{children}</div>
 );
 
-const NO_SLIDE = { x: 0, y: 0, r: 0 };
+export const NO_SLIDE = { x: 0, y: 0, r: 0 };
 
 /* ---------------- 1. The hook (frame 0) and the loop: olive, red, cream (reference 1) ---------------- */
 
 /** The first frame and the last frame are the same picture, so the reel loops. `t` is the frame the picture is set down. */
-const Hero: React.FC<{ t?: number; tokyo?: number }> = ({ t = 0, tokyo }) => {
+export const Hero: React.FC<{ t?: number; tokyo?: number }> = ({ t = 0, tokyo }) => {
   const P = PAL.A, k = 780 / 900, SRC = "store/storefront-halftone.png";
   // the storefront photograph, cut into strips and set slightly out of register
   const strips: [number, number, number, number, number, string, number][] = [
@@ -156,7 +156,7 @@ const Problem: React.FC<{ b: Beat }> = ({ b }) => {
 
 /* ---------------- 4. The usual fix: more titles, more shelves, more stuff at the till. Blue, orange, teal (reference 4) ---------------- */
 
-type Spine = { x: number; y: number; w: number; h: number; c: string; band: string; lean: number; label: boolean; row: number };
+export type Spine = { x: number; y: number; w: number; h: number; c: string; band: string; lean: number; label: boolean; row: number };
 const makeShelf = (): Spine[] => {
   const D = PAL.D, cols = [D.orange, D.teal, D.navy, D.cream, D.sky, "#4A90D9", D.deep, "#8BBBE8"], bands = [D.cream, D.navy, D.yellow, D.orange];
   const out: Spine[] = [];
@@ -172,8 +172,8 @@ const makeShelf = (): Spine[] => {
   }
   return out;
 };
-const SHELF = makeShelf();
-const UsualFix: React.FC<{ b: Beat }> = ({ b }) => {
+export const SHELF = makeShelf();
+export const UsualFix: React.FC<{ b: Beat }> = ({ b }) => {
   const P = PAL.D;
   const t1 = wf(b, "More"), t2 = wf(b, "more", 1), t3 = wf(b, "more", 2);
   const n0 = SHELF.filter((q) => q.row === 0).length;
@@ -219,7 +219,7 @@ function dotsBg(a: string, c: string) { return `radial-gradient(${c} 30%, transp
 
 /* ---------------- 5. The jam study: 100 shoppers per panel. Olive, red, cream (reference 1) ---------------- */
 
-const Jar: React.FC<{ x: number; y: number; w: number; h: number; c: string; at: number; seed: number; lid: string; label: string }> = ({ x, y, w, h, c, at, seed, lid, label }) => (
+export const Jar: React.FC<{ x: number; y: number; w: number; h: number; c: string; at: number; seed: number; lid: string; label: string }> = ({ x, y, w, h, c, at, seed, lid, label }) => (
   <Cut x={x} y={y} w={w} h={h} color={c} at={at} seed={seed} rough={false} round={`${w * 0.14}px ${w * 0.14}px ${w * 0.2}px ${w * 0.2}px`} from={{ x: 0, y: -50, r: 0 }}>
     <div style={{ position: "absolute", left: w * 0.06, right: w * 0.06, top: 0, height: h * 0.2, background: lid }} />
     <div style={{ position: "absolute", left: w * 0.2, right: w * 0.2, top: h * 0.45, height: h * 0.3, background: label }} />
@@ -227,7 +227,7 @@ const Jar: React.FC<{ x: number; y: number; w: number; h: number; c: string; at:
 );
 
 /** 100 shoppers, ten by ten. `lit` of them bought a jar. Same size grid in both panels, so a tenfold jump looks like a tenfold jump. */
-const Crowd: React.FC<{ x: number; y: number; lit: number; at: number; litAt: number; seed: number; on: string; off: string }> = ({ x, y, lit, at, litAt, seed, on, off }) => {
+export const Crowd: React.FC<{ x: number; y: number; lit: number; at: number; litAt: number; seed: number; on: string; off: string }> = ({ x, y, lit, at, litAt, seed, on, off }) => {
   const f = useCurrentFrame();
   const order = React.useMemo(() => Array.from({ length: 100 }, (_, i) => i).sort((a, b) => rand(seed + a) - rand(seed + b)), [seed]);
   const rank = (i: number) => order.indexOf(i);
@@ -359,9 +359,12 @@ const Morioka: React.FC<{ b: Beat }> = ({ b }) => {
 
 /* ---------------- 8. The room changes: deep green, orange, mustard, cream (reference 2) ---------------- */
 
-const Room: React.FC<{ b: Beat }> = ({ b }) => {
+export type RoomCues = { rb: number; s1: number; s2: number; s3: number; bk: number; ceramics: number; talking: number; whoever: number; walks: number };
+export const Room: React.FC<{ b: Beat; cues?: Partial<RoomCues> }> = ({ b, cues }) => {
   const P = PAL.B;
-  const rb = wf(b, "rebuilds"), s1 = wf(b, "cookbook") - 8, s2 = wf(b, "photo") - 8, s3 = wf(b, "Sometimes") - 4, bk = wf(b, "book");
+  const q: RoomCues = { rb: wf(b, "rebuilds"), s1: wf(b, "cookbook") - 8, s2: wf(b, "photo") - 8, s3: wf(b, "Sometimes") - 4, bk: wf(b, "book"),
+    ceramics: wf(b, "ceramics"), talking: wf(b, "talking"), whoever: wf(b, "whoever"), walks: wf(b, "walks"), ...cues };
+  const { rb, s1, s2, s3, bk } = q;
   const X = 90, Y = 250, RW = 840, RH = 960;
   const Plinth: React.FC<{ x: number; y: number; at: number; c: string; spine?: string; rotate?: number }> = ({ x, y, at, c, spine = "#C8570F", rotate = 0 }) => (
     <>
@@ -397,7 +400,7 @@ const Room: React.FC<{ b: Beat }> = ({ b }) => {
       <Show from={s1} to={s2}>
         <Cut x={X + 150} y={Y + 400} w={540} h={160} tex="orange" at={s1 + 2} seed={51} />
         {([[210, 456, 50, P.cream], [300, 486, 38, P.mustard], [390, 452, 48, P.ink], [480, 490, 36, P.cream], [570, 456, 50, P.mustard], [650, 486, 34, P.ink]] as [number, number, number, string][]).map(([x, y, r, c], i) => (
-          <Dot key={i} x={X + x} y={Y + y + 20} r={r} color={c} at={wf(b, "ceramics") - 8 + i * 3} seed={60 + i} />))}
+          <Dot key={i} x={X + x} y={Y + y + 20} r={r} color={c} at={q.ceramics - 8 + i * 3} seed={60 + i} />))}
         <Plinth x={X + 295} y={Y + 640} at={s1 + 22} c={P.mustard} spine="#A8730C" />
         {week("Week 12 · Cookbook", s1 + 4, 72)}
       </Show>
@@ -416,9 +419,9 @@ const Room: React.FC<{ b: Beat }> = ({ b }) => {
         <Book x={X + 280} y={Y + 394} w={74} h={104} at={s3 + 10} seed={96} rotate={-6} label="" />
         <Dot x={X + 500} y={Y + 450} r={24} color={P.cream} at={s3 + 12} seed={97} />
         <Person x={X + 420} y={Y + 560} s={1.3} head={P.cream} body={P.orange} tex="orange" at={s3 + 6} seed={92} />
-        <Person x={X + 150} y={Y + 690} s={1.1} head={P.cream} body={P.mustard} at={wf(b, "talking") + 2} seed={93} rotate={-12} />
-        <Person x={X + 640} y={Y + 720} s={1.1} head={P.cream} body={P.leaf} at={wf(b, "whoever") + 2} seed={94} rotate={10} />
-        <Person x={X + 440} y={Y + 830} s={1} head={P.cream} body={P.cream} at={wf(b, "walks") + 2} seed={95} />
+        <Person x={X + 150} y={Y + 690} s={1.1} head={P.cream} body={P.mustard} at={q.talking + 2} seed={93} rotate={-12} />
+        <Person x={X + 640} y={Y + 720} s={1.1} head={P.cream} body={P.leaf} at={q.whoever + 2} seed={94} rotate={10} />
+        <Person x={X + 440} y={Y + 830} s={1} head={P.cream} body={P.cream} at={q.walks + 2} seed={95} />
         {week("Week 14 · The author", s3 + 4, 74)}
       </Show>
     </Push>
@@ -502,7 +505,7 @@ const Point: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- 11. The turn: blue, one yellow book, a paper window closes on it ---------------- */
 
 const CW = 280, CH = 245, GAP = 14, X0 = 76, Y0 = 240;
-const Turn: React.FC<{ b: Beat }> = ({ b }) => {
+export const Turn: React.FC<{ b: Beat }> = ({ b }) => {
   const P = PAL.D, one = wf(b, "only"), camTo = wf(b, "10") - 3;
   const cx = X0 + CW + GAP + CW / 2, cy = Y0 + 2 * (CH + GAP) + CH / 2;
   const ww = useKeys([[0, 1700], [one, 1700], [one + 6, 980], [one + 12, 560], [one + 18, 390]]);
@@ -550,7 +553,7 @@ const Turn: React.FC<{ b: Beat }> = ({ b }) => {
       <Tag x={560} y={1215} bg={P.cream} ink={P.ink} size={46} at={wf(b, "10")} seed={13} rotate={-1}>10,000 books</Tag>
       <Line d={loopPath(cx, cy, 170, 150, 4)} color={P.orange} width={10} at={one + 20} dur={14} seed={14} />
       {/* "So here's the thing, you can't build a room around" is Tobias on camera; the shelf is already built under him */}
-      <Sequence from={0} durationInFrames={camTo}><Cam b={b} paper={P.cream} seed={4} /></Sequence>
+      {(b as OBeat).cam && <Sequence from={0} durationInFrames={camTo}><Cam b={b} paper={P.cream} seed={4} /></Sequence>}
     </Push>
   );
 };
@@ -586,7 +589,7 @@ const SCENES: Record<string, React.FC<{ b: Beat }>> = {
 };
 
 /** The paper each scene's subtitle slips are cut from: the scene's own palette (one in four words in its accent). */
-const SUB_PAL: Record<string, SubPal> = {
+export const SUB_PAL: Record<string, SubPal> = {
   A: { paper: PAL.A.cream, ink: PAL.A.ink, alt: PAL.A.red, altInk: PAL.A.cream },
   B: { paper: PAL.B.cream, ink: PAL.B.ink, alt: PAL.B.mustard, altInk: PAL.B.ink },
   C: { paper: PAL.C.cream, ink: PAL.C.ink, alt: PAL.C.ink, altInk: PAL.C.cream },

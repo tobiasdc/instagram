@@ -61,7 +61,7 @@ const OPEN = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "and", "bu
 const open = (w: string) => OPEN.has(norm(w));
 /** a new line likes to start on one of these */
 const STARTS = new Set(["in", "of", "to", "at", "on", "with", "for", "around", "by", "from", "because", "and", "but", "that", "which", "when", "if"]);
-const chunkBeat = (b: Beat): Chunk[] => {
+export const chunkBeat = (b: Beat): Chunk[] => {
   // units: a sentence, or a clause that ends on a comma or on a breath (16 frames between two word starts)
   const units: number[][] = [];
   let cur: number[] = [];

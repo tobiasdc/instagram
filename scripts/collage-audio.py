@@ -258,16 +258,17 @@ def main():
     v_i, _, v_tp = measure(voice)
     print(f"voice  I {v_i:.1f} LUFS  TP {v_tp:.1f}")
 
-    # Virgil's clip, matched to the voice
-    c = plan["clip"]
-    clip = read_audio(os.path.join(REPO, "public/one-book/assets/virgil-clip.mp4"), ss=c["src"] / fps, t=c["dur"] / fps)
-    clip = filt(clip, "highpass=f=110,acompressor=threshold=0.09:ratio=3:attack=12:release=160")
-    c_i, _, _ = measure(clip)
-    clip *= db(v_i + 1.0 - c_i)
-    print(f"clip   I {c_i:.1f} LUFS -> {v_i + 1.0:.1f}")
-    d = int(c["dst"] / fps * SR); k = int(0.01 * SR)
-    clip[:k] *= np.linspace(0, 1, k); clip[-k:] *= np.linspace(1, 0, k)
-    voice[d:d + len(clip)] += clip[: N - d]
+    # Virgil's clip, matched to the voice (a plan without a clip, like the second version's, has none)
+    c = plan.get("clip")
+    if c:
+        clip = read_audio(os.path.join(REPO, "public/one-book/assets/virgil-clip.mp4"), ss=c["src"] / fps, t=c["dur"] / fps)
+        clip = filt(clip, "highpass=f=110,acompressor=threshold=0.09:ratio=3:attack=12:release=160")
+        c_i, _, _ = measure(clip)
+        clip *= db(v_i + 1.0 - c_i)
+        print(f"clip   I {c_i:.1f} LUFS -> {v_i + 1.0:.1f}")
+        d = int(c["dst"] / fps * SR); k = int(0.01 * SR)
+        clip[:k] *= np.linspace(0, 1, k); clip[-k:] *= np.linspace(1, 0, k)
+        voice[d:d + len(clip)] += clip[: N - d]
 
     # the bed: dry pad and notes plus the room, 22 dB under the voice, up 4 dB in pauses and the last 1.5 s, down 6 dB under Virgil
     dry = bed(total_s)
@@ -284,8 +285,9 @@ def main():
         cur += (g - cur) * (1 - np.exp(-0.02 / tau)); env[i] = cur
     env_s = np.interp(np.arange(N), np.arange(len(env)) * w, env)
     env_s += 4.0 * np.clip((np.arange(N) / SR - (total_s - 1.5)) / 0.5, 0, 1)
-    v0, v1 = d, d + len(clip)
-    env_s[v0:v1] -= 6.0 * np.clip(np.minimum((np.arange(v0, v1) - v0) / (0.4 * SR), (v1 - np.arange(v0, v1)) / (0.4 * SR)), 0, 1)
+    if c:
+        v0, v1 = d, d + len(clip)
+        env_s[v0:v1] -= 6.0 * np.clip(np.minimum((np.arange(v0, v1) - v0) / (0.4 * SR), (v1 - np.arange(v0, v1)) / (0.4 * SR)), 0, 1)
     music *= db(env_s)[:, None]
 
     # paper sounds, on the frame, in the same room
@@ -319,7 +321,8 @@ def main():
           f":measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
     wav = os.path.join(OUT, "collage-mix.wav")
     ff(base + ["-af", ln + ",alimiter=limit=0.84:level=false", "-ar", str(SR), "-c:a", "pcm_s16le", wav])
-    mp3 = os.path.join(REPO, "public/one-book/collage/mix.mp3")
+    mp3 = os.path.join(REPO, plan.get("out", "public/one-book/collage/mix.mp3"))
+    os.makedirs(os.path.dirname(mp3), exist_ok=True)
     ff(["-i", wav, "-c:a", "libmp3lame", "-b:a", "256k", "-ar", str(SR), mp3])
 
     chk = read_audio(mp3, ch=2)                                           # what Remotion will actually play
