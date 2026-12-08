@@ -6,7 +6,8 @@
     python3 -I scripts/collage-audio.py out/cues.json
 
 Serene, easy, natural, pure (D-234; it replaced the bouncy marimba-and-pops mix of D-232):
-  voice    Kokoro's voice-over (public/one-book/vo/vo.wav), cut around Virgil's clip, whose own sound plays in the gap. Dry.
+  voice    Tobias's own voice-over (public/one-book/own/voice-own.flac, from scripts/own-voice.py), silent in Virgil's gap, where the
+           clip's own sound plays. Dry. (Kokoro's vo.wav is still supported: plan without voiceFile.)
   bed      a slow pad of soft sine tones (C maj9, Am9, F, G sus2, eight seconds each, 2 s bloom and 3 s release) and, now and
            then, a single felt-mallet marimba note that rings for seconds. No rhythm, no bass line, no ticks. Everything sits
            in one warm room (a synthetic reverb), 22 dB under the voice, up 4 dB in the pauses and in the last 1.5 s.
@@ -240,8 +241,9 @@ def main():
     total_s = plan["total"] / fps
     N = int(round(total_s * SR))
 
-    # voice: Kokoro around Virgil's clip
-    vo = read_audio(os.path.join(REPO, "public/one-book/vo/vo.wav"))
+    # voice: Tobias's own, already cut and placed on the reel's timeline (scripts/own-voice.py), or Kokoro's around Virgil's clip
+    own = plan.get("voiceFile")
+    vo = read_audio(os.path.join(REPO, own or "public/one-book/vo/vo.wav"))
     voice = np.zeros(N, dtype=np.float32)
     for seg in plan["voice"]:
         a = int(seg["src"] / fps * SR); z = min(int(seg["end"] / fps * SR), len(vo)); d = int(seg["dst"] / fps * SR)
@@ -250,7 +252,8 @@ def main():
         part[:k] *= np.linspace(0, 1, k); part[-k:] *= np.linspace(1, 0, k)
         part = part[: max(0, N - d)]
         voice[d:d + len(part)] = part
-    voice = filt(voice, "highpass=f=75,acompressor=threshold=0.09:ratio=3:attack=12:release=160:makeup=2.2")
+    # his voice is already levelled and compressed (own-voice.py): only a light second stage; Kokoro needs the full one
+    voice = filt(voice, "highpass=f=75,acompressor=threshold=0.14:ratio=1.8:attack=15:release=200:makeup=1.5" if own else "highpass=f=75,acompressor=threshold=0.09:ratio=3:attack=12:release=160:makeup=2.2")
     voice *= db(-6 - 20 * np.log10(np.abs(voice).max() + 1e-9))           # voice peaks about -6 dBFS (style/09)
     v_i, _, v_tp = measure(voice)
     print(f"voice  I {v_i:.1f} LUFS  TP {v_tp:.1f}")

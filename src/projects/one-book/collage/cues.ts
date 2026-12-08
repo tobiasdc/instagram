@@ -4,7 +4,7 @@
 //   npx esbuild src/projects/one-book/collage/cues.ts --bundle --platform=node --format=cjs --outfile=out/cues.cjs
 //   node -e "process.stdout.write(JSON.stringify(require('./out/cues.cjs').AUDIO_PLAN))" > out/cues.json
 //   python3 -I scripts/collage-audio.py out/cues.json
-import { TL, TOTAL, FPS, tl, wf, V_FROM, V_INTRO, V_CLIP, orig, clipFrame } from "./timeline";
+import { TL, TOTAL, FPS, tl, wf, V_FROM, V_CLIP, V_INTRO, clipFrame } from "./timeline";
 
 export type Kind = "place" | "set" | "slide" | "rustle" | "air" | "draw" | "chime";
 export type Cue = { f: number; k: Kind; g: number; p: number };
@@ -51,10 +51,6 @@ add(j("24", 0, -4), "slide", -3); add(j("24", 0, -2), "place", -2); add(j("24", 
 add(j("3"), "set", -5); add(j("3", 0, 4), "chime", 0, 1);
 add(j("6", 0, -2), "place", -2); add(j("6"), "rustle", -2); add(j("6", 0, 2), "rustle", -4);
 add(j("30"), "set", -5); add(j("30", 0, 2), "chime", 1, 2);
-
-// 6 empty-handed
-add(at("asterisk", "bookstore"), "place", -2); add(at("asterisk", "empty"), "slide"); add(at("asterisk", "empty", 0, 1), "slide", -3);
-add(at("asterisk", "empty", 0, 5), "set", -5);
 
 // 7 Morioka
 const m = (k: string, n = 0, off = 0) => at("morioka", k, n, off);
@@ -105,11 +101,9 @@ cues.sort((a, b) => a.f - b.f);
 export const AUDIO_PLAN = {
   fps: FPS,
   total: TOTAL,
-  /** Kokoro's voice-over (24 kHz) is cut around Virgil's clip: [from frame in the voice file, to frame, placed at frame] */
-  voice: [
-    { src: 0, end: tl("virgil").from + V_INTRO, dst: 0 },
-    { src: orig.from + orig.dur, end: 1e9, dst: tl("virgil").from + V_INTRO + V_CLIP },
-  ],
+  /** Tobias's own voice-over, already cut and placed on the reel's timeline by scripts/own-voice.py (silent in Virgil's gap) */
+  voiceFile: "public/one-book/own/voice-own.flac",
+  voice: [{ src: 0, end: 1e9, dst: 0 }],
   clip: { src: V_FROM, dur: V_CLIP, dst: tl("virgil").from + V_INTRO },
   /** the last second and a half rises (style/09) */
   endFrame: TOTAL,

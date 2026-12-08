@@ -404,6 +404,31 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: The full MP4 is rendered again now (this reverses D-233 for the MP4 only; stills stay the review method). A first run at concurrency 4 crashed the browser at frame 704 (the jam scene, many filtered layers), so the render runs at concurrency 2.
 - **Status**: active
 
+### D-237 · Collage: Tobias's own voice is the voice-over
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("use my recording ... put in the video also my videos"), Claude
+- **Decision**: The Collage cut no longer uses Kokoro. The voice-over is Tobias's phone recording (Instagram Edits prompter, about 10 minutes, many takes of the script, on camera). The first take (raw 0 to 19.8 s, "not good" per Tobias) is skipped. `scripts/own-voice.py` cuts the best phrases out of the later takes and builds `public/one-book/own/voice-own.flac` plus `src/projects/one-book/own/timing-own.ts`, which replaces the Kokoro timing for this cut only. The Kokoro files stay in the repo for the other cuts. The 700 MB recording stays out of the repo; it is rebuilt with `python3 -I scripts/own-voice.py <recording.mp4> <workdir>`.
+- **Status**: active
+
+### D-238 · Own voice: enhancement chain and mastering
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("make my voice sound good as a voiceover"), Claude
+- **Decision**: iPhone, storage room. The phone already gates most of the room (floor between -45 and -80 dBFS), so the clean-up is light on purpose, a heavy denoiser would make him sound underwater. Chain on the whole recording: high-pass 70 Hz, RNNoise (`arnndn`, mix 0.8), cuts at 280 and 520 Hz for boxiness and the small-room hum, boosts at 3.2 and 5.4 kHz for presence, +2 dB shelf at 8.5 kHz, compressor 2.5:1, limiter. Then every phrase is levelled to -23 dBFS speech RMS (at most 6 dB of movement), 8 ms fades at every cut. `collage-audio.py` adds a lighter second compression for his voice and the same serene bed as D-234. Measured on `mix.mp3`: -14.0 LUFS integrated, -1.5 dBTP, LRA 2.3 LU, 108.1 s. Claude cannot listen: the quality is measured and transcribed back (the assembled voice-over reads correctly through Whisper), not heard. Tobias is the ear.
+- **Status**: active, awaiting Tobias's listen
+
+### D-239 · Own voice: which takes, and how they are cut
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("best sounding, best looking, punchiest ... filler words help me being natural ... I talk a little slower with small breaks, I think that's fine"), Claude
+- **Decision**: Phrase-level picks, not whole takes. Whisper's word times drift up to half a second over a long file, so every cut is placed on energy (speech islands above -52 dBFS) and each island is transcribed alone. His wording stays where it is natural ("there's like photos on the wall", "the less likely they are willing to buy", "Researchers put a jam table in a supermarket"). Pauses are rebuilt and tightened (sentence 0.45 to 0.55 s, clause 0.3 to 0.4 s, inside a phrase 0.15 to 0.25 s, where the recording has 0.6 to 1.3 s of hesitation) but never removed, because he said the slower pace with small breaths is fine. Two fixes: "In 2015, he opened a shop in Ginza," is spliced to "in a small building from 1929." because in the take he said 1921; "So Yoshiyuki Morioka went the other way." and "Virgil Abloh once said it like this." are the cleanest reads of those lines. The asterisk beat is dropped: no take has "Anyone who has walked out of a bookstore empty-handed knows the feeling". Result: 108.1 s (the Kokoro cut was 92.1 s). "Half the design world's Tokyo itinerary" keeps the script wording; his "top of every designer's itinerary" variant is not used.
+- **Status**: active, see O-015 to O-017
+
+### D-240 · Own voice: Tobias on camera
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("put in the video also my videos ... for example at the start"), Claude
+- **Decision**: Three shots, cut from the same takes as the audio so the lips match: the hook ("This bookstore in Tokyo only sells one book." until "one book", then the Hero lands), the line before Virgil's clip ("Virgil Abloh once said it like this."), and the turn ("So here's the thing, you can't build a room around 10,000 books," until the shelf takes over). Each shot is a full 9:16 frame inset on the scene's cream paper (20 px border, scissor edge), muted (the voice is the mix), 24 fps, 1080x1920, so it sits in the collage and not on top of it. Clips live in `public/one-book/own/cam-*.mp4`.
+- **Status**: active
+
+### D-241 · Collage: subtitles follow his words
+- **Date**: 2026-12-08 · **Decided by**: Claude (follows D-235)
+- **Decision**: The subtitle text is no longer typed per beat. It is generated from the word times of his voice-over (`chunkBeat` in `collage/timeline.ts`): one clause at a time, broken on sentence ends, commas and pauses of 16 frames or more, split in equal parts when a clause runs over 8 words or 46 characters, and never ending a line on a word that opens a phrase (a, the, of, to, in, and, by ...). A slip lingers 18 frames after its last word. The look is unchanged from D-235. The landing card still reads "You become one by choosing." while he says "destination": the card is the written form, the slips carry his words.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -422,3 +447,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the paper animatic does not yet use the clip (the Studio cut does, D-224). His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.
 - **O-013 · Licensed marimba and effects.** The marimba bed and all effects in `mix.mp3` are synthesised (D-232). They are clean and sit on the frame, but they are not Epidemic Sound quality. Before publishing: a licensed marimba track (about 120 bpm, C major) and a paper / whoosh / pop pack, or approval to keep the synthesised ones. `scripts/collage-audio.py` takes the new files in one place.
 - **O-014 · Length.** The review wanted about 75 s and a cut of the usual-fix beat. The reel is 92.1 s. Cutting or merging beats needs the Kokoro voice-over re-timed, so it was not done (D-229 keeps the beat). Decide whether to go for 75 s.
+- **O-015 · The empty-handed line.** No take has "Anyone who has walked out of a bookstore empty-handed knows the feeling", so the asterisk beat is out of the own-voice cut (D-239). Record that line once, same room, and the beat goes back in.
+- **O-016 · The first video.** I treated raw 0 to 19.8 s as "the first video" and skipped it (the first hard cut in the file). Confirm that is the one you meant.
+- **O-017 · 108 s.** The reel is now 108.1 s with his slower pace and small breaths (was 92.1 s; O-014 still asks for about 75 s). Fine to keep, or should I cut harder, for example by tightening the pauses further or merging the usual-fix beat?
+- **O-018 · Listen.** Claude measured the voice (-23 LUFS speech, -14 LUFS master) but cannot hear it. If anything sounds thin, over-clean or harsh, say what and the chain in `scripts/own-voice.py` gets adjusted.

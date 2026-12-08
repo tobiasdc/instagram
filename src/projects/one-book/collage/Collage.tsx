@@ -4,7 +4,7 @@
 // Round 2 (D-228 to D-233): safe zones (IG UI), a hook on frame 0, a clearer flex scene, 100-shopper panels for the jam study,
 // a 9:16 Virgil on a grid, clause-sized subtitles, Söhne Kräftig only, and sound (one mastered mix, see scripts/collage-audio.py).
 import React from "react";
-import { AbsoluteFill, Audio, Composition, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Composition, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { FPS, W, H, fonts } from "../../../style/theme";
 import { PaperDefs } from "../../../style/paper";
 import { SystemsDefs } from "../../../style/systems";
@@ -12,7 +12,7 @@ import { MarksDefs, loopPath } from "../../../style/marks";
 import { RGBSplit, Grain } from "../../../style/surface";
 import { rand, stepped } from "../../../style/time";
 import { Beat } from "../timing";
-import { TL, TOTAL, wf, tl, chunks, VIRGIL_SRC, V_FROM, V_INTRO, V_CLIP } from "./timeline";
+import { TL, TOTAL, wf, tl, chunks, VIRGIL_SRC, V_FROM, V_INTRO, V_CLIP, OBeat } from "./timeline";
 import { PAL, BOOK, BOOK_SPINE, KRAFTIG, Ground, Push, useKeys, Show, Cut, Duo, Photo, Dot, T, Tag, Line, Book, Person, CollageSubtitle, SubPal } from "./kit";
 
 export const COLLAGE_TOTAL = TOTAL;
@@ -63,9 +63,28 @@ const Hero: React.FC<{ t?: number; tokyo?: number }> = ({ t = 0, tokyo }) => {
   );
 };
 
-const ColdOpen: React.FC<{ b: Beat }> = ({ b }) => (
-  <Push dur={b.dur} amt={0.03}><Hero t={0} tokyo={wf(b, "Tokyo")} /></Push>
-);
+/** Tobias on camera (D-237): his own shot of that take, full frame, sitting in a cream paper border with a scissor edge so it is part of the collage. */
+const Cam: React.FC<{ b: Beat; paper: string; seed?: number }> = ({ b, paper, seed = 2 }) => {
+  const cam = (b as OBeat).cam!;
+  return (
+    <AbsoluteFill style={{ background: paper }}>
+      <div style={{ position: "absolute", inset: 20, overflow: "hidden", filter: `url(#cut-${seed % 6})` }}>
+        <OffthreadVideo src={staticFile(cam.file)} muted style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.05) saturate(1.04)" }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** He says the line on camera; on "one book" the collage lands. */
+const ColdOpen: React.FC<{ b: Beat }> = ({ b }) => {
+  const cut = Math.max(12, wf(b, "one") - 2);
+  return (
+    <>
+      <Sequence from={0} durationInFrames={cut}><Cam b={b} paper={PAL.A.cream} seed={1} /></Sequence>
+      <Sequence from={cut}><Push dur={b.dur - cut} amt={0.03}><Hero t={0} tokyo={6} /></Push></Sequence>
+    </>
+  );
+};
 
 /* ---------------- 2. The flex: one book, one week, half the itineraries. Red, cream, tan, grid (reference 3) ---------------- */
 
@@ -303,7 +322,7 @@ const GlyphIn: React.FC<{ at: number; ch: string; x: number; dir: number }> = ({
 
 const Morioka: React.FC<{ b: Beat }> = ({ b }) => {
   const P = PAL.D;
-  const t = { man: wf(b, "Morioka"), y15: wf(b, "2015"), shop: wf(b, "opened"), ginza: wf(b, "Jinza"), bld: wf(b, "building") - 8, b29: wf(b, "1929"), idea: wf(b, "His"), room: wf(b, "single"), book: wf(b, "single", 1) };
+  const t = { man: wf(b, "Morioka"), y15: wf(b, "2015"), shop: wf(b, "opened"), ginza: wf(b, "Jinza"), bld: wf(b, "building") - 8, b29: wf(b, "1929"), idea: wf(b, "His"), room: wf(b, "single"), book: wf(b, "book") };
   return (
     <Push dur={b.dur} amt={0.03}>
       <Ground color={P.ground} />
@@ -407,7 +426,7 @@ const CLIP = { x: 240, y: 222, w: 600, h: 1067 };
 const VText: React.FC<{ cx: number; cy: number; size: number; color: string; rot: number; children: React.ReactNode }> = ({ cx, cy, size, color, rot, children }) => (
   <div style={{ position: "absolute", left: cx - 600, top: cy - size / 2, width: 1200, textAlign: "center", fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: size, lineHeight: 1, letterSpacing: "-0.03em", color, whiteSpace: "nowrap", transform: `rotate(${rot}deg)` }}>{children}</div>
 );
-const Virgil: React.FC<{ b: Beat }> = () => {
+const Virgil: React.FC<{ b: Beat }> = ({ b }) => {
   const P = PAL.C;
   const L = (s: number) => V_INTRO + Math.round((s - V_FROM / FPS) * FPS);
   const tGal = L(7.7), tArt = L(11.16), tGar = L(12.78), tTrash = L(14.9);
@@ -424,9 +443,8 @@ const Virgil: React.FC<{ b: Beat }> = () => {
     <>
       <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />
       <Cut x={CLIP.x - 14} y={CLIP.y - 14} w={CLIP.w + 28} h={CLIP.h + 28} color={P.cream} at={0} seed={3} from={NO_SLIDE} rough={false} round="34px" />
-      <Sequence from={0} durationInFrames={V_INTRO}><Freeze frame={0}>{clip(1)}</Freeze></Sequence>
       <Sequence from={V_INTRO}>{clip(sc)}</Sequence>
-      <Show to={V_INTRO + 8}><Tag x={CLIP.x + 24} y={CLIP.y + CLIP.h - 120} bg={P.ink} ink={P.cream} size={56} at={6} seed={4}>Virgil Abloh</Tag></Show>
+      <Show from={V_INTRO} to={V_INTRO + 40}><Tag x={CLIP.x + 24} y={CLIP.y + CLIP.h - 120} bg={P.ink} ink={P.cream} size={56} at={V_INTRO} seed={4}>Virgil Abloh</Tag></Show>
       {/* white gallery: art */}
       <Show from={tGal} to={tGar}><Tag x={CLIP.x + 24} y={CLIP.y + 24} bg={P.cream} ink={P.ink} size={46} at={tGal} seed={5}>White gallery</Tag></Show>
       <Show from={tArt}>
@@ -439,6 +457,8 @@ const Virgil: React.FC<{ b: Beat }> = () => {
         <Cut x={818} y={520} w={132} h={590} color={P.ink} at={tTrash} seed={8} rotate={1.5} from={{ x: 160, y: 0, r: 0 }} />
         <VText cx={884} cy={815} size={118} color={P.cream} rot={90}>TRASH</VText>
       </Show>
+      {/* the lead-in is Tobias on camera; the clip starts when he is done */}
+      <Sequence from={0} durationInFrames={V_INTRO}><Cam b={b} paper={P.cream} seed={3} /></Sequence>
     </>
   );
 };
@@ -477,7 +497,7 @@ const Point: React.FC<{ b: Beat }> = ({ b }) => {
 
 const CW = 280, CH = 245, GAP = 14, X0 = 76, Y0 = 240;
 const Turn: React.FC<{ b: Beat }> = ({ b }) => {
-  const P = PAL.D, one = wf(b, "only");
+  const P = PAL.D, one = wf(b, "only"), camTo = wf(b, "10") - 3;
   const cx = X0 + CW + GAP + CW / 2, cy = Y0 + 2 * (CH + GAP) + CH / 2;
   const ww = useKeys([[0, 1700], [one, 1700], [one + 6, 980], [one + 12, 560], [one + 18, 390]]);
   const wh = useKeys([[0, 2000], [one, 2000], [one + 6, 1200], [one + 12, 640], [one + 18, 350]]);
@@ -523,6 +543,8 @@ const Turn: React.FC<{ b: Beat }> = ({ b }) => {
       </AbsoluteFill>
       <Tag x={560} y={1215} bg={P.cream} ink={P.ink} size={46} at={wf(b, "10")} seed={13} rotate={-1}>10,000 books</Tag>
       <Line d={loopPath(cx, cy, 170, 150, 4)} color={P.orange} width={10} at={one + 20} dur={14} seed={14} />
+      {/* "So here's the thing, you can't build a room around" is Tobias on camera; the shelf is already built under him */}
+      <Sequence from={0} durationInFrames={camTo}><Cam b={b} paper={P.cream} seed={4} /></Sequence>
     </Push>
   );
 };
@@ -553,7 +575,7 @@ const Landing: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- assembly ---------------- */
 
 const SCENES: Record<string, React.FC<{ b: Beat }>> = {
-  "cold-open": ColdOpen, flex: Flex, problem: Problem, "usual-fix": UsualFix, jam: Jam, asterisk: Asterisk,
+  "cold-open": ColdOpen, flex: Flex, problem: Problem, "usual-fix": UsualFix, jam: Jam,
   morioka: Morioka, room: Room, virgil: Virgil, point: Point, turn: Turn, landing: Landing,
 };
 
@@ -573,7 +595,7 @@ const Collage: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <PaperDefs /><SystemsDefs /><MarksDefs />
-      {/* one mastered mix: voice (Kokoro, and Virgil's own on the clip), marimba bed and sound effects. Built by scripts/collage-audio.py */}
+      {/* one mastered mix: voice (Tobias's own, and Virgil's own on the clip), marimba bed and sound effects. Built by scripts/collage-audio.py */}
       <Audio src={staticFile(MIX_SRC)} />
       <RGBSplit variant="lens" px={1.0} kickAt={TL.map((b) => b.from)} kickPx={2}>
         <AbsoluteFill>
@@ -584,7 +606,7 @@ const Collage: React.FC = () => {
         </AbsoluteFill>
         {/* subtitles are cut paper too: they sit inside the same lens split and under the same grain as the scenes */}
         <AbsoluteFill>
-          {chunks.map((c, i) => c.text ? <CollageSubtitle key={i} id={i} words={c.words} at={c.at} until={chunks[i + 1]?.at ?? COLLAGE_TOTAL} pal={SUB_PAL[SCENE_PAL[c.beat]]} /> : null)}
+          {chunks.map((c, i) => <CollageSubtitle key={i} id={i} words={c.words} at={c.at} until={c.until} pal={SUB_PAL[SCENE_PAL[c.beat]]} />)}
         </AbsoluteFill>
       </RGBSplit>
       <Grain opacity={0.08} />
@@ -596,4 +618,4 @@ export const OneBookCollageComp: React.FC = () => (
   <Composition id="OneBookCollage" component={Collage} durationInFrames={COLLAGE_TOTAL} fps={FPS} width={W} height={H} />
 );
 
-void BOOK; void Photo;
+void BOOK; void Photo; void Asterisk;
