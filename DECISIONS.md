@@ -318,6 +318,31 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Amends D-211: the candle is thinner than the red book (round 5 tries 40 px and 28 px against the book's 60). The brown for the circle is still open (chestnut #6B3F1F or bos #473C2B).
 - **Status**: active, details open
 
+### D-220 · A second version: the Studio cut
+- **Date**: 2026-12-08 · **Decided by**: Tobias (direction), Claude (execution)
+- **Decision**: Tobias attached a Figma moodboard (olive, terracotta, burgundy, warm directional light, tactile craft, Aesop still lifes) and asked for a version that is restrained, thoughtful, expensive, a craftsman's, "like Aesop, simple, very desirable". Asked whether to spend Figma AI credits on photo plates he answered: make a new version, keep the Vox style (layered grounds, stepped motion, tiny RGB split, hard cuts, subtitles) but in his aesthetic. The result is a complete second reel, `OneBookStudio` (`src/projects/one-book/studio/`), on the same voice-over and timing as the paper cut. The paper cut and its picks (D-207, D-209, D-216 and the rest) stay untouched; Tobias chooses between them.
+- **Status**: active, awaiting his reaction
+
+### D-221 · Studio: no AI images, materials instead
+- **Date**: 2026-12-08 · **Decided by**: Claude (Tobias did not opt in to spending credits)
+- **Decision**: No generated photo plates. The realism comes from procedural cloth, felt and walnut grounds (`scripts/textures.py studio`), long warm shadows to the lower right (`LightCtx` "studio" in `src/style/paper.tsx`), real tools (pencil, boxwood ruler) and the shop photos as small warm-graded prints on the bench, because they are only 300 to 1000 px.
+- **Status**: active
+
+### D-222 · Studio palette
+- **Date**: 2026-12-08 · **Decided by**: Claude, from the moodboard
+- **Decision**: Olive #5C6338, terracotta (brand #A74025), burgundy #4E1625, oat, linen, cotton, walnut #2B1D14, tobacco and a little brass. The one book stays Geel -20 #CF9B14, so it is the only saturated yellow. The Hemel blues are not used in this cut. Burgundy is cut by hand: Tobias's system has no bordeaux (see D-218).
+- **Status**: active
+
+### D-223 · Studio: the pool of light is the story
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: Everything is shot on one bench under one lamp, and a soft pool of light (multiply gradient) narrows onto the one book as the reel goes: wide on the clutter, tight on the cubby in the turn, opening again on the photograph at the end. In the turn the case is warm (walnut, olive, terracotta, oat) on the bordeaux felt, with the book still Geel and glowing. This amends D-210 and D-218 for the Studio cut only: the deep blues are gone. The Virgil beat has no vignette, because he asked for plain white (D-217).
+- **Status**: active, blues can come back on request
+
+### D-224 · Studio: Virgil is in the timeline
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: The Studio cut re-times the Virgil beat: Kokoro says "The designer Virgil Abloh once put it like this." (62 frames over the first frame of the clip), then his clip plays with his own sound (222 frames, from 7.46 s of the source). Every later beat moves 33 frames, so the reel is 2210 frames (92.1 s). The subtitles for the clip are his words, from the transcript. The paper cut still has the old timing. The source and rights of the clip stay open (O-011).
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -332,4 +357,4 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 done (`picks-round3.json`); round 4 done (`picks-round4.json`); round 5 waiting, collection `picks5` (D-116): candle width and brown, bordeaux shade.
 - **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.
 - **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
-- **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the animatic does not yet use the clip. His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.
+- **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the paper animatic does not yet use the clip (the Studio cut does, D-224). His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.

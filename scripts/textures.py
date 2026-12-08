@@ -3,6 +3,7 @@
   python3 -I scripts/textures.py relief  out.png   # grey relief map, 128 = flat. Use with mix-blend overlay/soft-light
   python3 -I scripts/textures.py dust    out.png   # RGBA: dark specks and stray hairs. Use with multiply
   python3 -I scripts/textures.py papers  outdir    # paper-{card,kraft,laid,sugar}.png: grey value maps for coloured paper grounds
+  python3 -I scripts/textures.py studio  outdir    # paper-{linen,felt,walnut}.png: studio surfaces (cloth, felt, wood)
   python3 -I scripts/textures.py ink in.jpg out.png [--width 1800]  # newspaper scan -> ink-only RGBA for ghost layers
 
 Relief follows the refs (Vox 2024 political explainers): cold-press paper with a horizontal fibre grain,
@@ -117,6 +118,56 @@ def papers(outdir, w=1080, h=1920):
     felt = np.asarray(Image.fromarray(((felt * 40) + 128).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32) - 128
     save("cotton", clumps(70, 4.5) + clumps(16, 2.2) + tooth(1.1, 3.2) + felt / (felt.std() + 1e-6) * 2.2 * (0.6 + 0.4 * clumps(120, 1) / 1.0) + fibres(900, 30, 90, 7, dark=0.4))
 
+def studio(outdir, w=1080, h=1920):
+    """Three studio surfaces as grey value maps (128 = the material's own colour), same format as papers():
+    linen (plain weave with slubs), felt (short dense fibres, soft clumps), walnut (long vertical grain with pores)."""
+    from PIL import ImageDraw
+    def noise(cell, amp, sx=1.0, sy=1.0):
+        c = rng.standard_normal((int(h / (cell * sy)) + 2, int(w / (cell * sx)) + 2)).astype(np.float32)
+        im = Image.fromarray(((c * 40) + 128).clip(0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(max(cell, 1) / 3))
+        t = np.asarray(im, np.float32) - 128
+        return t / (t.std() + 1e-6) * amp
+    def save(name, v):
+        Image.fromarray((v + 128).clip(0, 255).astype(np.uint8)).save(f"{outdir}/paper-{name}.png", optimize=True)
+    yy = np.arange(h, dtype=np.float32)[:, None] + np.zeros((1, w), np.float32)
+    xx = np.zeros((h, 1), np.float32) + np.arange(w, dtype=np.float32)[None, :]
+    # linen: warp and weft threads of slightly uneven thickness, each with its own brightness, over/under checker
+    p = 6.0
+    cx, cy = np.floor(xx / p), np.floor(yy / p)
+    fx, fy = (xx % p) / p, (yy % p) / p
+    warp_b = rng.normal(0, 1, int(w / p) + 2).astype(np.float32); weft_b = rng.normal(0, 1, int(h / p) + 2).astype(np.float32)
+    over = ((cx + cy) % 2) == 0
+    thread_v = np.sin(np.pi * fx) ** 1.5 * (1 + 0.35 * warp_b[cx.astype(int)])      # vertical thread on top
+    thread_h = np.sin(np.pi * fy) ** 1.5 * (1 + 0.35 * weft_b[cy.astype(int)])      # horizontal thread on top
+    lin = np.where(over, thread_v, thread_h) - 0.55
+    lin = lin / (lin.std() + 1e-6) * 13
+    slub_h = noise(60, 1, 14, 0.06)[:, :] * 0 + 0
+    slubs = np.zeros((h, w), np.float32)
+    for _ in range(34):                       # slubs: thick uneven yarn, long in one direction
+        x, y, L = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(60, 260)
+        if rng.random() < 0.5: slubs[int(y):int(y) + 2, int(x):int(x + L)] += rng.uniform(-5, 5)
+        else: slubs[int(y):int(y + L), int(x):int(x) + 2] += rng.uniform(-5, 5)
+    slubs = np.asarray(Image.fromarray((slubs + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.8)), np.float32) - 128
+    save("linen", lin + slubs + noise(55, 4) + noise(8, 1.5))
+    # felt: dense short fibres in every direction, soft pilling
+    im = Image.new("L", (w, h), 128); d = ImageDraw.Draw(im)
+    for _ in range(26000):
+        x, y, a, L = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(0, math.pi), rng.uniform(5, 16)
+        v = 128 + rng.normal(0, 16)
+        d.line([(x, y), (x + math.cos(a) * L, y + math.sin(a) * L)], fill=int(np.clip(v, 40, 220)), width=1)
+    fe = np.asarray(im.filter(ImageFilter.GaussianBlur(0.8)), np.float32) - 128
+    save("felt", fe * 0.9 + noise(30, 5) + noise(6, 2.5))
+    # walnut: long vertical grain, wandering rings, dark pores
+    warp = noise(420, 11, 2.5, 0.25)
+    rings = np.sin((xx + warp) * (2 * math.pi / 52.0) + noise(300, 1.4, 2.5, 0.3)) * (6 + 3 * noise(180, 1, 3.0, 0.3))
+    fine = noise(2.5, 6, 0.2, 9.0) + noise(14, 4, 0.25, 4.0)
+    pores = np.zeros((h, w), np.float32)
+    for _ in range(5200):
+        x, y, L = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(6, 34)
+        pores[int(y):int(y + L), int(x)] -= rng.uniform(8, 22)
+    pores = np.asarray(Image.fromarray((pores + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)), np.float32) - 128
+    save("walnut", rings + fine + pores + noise(140, 8, 2.0, 0.5))
+
 def ink(src, out, width=1800):
     im = Image.open(src).convert("L")
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -131,6 +182,7 @@ if __name__ == "__main__":
     if cmd == "relief": relief(sys.argv[2])
     elif cmd == "dust": dust(sys.argv[2])
     elif cmd == "papers": papers(sys.argv[2])
+    elif cmd == "studio": studio(sys.argv[2])
     elif cmd == "ink":
         width = int(sys.argv[sys.argv.index("--width") + 1]) if "--width" in sys.argv else 1800
         ink(sys.argv[2], sys.argv[3], width)

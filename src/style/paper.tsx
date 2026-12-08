@@ -1,6 +1,6 @@
 // Physical paper kit: everything looks cut from paper, laid on a table and filmed from above.
 // Studied on public/inspiration/01..12 (see style/14-reference-study.md).
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { rand, stepped } from "./time";
@@ -74,7 +74,7 @@ export const Relief: React.FC<{ opacity?: number; seed?: number }> = ({ opacity 
   }} />
 );
 
-export type PaperKind = "card" | "kraft" | "laid" | "sugar" | "cotton";
+export type PaperKind = "card" | "kraft" | "laid" | "sugar" | "cotton" | "linen" | "felt" | "walnut";
 /**
  * A full sheet of coloured paper as the ground (D-012): flat colour + a real paper surface
  * (scripts/textures.py papers). Card, kraft, laid or sugar paper, never blotchy "riso" clouds.
@@ -161,16 +161,23 @@ const lum = (hex: string) => {
 const shadow = (lift: number) =>
   `drop-shadow(0 ${0.8 + lift * 2}px ${0.8 + lift * 1.5}px rgba(13,12,11,${0.26 + lift * 0.08})) drop-shadow(0 ${2 + lift * 8}px ${4 + lift * 10}px rgba(13,12,11,${0.1 + lift * 0.06}))`;
 
+/** Where the light comes from. "overhead": a flat lamp straight above (short soft shadows, the paper reels).
+ *  "studio": one warm lamp from the upper left, so shadows fall long and soft to the lower right. */
+export const LightCtx = createContext<"overhead" | "studio">("overhead");
+const shadowStudio = (lift: number) =>
+  `drop-shadow(${1 + lift * 3}px ${1.5 + lift * 4}px ${1 + lift * 2}px rgba(26,12,4,${0.3 + lift * 0.08})) drop-shadow(${3 + lift * 14}px ${5 + lift * 20}px ${6 + lift * 16}px rgba(26,12,4,${0.15 + lift * 0.07}))`;
+
 export const PaperPiece: React.FC<PieceProps> = ({
   color, edge = "cut", seed = 1, rotate = 0, lift = 0.4, fibre = 0.5, at = 0, from, style, innerStyle, children, core = true, print = "auto", radius,
 }) => {
+  const mode = useContext(LightCtx);
   const blend = print === "auto" ? (lum(color) < 0.55 ? "normal" : "multiply") : print;
   const p = usePlace(at, seed, from);
   if (!p.visible) return null;
   const v = Math.floor(rand(seed + 40) * EDGE_VARIANTS);
   const edgeFilter = edge === "none" ? undefined : `url(#${edge}-${v})`;
   return (
-    <div style={{ position: "absolute", ...style, transform: `translate(${p.x}px, ${p.y}px) rotate(${rotate + p.r}deg)`, filter: shadow(lift) }}>
+    <div style={{ position: "absolute", ...style, transform: `translate(${p.x}px, ${p.y}px) rotate(${rotate + p.r}deg)`, filter: mode === "studio" ? shadowStudio(lift) : shadow(lift) }}>
       {edge === "torn" && core && (
         <div style={{ position: "absolute", inset: -4, background: brand.creme, filter: `url(#torn-${(v + 3) % EDGE_VARIANTS})` }} />
       )}
