@@ -2,6 +2,7 @@
 
   python3 -I scripts/textures.py relief  out.png   # grey relief map, 128 = flat. Use with mix-blend overlay/soft-light
   python3 -I scripts/textures.py dust    out.png   # RGBA: dark specks and stray hairs. Use with multiply
+  python3 -I scripts/textures.py papers  outdir    # paper-{card,kraft,laid,sugar}.png: grey value maps for coloured paper grounds
   python3 -I scripts/textures.py ink in.jpg out.png [--width 1800]  # newspaper scan -> ink-only RGBA for ghost layers
 
 Relief follows the refs (Vox 2024 political explainers): cold-press paper with a horizontal fibre grain,
@@ -67,6 +68,50 @@ def dust(out, w=1440, h=2560):
     rgba = Image.new("RGBA", (w, h), (40, 36, 32, 0)); rgba.putalpha(alpha)
     rgba.save(out); print("wrote", out)
 
+def papers(outdir, w=1080, h=1920):
+    """Four paper surfaces as grey value maps (128 = the paper's own colour), for mix-blend overlay on a flat colour.
+    card: smooth cold-press card, fine tooth and a few fibres. kraft: brown-paper pulp with long fibres and specks.
+    laid: laid lines and chain lines like Ingres paper. sugar: coarse construction paper with light and dark flecks."""
+    from PIL import ImageDraw
+    def tooth(sigma, amp):
+        a = rng.standard_normal((h, w)).astype(np.float32)
+        im = Image.fromarray(((a * 40) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(sigma))
+        t = np.asarray(im, np.float32) - 128
+        return t / (t.std() + 1e-6) * amp
+    def fibres(n, lmin, lmax, amp, spread=math.pi, base=0.0, width=1, dark=0.6):
+        im = Image.new("L", (w, h), 128); d = ImageDraw.Draw(im)
+        for _ in range(n):
+            x, y = rng.uniform(0, w), rng.uniform(0, h)
+            a = base + rng.uniform(-spread / 2, spread / 2); L = rng.uniform(lmin, lmax)
+            pts = [(x, y)]
+            for k in range(6):
+                a += rng.normal(0, 0.25); x += math.cos(a) * L / 6; y += math.sin(a) * L / 6; pts.append((x, y))
+            v = 128 + (-amp if rng.random() < dark else amp) * rng.uniform(0.5, 1)
+            d.line(pts, fill=int(v), width=width)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(0.7)), np.float32) - 128
+    def clumps(cell, amp):
+        c = rng.standard_normal((h // cell + 2, w // cell + 2)).astype(np.float32)
+        im = Image.fromarray(((c * 40) + 128).clip(0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(cell / 3))
+        t = np.asarray(im, np.float32) - 128
+        return t / (t.std() + 1e-6) * amp
+    def specks(n, amp, rmax=2.0):
+        im = Image.new("L", (w, h), 128); d = ImageDraw.Draw(im)
+        for _ in range(n):
+            x, y, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(0.6, rmax)
+            v = 128 + (-amp if rng.random() < 0.75 else amp) * rng.uniform(0.5, 1)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=int(v))
+        return np.asarray(im, np.float32) - 128
+    def save(name, v):
+        Image.fromarray((v + 128).clip(0, 255).astype(np.uint8)).save(f"{outdir}/paper-{name}.png", optimize=True)
+    save("card", tooth(0.7, 5) + fibres(2600, 8, 30, 14) + clumps(90, 1.5))
+    save("kraft", tooth(0.8, 6) + fibres(9000, 14, 60, 16, spread=0.9, width=1, dark=0.7) + clumps(26, 4) + specks(1400, 34))
+    yy = np.arange(h, dtype=np.float32)[:, None] + np.zeros((1, w), np.float32)
+    xx = np.zeros((h, 1), np.float32) + np.arange(w, dtype=np.float32)[None, :]
+    laid = np.sin((yy + 1.2 * np.sin(xx / 37)) * (2 * math.pi / 4.2)) * 3.2
+    chain = np.exp(-((((xx + 3 * np.sin(yy / 90)) % 118) - 59) ** 2) / 6) * 7
+    save("laid", tooth(0.7, 4) + laid + chain + fibres(1500, 10, 36, 10))
+    save("sugar", tooth(1.4, 9) + fibres(5000, 10, 34, 18, width=2) + clumps(40, 3) + specks(2400, 40, 1.6))
+
 def ink(src, out, width=1800):
     im = Image.open(src).convert("L")
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -80,6 +125,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "relief": relief(sys.argv[2])
     elif cmd == "dust": dust(sys.argv[2])
+    elif cmd == "papers": papers(sys.argv[2])
     elif cmd == "ink":
         width = int(sys.argv[sys.argv.index("--width") + 1]) if "--width" in sys.argv else 1800
         ink(sys.argv[2], sys.argv[3], width)

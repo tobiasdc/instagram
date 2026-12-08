@@ -1,5 +1,5 @@
 {
- "duration": 91.26,
+ "duration": 89.053,
  "beats": [
   {
    "id": "cold-open",
@@ -664,936 +664,896 @@
   {
    "id": "asterisk",
    "start": 38.826,
-   "end": 44.571,
-   "text": "That study has been hard to replicate. But anyone who has walked out of a bookstore empty-handed knows the feeling.",
+   "end": 42.364,
+   "text": "Anyone who has walked out of a bookstore empty-handed knows the feeling.",
    "words": [
     {
-     "w": "that",
+     "w": "Anyone",
      "start": 38.826,
-     "end": 38.946
-    },
-    {
-     "w": "study",
-     "start": 38.946,
-     "end": 39.226
-    },
-    {
-     "w": "has",
-     "start": 39.226,
-     "end": 39.446
-    },
-    {
-     "w": "been",
-     "start": 39.446,
-     "end": 39.626
-    },
-    {
-     "w": "hard",
-     "start": 39.626,
-     "end": 39.906
-    },
-    {
-     "w": "to",
-     "start": 39.906,
-     "end": 40.086
-    },
-    {
-     "w": "replicate.",
-     "start": 40.086,
-     "end": 40.566
-    },
-    {
-     "w": "But",
-     "start": 41.166,
-     "end": 41.206
-    },
-    {
-     "w": "anyone",
-     "start": 41.206,
-     "end": 41.466
+     "end": 39.066
     },
     {
      "w": "who",
-     "start": 41.466,
-     "end": 41.726
+     "start": 39.066,
+     "end": 39.286
     },
     {
      "w": "has",
-     "start": 41.726,
-     "end": 41.846
+     "start": 39.286,
+     "end": 39.406
     },
     {
      "w": "walked",
-     "start": 41.846,
-     "end": 42.086
+     "start": 39.406,
+     "end": 39.626
     },
     {
      "w": "out",
-     "start": 42.086,
-     "end": 42.286
+     "start": 39.626,
+     "end": 39.826
     },
     {
      "w": "of",
-     "start": 42.286,
-     "end": 42.346
+     "start": 39.826,
+     "end": 39.906
     },
     {
      "w": "a",
-     "start": 42.346,
-     "end": 42.426
+     "start": 39.906,
+     "end": 39.966
     },
     {
      "w": "bookstore",
-     "start": 42.426,
-     "end": 42.766
+     "start": 39.966,
+     "end": 40.306
     },
     {
      "w": "empty",
-     "start": 42.766,
-     "end": 43.146
+     "start": 40.306,
+     "end": 40.726
     },
     {
      "w": "-handed",
-     "start": 43.146,
-     "end": 43.526
+     "start": 40.726,
+     "end": 41.106
     },
     {
      "w": "knows",
-     "start": 43.526,
-     "end": 43.906
+     "start": 41.106,
+     "end": 41.686
     },
     {
      "w": "the",
-     "start": 43.906,
-     "end": 44.166
+     "start": 41.686,
+     "end": 41.966
     },
     {
      "w": "feeling.",
-     "start": 44.166,
-     "end": 44.406
+     "start": 41.966,
+     "end": 42.186
     }
    ]
   },
   {
    "id": "morioka",
-   "start": 44.791,
-   "end": 55.574,
+   "start": 42.584,
+   "end": 53.366,
    "text": "Yoshiyuki Morioka went the other way. In twenty fifteen, he opened a shop in Ginza, in one small room of a building from nineteen twenty-nine. His idea: a single room, a single book.",
    "words": [
     {
      "w": "Yashiyuki",
-     "start": 44.791,
-     "end": 45.331
+     "start": 42.584,
+     "end": 43.124
     },
     {
      "w": "Morioka",
-     "start": 45.331,
-     "end": 45.851
+     "start": 43.124,
+     "end": 43.644
     },
     {
      "w": "went",
-     "start": 45.851,
-     "end": 46.051
+     "start": 43.644,
+     "end": 43.844
     },
     {
      "w": "the",
-     "start": 46.051,
-     "end": 46.191
+     "start": 43.844,
+     "end": 43.984
     },
     {
      "w": "other",
-     "start": 46.191,
-     "end": 46.371
+     "start": 43.984,
+     "end": 44.164
     },
     {
      "w": "way.",
-     "start": 46.371,
-     "end": 46.711
+     "start": 44.164,
+     "end": 44.504
     },
     {
      "w": "In",
-     "start": 47.091,
-     "end": 47.171
+     "start": 44.884,
+     "end": 44.964
     },
     {
      "w": "2015,",
-     "start": 47.171,
-     "end": 47.611
+     "start": 44.964,
+     "end": 45.404
     },
     {
      "w": "he",
-     "start": 47.971,
-     "end": 48.031
+     "start": 45.764,
+     "end": 45.824
     },
     {
      "w": "opened",
-     "start": 48.031,
-     "end": 48.271
+     "start": 45.824,
+     "end": 46.064
     },
     {
      "w": "a",
-     "start": 48.271,
-     "end": 48.451
+     "start": 46.064,
+     "end": 46.244
     },
     {
      "w": "shop",
-     "start": 48.451,
-     "end": 48.691
+     "start": 46.244,
+     "end": 46.484
     },
     {
      "w": "in",
-     "start": 48.691,
-     "end": 48.911
+     "start": 46.484,
+     "end": 46.704
     },
     {
      "w": "Jinza",
-     "start": 48.911,
-     "end": 49.311
+     "start": 46.704,
+     "end": 47.104
     },
     {
      "w": "in",
-     "start": 49.311,
-     "end": 49.651
+     "start": 47.104,
+     "end": 47.444
     },
     {
      "w": "one",
-     "start": 49.651,
-     "end": 49.891
+     "start": 47.444,
+     "end": 47.684
     },
     {
      "w": "small",
-     "start": 49.891,
-     "end": 50.211
+     "start": 47.684,
+     "end": 48.004
     },
     {
      "w": "room",
-     "start": 50.211,
-     "end": 50.471
+     "start": 48.004,
+     "end": 48.264
     },
     {
      "w": "of",
-     "start": 50.471,
-     "end": 50.631
+     "start": 48.264,
+     "end": 48.424
     },
     {
      "w": "a",
-     "start": 50.631,
-     "end": 50.731
+     "start": 48.424,
+     "end": 48.524
     },
     {
      "w": "building",
-     "start": 50.731,
-     "end": 50.931
+     "start": 48.524,
+     "end": 48.724
     },
     {
      "w": "from",
-     "start": 50.931,
-     "end": 51.231
+     "start": 48.724,
+     "end": 49.024
     },
     {
      "w": "1929.",
-     "start": 51.231,
-     "end": 52.031
+     "start": 49.024,
+     "end": 49.824
     },
     {
      "w": "His",
-     "start": 52.731,
-     "end": 52.891
+     "start": 50.524,
+     "end": 50.684
     },
     {
      "w": "idea,",
-     "start": 52.891,
-     "end": 53.351
+     "start": 50.684,
+     "end": 51.144
     },
     {
      "w": "a",
-     "start": 53.711,
-     "end": 53.911
+     "start": 51.504,
+     "end": 51.704
     },
     {
      "w": "single",
-     "start": 53.911,
-     "end": 54.151
+     "start": 51.704,
+     "end": 51.944
     },
     {
      "w": "room,",
-     "start": 54.151,
-     "end": 54.551
+     "start": 51.944,
+     "end": 52.344
     },
     {
      "w": "a",
-     "start": 54.791,
-     "end": 54.831
+     "start": 52.584,
+     "end": 52.624
     },
     {
      "w": "single",
-     "start": 54.831,
-     "end": 55.091
+     "start": 52.624,
+     "end": 52.884
     },
     {
      "w": "book.",
-     "start": 55.091,
-     "end": 55.411
+     "start": 52.884,
+     "end": 53.204
     }
    ]
   },
   {
    "id": "room",
-   "start": 55.794,
-   "end": 67.295,
+   "start": 53.586,
+   "end": 65.087,
    "text": "Every week, a new book. And every week, the room rebuilds itself around it. A cookbook brings ceramics. A photobook brings prints on the walls. Sometimes the author is just sitting there, talking to whoever walks in.",
    "words": [
     {
      "w": "Every",
-     "start": 55.794,
-     "end": 56.034
+     "start": 53.586,
+     "end": 53.826
     },
     {
      "w": "week,",
-     "start": 56.034,
-     "end": 56.254
+     "start": 53.826,
+     "end": 54.046
     },
     {
      "w": "a",
-     "start": 56.294,
-     "end": 56.434
+     "start": 54.086,
+     "end": 54.226
     },
     {
      "w": "new",
-     "start": 56.434,
-     "end": 56.614
+     "start": 54.226,
+     "end": 54.406
     },
     {
      "w": "book.",
-     "start": 56.614,
-     "end": 56.854
+     "start": 54.406,
+     "end": 54.646
     },
     {
      "w": "And",
-     "start": 57.254,
-     "end": 57.334
+     "start": 55.046,
+     "end": 55.126
     },
     {
      "w": "every",
-     "start": 57.334,
-     "end": 57.594
+     "start": 55.126,
+     "end": 55.386
     },
     {
      "w": "week,",
-     "start": 57.594,
-     "end": 57.834
+     "start": 55.386,
+     "end": 55.626
     },
     {
      "w": "the",
-     "start": 57.854,
-     "end": 58.034
+     "start": 55.646,
+     "end": 55.826
     },
     {
      "w": "room",
-     "start": 58.034,
-     "end": 58.234
+     "start": 55.826,
+     "end": 56.026
     },
     {
      "w": "rebuilds",
-     "start": 58.234,
-     "end": 58.774
+     "start": 56.026,
+     "end": 56.566
     },
     {
      "w": "itself",
-     "start": 58.774,
-     "end": 59.014
+     "start": 56.566,
+     "end": 56.806
     },
     {
      "w": "around",
-     "start": 59.014,
-     "end": 59.334
+     "start": 56.806,
+     "end": 57.126
     },
     {
      "w": "it.",
-     "start": 59.334,
-     "end": 59.574
+     "start": 57.126,
+     "end": 57.366
     },
     {
      "w": "A",
-     "start": 59.854,
-     "end": 59.974
+     "start": 57.646,
+     "end": 57.766
     },
     {
      "w": "cookbook",
-     "start": 59.974,
-     "end": 60.334
+     "start": 57.766,
+     "end": 58.126
     },
     {
      "w": "brings",
-     "start": 60.334,
-     "end": 60.574
+     "start": 58.126,
+     "end": 58.366
     },
     {
      "w": "ceramics.",
-     "start": 60.574,
-     "end": 61.194
+     "start": 58.366,
+     "end": 58.986
     },
     {
      "w": "A",
-     "start": 61.594,
-     "end": 61.734
+     "start": 59.386,
+     "end": 59.526
     },
     {
      "w": "photo",
-     "start": 61.734,
-     "end": 61.994
+     "start": 59.526,
+     "end": 59.786
     },
     {
      "w": "book",
-     "start": 61.994,
-     "end": 62.294
+     "start": 59.786,
+     "end": 60.086
     },
     {
      "w": "brings",
-     "start": 62.294,
-     "end": 62.574
+     "start": 60.086,
+     "end": 60.366
     },
     {
      "w": "prints",
-     "start": 62.574,
-     "end": 62.854
+     "start": 60.366,
+     "end": 60.646
     },
     {
      "w": "on",
-     "start": 62.854,
-     "end": 63.074
+     "start": 60.646,
+     "end": 60.866
     },
     {
      "w": "the",
-     "start": 63.074,
-     "end": 63.174
+     "start": 60.866,
+     "end": 60.966
     },
     {
      "w": "walls.",
-     "start": 63.174,
-     "end": 63.454
+     "start": 60.966,
+     "end": 61.246
     },
     {
      "w": "Sometimes",
-     "start": 64.074,
-     "end": 64.394
+     "start": 61.866,
+     "end": 62.186
     },
     {
      "w": "the",
-     "start": 64.394,
-     "end": 64.594
+     "start": 62.186,
+     "end": 62.386
     },
     {
      "w": "author",
-     "start": 64.594,
-     "end": 64.854
+     "start": 62.386,
+     "end": 62.646
     },
     {
      "w": "is",
-     "start": 64.854,
-     "end": 65.074
+     "start": 62.646,
+     "end": 62.866
     },
     {
      "w": "just",
-     "start": 65.074,
-     "end": 65.214
+     "start": 62.866,
+     "end": 63.006
     },
     {
      "w": "sitting",
-     "start": 65.214,
-     "end": 65.474
+     "start": 63.006,
+     "end": 63.266
     },
     {
      "w": "there,",
-     "start": 65.474,
-     "end": 65.774
+     "start": 63.266,
+     "end": 63.566
     },
     {
      "w": "talking",
-     "start": 65.894,
-     "end": 66.174
+     "start": 63.686,
+     "end": 63.966
     },
     {
      "w": "to",
-     "start": 66.174,
-     "end": 66.434
+     "start": 63.966,
+     "end": 64.226
     },
     {
      "w": "whoever",
-     "start": 66.434,
-     "end": 66.634
+     "start": 64.226,
+     "end": 64.426
     },
     {
      "w": "walks",
-     "start": 66.634,
-     "end": 66.974
+     "start": 64.426,
+     "end": 64.766
     },
     {
      "w": "in.",
-     "start": 66.974,
-     "end": 67.214
+     "start": 64.766,
+     "end": 65.006
     }
    ]
   },
   {
    "id": "virgil",
-   "start": 67.515,
-   "end": 77.747,
+   "start": 65.307,
+   "end": 75.539,
    "text": "The designer Virgil Abloh once put it like this. If I put this candle in an all-white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash.",
    "words": [
     {
      "w": "The",
-     "start": 67.515,
-     "end": 67.615
+     "start": 65.307,
+     "end": 65.407
     },
     {
      "w": "designer",
-     "start": 67.615,
-     "end": 67.935
+     "start": 65.407,
+     "end": 65.727
     },
     {
      "w": "Virgil",
-     "start": 67.935,
-     "end": 68.395
+     "start": 65.727,
+     "end": 66.187
     },
     {
      "w": "LeBlot",
-     "start": 68.395,
-     "end": 68.755
+     "start": 66.187,
+     "end": 66.547
     },
     {
      "w": "once",
-     "start": 68.755,
-     "end": 69.015
+     "start": 66.547,
+     "end": 66.807
     },
     {
      "w": "put",
-     "start": 69.015,
-     "end": 69.215
+     "start": 66.807,
+     "end": 67.007
     },
     {
      "w": "it",
-     "start": 69.215,
-     "end": 69.295
+     "start": 67.007,
+     "end": 67.087
     },
     {
      "w": "like",
-     "start": 69.295,
-     "end": 69.475
+     "start": 67.087,
+     "end": 67.267
     },
     {
      "w": "this.",
-     "start": 69.475,
-     "end": 69.815
+     "start": 67.267,
+     "end": 67.607
     },
     {
      "w": "If",
-     "start": 70.215,
-     "end": 70.295
+     "start": 68.007,
+     "end": 68.087
     },
     {
      "w": "I",
-     "start": 70.295,
-     "end": 70.435
+     "start": 68.087,
+     "end": 68.227
     },
     {
      "w": "put",
-     "start": 70.435,
-     "end": 70.615
+     "start": 68.227,
+     "end": 68.407
     },
     {
      "w": "this",
-     "start": 70.615,
-     "end": 70.815
+     "start": 68.407,
+     "end": 68.607
     },
     {
      "w": "candle",
-     "start": 70.815,
-     "end": 71.115
+     "start": 68.607,
+     "end": 68.907
     },
     {
      "w": "in",
-     "start": 71.115,
-     "end": 71.335
+     "start": 68.907,
+     "end": 69.127
     },
     {
      "w": "an",
-     "start": 71.335,
-     "end": 71.475
+     "start": 69.127,
+     "end": 69.267
     },
     {
      "w": "all",
-     "start": 71.475,
-     "end": 71.715
+     "start": 69.267,
+     "end": 69.507
     },
     {
      "w": "-white",
-     "start": 71.715,
-     "end": 71.995
+     "start": 69.507,
+     "end": 69.787
     },
     {
      "w": "gallery",
-     "start": 71.995,
-     "end": 72.335
+     "start": 69.787,
+     "end": 70.127
     },
     {
      "w": "space,",
-     "start": 72.335,
-     "end": 72.795
+     "start": 70.127,
+     "end": 70.587
     },
     {
      "w": "it",
-     "start": 72.995,
-     "end": 73.215
+     "start": 70.787,
+     "end": 71.007
     },
     {
      "w": "looks",
-     "start": 73.215,
-     "end": 73.395
+     "start": 71.007,
+     "end": 71.187
     },
     {
      "w": "like",
-     "start": 73.395,
-     "end": 73.615
+     "start": 71.187,
+     "end": 71.407
     },
     {
      "w": "a",
-     "start": 73.615,
-     "end": 73.755
+     "start": 71.407,
+     "end": 71.547
     },
     {
      "w": "piece",
-     "start": 73.755,
-     "end": 73.895
+     "start": 71.547,
+     "end": 71.687
     },
     {
      "w": "of",
-     "start": 73.895,
-     "end": 74.075
+     "start": 71.687,
+     "end": 71.867
     },
     {
      "w": "art.",
-     "start": 74.075,
-     "end": 74.335
+     "start": 71.867,
+     "end": 72.127
     },
     {
      "w": "If",
-     "start": 74.875,
-     "end": 74.975
+     "start": 72.667,
+     "end": 72.767
     },
     {
      "w": "I",
-     "start": 74.975,
-     "end": 75.115
+     "start": 72.767,
+     "end": 72.907
     },
     {
      "w": "put",
-     "start": 75.115,
-     "end": 75.295
+     "start": 72.907,
+     "end": 73.087
     },
     {
      "w": "it",
-     "start": 75.295,
-     "end": 75.395
+     "start": 73.087,
+     "end": 73.187
     },
     {
      "w": "in",
-     "start": 75.395,
-     "end": 75.475
+     "start": 73.187,
+     "end": 73.267
     },
     {
      "w": "a",
-     "start": 75.475,
-     "end": 75.575
+     "start": 73.267,
+     "end": 73.367
     },
     {
      "w": "garage,",
-     "start": 75.575,
-     "end": 75.935
+     "start": 73.367,
+     "end": 73.727
     },
     {
      "w": "it",
-     "start": 76.235,
-     "end": 76.395
+     "start": 74.027,
+     "end": 74.187
     },
     {
      "w": "looks",
-     "start": 76.395,
-     "end": 76.575
+     "start": 74.187,
+     "end": 74.367
     },
     {
      "w": "like",
-     "start": 76.575,
-     "end": 76.815
+     "start": 74.367,
+     "end": 74.607
     },
     {
      "w": "a",
-     "start": 76.815,
-     "end": 76.915
+     "start": 74.607,
+     "end": 74.707
     },
     {
      "w": "piece",
-     "start": 76.915,
-     "end": 77.075
+     "start": 74.707,
+     "end": 74.867
     },
     {
      "w": "of",
-     "start": 77.075,
-     "end": 77.255
+     "start": 74.867,
+     "end": 75.047
     },
     {
      "w": "trash.",
-     "start": 77.255,
-     "end": 77.475
+     "start": 75.047,
+     "end": 75.267
     }
    ]
   },
   {
    "id": "point",
-   "start": 77.967,
-   "end": 81.461,
+   "start": 75.759,
+   "end": 79.253,
    "text": "Most stores try to sell you the candle. Morioka designs the room.",
    "words": [
     {
      "w": "Most",
-     "start": 77.967,
-     "end": 78.147
+     "start": 75.759,
+     "end": 75.939
     },
     {
      "w": "stores",
-     "start": 78.147,
-     "end": 78.467
+     "start": 75.939,
+     "end": 76.259
     },
     {
      "w": "try",
-     "start": 78.467,
-     "end": 78.747
+     "start": 76.259,
+     "end": 76.539
     },
     {
      "w": "to",
-     "start": 78.747,
-     "end": 78.867
+     "start": 76.539,
+     "end": 76.659
     },
     {
      "w": "sell",
-     "start": 78.867,
-     "end": 79.047
+     "start": 76.659,
+     "end": 76.839
     },
     {
      "w": "you",
-     "start": 79.047,
-     "end": 79.187
+     "start": 76.839,
+     "end": 76.979
     },
     {
      "w": "the",
-     "start": 79.187,
-     "end": 79.307
+     "start": 76.979,
+     "end": 77.099
     },
     {
      "w": "candle.",
-     "start": 79.307,
-     "end": 79.627
+     "start": 77.099,
+     "end": 77.419
     },
     {
      "w": "Morioka",
-     "start": 80.167,
-     "end": 80.487
+     "start": 77.959,
+     "end": 78.279
     },
     {
      "w": "designs",
-     "start": 80.487,
-     "end": 80.907
+     "start": 78.279,
+     "end": 78.699
     },
     {
      "w": "the",
-     "start": 80.907,
-     "end": 81.167
+     "start": 78.699,
+     "end": 78.959
     },
     {
      "w": "room.",
-     "start": 81.167,
-     "end": 81.367
+     "start": 78.959,
+     "end": 79.159
     }
    ]
   },
   {
    "id": "turn",
-   "start": 81.681,
-   "end": 86.722,
+   "start": 79.473,
+   "end": 84.514,
    "text": "And here's the thing: you can't design a room around ten thousand books. You can only do it for one.",
    "words": [
     {
      "w": "And",
-     "start": 81.681,
-     "end": 81.781
+     "start": 79.473,
+     "end": 79.573
     },
     {
      "w": "here's",
-     "start": 81.781,
-     "end": 82.041
+     "start": 79.573,
+     "end": 79.833
     },
     {
      "w": "the",
-     "start": 82.041,
-     "end": 82.141
+     "start": 79.833,
+     "end": 79.933
     },
     {
      "w": "thing,",
-     "start": 82.141,
-     "end": 82.361
+     "start": 79.933,
+     "end": 80.153
     },
     {
      "w": "you",
-     "start": 82.701,
-     "end": 82.841
+     "start": 80.493,
+     "end": 80.633
     },
     {
      "w": "can't",
-     "start": 82.841,
-     "end": 83.121
+     "start": 80.633,
+     "end": 80.913
     },
     {
      "w": "design",
-     "start": 83.121,
-     "end": 83.401
+     "start": 80.913,
+     "end": 81.193
     },
     {
      "w": "a",
-     "start": 83.401,
-     "end": 83.541
+     "start": 81.193,
+     "end": 81.333
     },
     {
      "w": "room",
-     "start": 83.541,
-     "end": 83.781
+     "start": 81.333,
+     "end": 81.573
     },
     {
      "w": "around",
-     "start": 83.781,
-     "end": 84.101
+     "start": 81.573,
+     "end": 81.893
     },
     {
      "w": "10",
-     "start": 84.101,
-     "end": 84.421
+     "start": 81.893,
+     "end": 82.213
     },
     {
      "w": ",000",
-     "start": 84.421,
-     "end": 84.801
+     "start": 82.213,
+     "end": 82.593
     },
     {
      "w": "books,",
-     "start": 84.801,
-     "end": 85.101
+     "start": 82.593,
+     "end": 82.893
     },
     {
      "w": "you",
-     "start": 85.501,
-     "end": 85.641
+     "start": 83.293,
+     "end": 83.433
     },
     {
      "w": "can",
-     "start": 85.641,
-     "end": 85.741
+     "start": 83.433,
+     "end": 83.533
     },
     {
      "w": "only",
-     "start": 85.741,
-     "end": 86.001
+     "start": 83.533,
+     "end": 83.793
     },
     {
      "w": "do",
-     "start": 86.001,
-     "end": 86.221
+     "start": 83.793,
+     "end": 84.013
     },
     {
      "w": "it",
-     "start": 86.221,
-     "end": 86.301
+     "start": 84.013,
+     "end": 84.093
     },
     {
      "w": "for",
-     "start": 86.301,
-     "end": 86.461
+     "start": 84.093,
+     "end": 84.253
     },
     {
      "w": "one.",
-     "start": 86.461,
-     "end": 86.701
+     "start": 84.253,
+     "end": 84.493
     }
    ]
   },
   {
    "id": "landing",
-   "start": 86.942,
-   "end": 91.04,
+   "start": 84.734,
+   "end": 88.833,
    "text": "You don't become a destination by carrying everything. You become one by choosing.",
    "words": [
     {
      "w": "You",
-     "start": 86.942,
-     "end": 87.042
+     "start": 84.734,
+     "end": 84.834
     },
     {
      "w": "don't",
-     "start": 87.042,
-     "end": 87.202
+     "start": 84.834,
+     "end": 84.994
     },
     {
      "w": "become",
-     "start": 87.202,
-     "end": 87.402
+     "start": 84.994,
+     "end": 85.194
     },
     {
      "w": "a",
-     "start": 87.402,
-     "end": 87.542
+     "start": 85.194,
+     "end": 85.334
     },
     {
      "w": "destination",
-     "start": 87.542,
-     "end": 87.962
+     "start": 85.334,
+     "end": 85.754
     },
     {
      "w": "by",
-     "start": 87.962,
-     "end": 88.362
+     "start": 85.754,
+     "end": 86.154
     },
     {
      "w": "carrying",
-     "start": 88.362,
-     "end": 88.722
+     "start": 86.154,
+     "end": 86.514
     },
     {
      "w": "everything.",
-     "start": 88.722,
-     "end": 89.242
+     "start": 86.514,
+     "end": 87.034
     },
     {
      "w": "You",
-     "start": 89.742,
-     "end": 89.782
+     "start": 87.534,
+     "end": 87.574
     },
     {
      "w": "become",
-     "start": 89.782,
-     "end": 90.042
+     "start": 87.574,
+     "end": 87.834
     },
     {
      "w": "one",
-     "start": 90.042,
-     "end": 90.282
+     "start": 87.834,
+     "end": 88.074
     },
     {
      "w": "by",
-     "start": 90.282,
-     "end": 90.522
+     "start": 88.074,
+     "end": 88.314
     },
     {
      "w": "choosing.",
-     "start": 90.522,
-     "end": 90.802
+     "start": 88.314,
+     "end": 88.594
     }
    ]
   }

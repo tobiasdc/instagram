@@ -74,6 +74,27 @@ export const Relief: React.FC<{ opacity?: number; seed?: number }> = ({ opacity 
   }} />
 );
 
+export type PaperKind = "card" | "kraft" | "laid" | "sugar";
+/**
+ * A full sheet of coloured paper as the ground (D-012): flat colour + a real paper surface
+ * (scripts/textures.py papers). Card, kraft, laid or sugar paper, never blotchy "riso" clouds.
+ */
+export const PaperGround: React.FC<{ color: string; kind?: PaperKind; style?: React.CSSProperties; seed?: number }> = ({ color, kind = "card", style, seed = 0 }) => {
+  const n = parseInt(color.slice(1), 16);
+  const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return (
+    <div style={{ position: "absolute", inset: 0, background: color, overflow: "hidden", ...style }}>
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", mixBlendMode: "overlay", opacity: l < 0.3 ? 1 : 0.8,
+        backgroundImage: `url(${staticFile(`assets/textures/paper-${kind}.png`)})`, backgroundSize: "1080px 1920px" }} />
+      {l < 0.3 && <div style={{ position: "absolute", inset: 0, pointerEvents: "none", mixBlendMode: "screen", opacity: 0.16,
+        backgroundImage: `url(${staticFile(`assets/textures/paper-${kind}.png`)})`, backgroundSize: "1080px 1920px", filter: "contrast(2.2) brightness(.55)" }} />}
+      <Relief opacity={0.3} seed={seed} />
+      <Dust opacity={0.35} seed={seed} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,0) 45%, rgba(0,0,0,.07))" }} />
+    </div>
+  );
+};
+
 /** Dust specks and stray hairs that landed on the sheet (scripts/textures.py dust). */
 export const Dust: React.FC<{ opacity?: number; seed?: number }> = ({ opacity = 0.5, seed = 0 }) => (
   <div style={{
@@ -182,6 +203,16 @@ const luminance = (hex: string) => {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 };
 
+/** What else was printed on the page a letter was cut from: halftone dots, newsprint lines, a photo edge, or nothing. */
+const scrap = (s: number, sw: string): React.CSSProperties => {
+  const r = rand(s + 13);
+  const ink = luminance(sw) < 0.55 ? "rgba(255,250,235,.16)" : "rgba(29,27,26,.13)";
+  if (r < 0.2) return { backgroundImage: `radial-gradient(${ink} 28%, transparent 31%)`, backgroundSize: "7px 7px" };
+  if (r < 0.36) return { backgroundImage: `repeating-linear-gradient(0deg, ${ink} 0 2px, transparent 2px 9px)` };
+  if (r < 0.46) return { backgroundImage: `linear-gradient(${90 + rand(s + 14) * 180}deg, transparent 62%, ${ink.replace(/\.1[36]\)/, ".5)")} 62%)` };
+  return {};
+};
+
 export const PaperLetters: React.FC<{
   text: string; at?: number; stagger?: number; size?: number; seed?: number; swatches: readonly string[];
   style?: React.CSSProperties; gap?: number;
@@ -196,7 +227,7 @@ export const PaperLetters: React.FC<{
         const sw = swatches[Math.floor(rand(s + 2) * swatches.length)];
         const darkPaper = luminance(sw) < 0.55;
         const outlined = !darkPaper && rand(s + 3) < 0.2;
-        const scale = 0.78 + rand(s + 4) * 0.5;
+        const scale = 0.68 + rand(s + 4) * 0.7;
         const fs = size * scale;
         const padX = fs * (0.05 + rand(s + 7) * 0.18);
         const padY = fs * (0.02 + rand(s + 8) * 0.1);
@@ -207,11 +238,14 @@ export const PaperLetters: React.FC<{
             {/* invisible sizer keeps layout stable before the letter is placed */}
             <div style={{ visibility: "hidden", padding: `${padY}px ${padX}px`, fontFamily: `"${font.family}"`, fontWeight: font.weight, fontStyle: font.style ?? "normal", fontSize: fs, lineHeight: 0.9 }}>{ch}</div>
             <PaperPiece color={sw} edge="cut" seed={s} rotate={rot} lift={0.35} at={at + i * stagger} fibre={0.6} print={darkPaper || outlined ? "normal" : "multiply"}
+              innerStyle={scrap(s, sw)}
               from={{ y: -50 - rand(s + 9) * 50, x: (rand(s + 10) - 0.5) * 50 }}
               style={{ left: 0, top: 0, width: "100%", height: "100%" }}>
               <div style={{
                 padding: `${padY}px ${padX}px`, fontFamily: `"${font.family}"`, fontWeight: font.weight, fontStyle: font.style ?? "normal",
-                fontSize: fs, lineHeight: 0.9, color: darkPaper ? brand.creme : outlined ? brand.wit : "#1D1B1A",
+                fontSize: fs, lineHeight: 0.9, color: darkPaper ? brand.creme : outlined ? brand.wit : rand(s + 11) < 0.18 ? brand.rood : "#1D1B1A",
+                transform: `scaleX(${0.84 + rand(s + 12) * 0.36})`, // stretched or squeezed by the print
+
                 WebkitTextStroke: outlined ? `${Math.max(3, fs * 0.025)}px #1D1B1A` : undefined, paintOrder: "stroke fill",
                 filter: "blur(0.35px)", // printed, not rendered
               }}>{ch}</div>

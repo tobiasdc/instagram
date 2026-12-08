@@ -93,6 +93,23 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Pen lines and handwriting use `brand.antraciet` (#212121) instead of cobalt #2B3A8C. It reads as a real black ballpoint on cream and white paper.
 - **Status**: active. Resolves O-003. The colour itself is Claude's pick, so say if you want another.
 
+### D-011 · Ransom letters vary everything
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Cut-out numbers and ransom words mix font (Bebas Neue, Oswald, Söhne, Newsreader first in the list), weight, width (scaleX 0.84 to 1.2), size (0.68 to 1.38), paper colour and printed scraps, with red ink on about one letter in five. They are the one exception to D-008. Code: `PaperLetters` in `src/style/paper.tsx`, fonts in `ransomFonts` in `src/style/theme.ts`.
+- **Why**: "Numbers that feel real": every letter should look cut from a different source.
+- **Status**: active (resolves O-006)
+
+### D-012 · Grounds are paper, not paint
+- **Date**: 2026-12-08 · **Decided by**: Tobias (feedback), Claude (method)
+- **Decision**: Coloured backgrounds use `PaperGround` (`src/style/paper.tsx`): flat colour plus a generated paper map in one of four kinds (card, kraft, laid, sugar; `python3 scripts/textures.py papers public/assets/textures`), relief, dust and a soft light falloff. The riso-ink ground is no longer used for full backgrounds.
+- **Why**: Tobias: the old grounds "look like paint, not like different paper textures".
+- **Status**: active
+
+### D-013 · Frey collage for room and virgil
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The room and Virgil beats follow the navy Frey collage reference: ornate frames, tacked tickets, year tags, a red sticker. Colours come from the restrained Aesop set (`AESOP` in `options/kit2.tsx`). Navy (#24304A) is allowed only as the ground for these frame scenes; it is not a palette colour.
+- **Status**: active
+
 ## Production
 
 ### D-101 · No subagents for the build
@@ -152,6 +169,26 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Date**: 2026-12-08
 - **Decided by**: Claude (default)
 - **Decision**: Use public-domain Library of Congress photos, halftoned with `scripts/halftone.py`. They are listed in `projects/one-book/credits.md`. No photo of a different building or shop is presented as Morioka Shoten: the real shopfront and room stay "to come" until there's a usable image.
+- **Status**: active, "to come" part superseded by D-110
+
+### D-110 · Real Morioka Shoten photos
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Tobias supplied photos of the real shop (storefront, facade, room, desk, door, lamp, round window, building). They are in `public/one-book/assets/store/`, each with a halftone. The "no other shop as Morioka Shoten" rule of D-109 stays; only its "to come" placeholder is replaced. The source of these photos still has to be confirmed and credited before anything is published.
+- **Status**: active (credit open, see O-009)
+
+### D-111 · Real 1946 Ginza map
+- **Date**: 2026-12-08 · **Decided by**: Tobias (brief), Claude (source)
+- **Decision**: The Ginza map is AMS L902 sheet 12 (Tokyo, 1946), University of Texas PCL, public domain (`map-ginza-1946.jpg`, one-ink version `map-ginza-1946-ink.png`). A small red sticker marks Ginza 1-chome.
+- **Status**: active
+
+### D-112 · Timing is generated from the VO
+- **Date**: 2026-12-08 · **Decided by**: Claude (default)
+- **Decision**: After any VO change, run `python3 scripts/voice.py` as before, then `python3 scripts/timing-ts.py one-book` to rewrite `src/projects/one-book/timing.ts` from `timing.json`. Never hand-edit timing.ts.
+- **Status**: active
+
+### D-113 · Picker round 2
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Round 2 options per Tobias's notes on round 1 (`projects/one-book/picks-round1.json`). Composition `OneBookOptions2`, code in `options/r2a.tsx`, `r2b.tsx`, `r2c.tsx` and `kit2.tsx`. Built with `python3 scripts/build-picker.py <beats.json> --round 2` and published to the same picker page, which shows the round-1 pick beside each row. Round-2 picks go to the db collection `picks2`; round 1 stays in `picks`.
 - **Status**: active
 
 ## Project: one-book ("Why does this bookstore only sell one book?")
@@ -180,6 +217,11 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Tobias supplies the sourced wording; the current candle/gallery/garage line is a stand-in.
 - **Status**: open (waiting on the wording)
 
+### D-206 · No asterisk on the jam study
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The "honest asterisk" beat is dropped: the study is taken as true (see D-203). The VO line is now "Anyone who has walked out of a bookstore empty-handed knows the feeling." The beat shows the empty-handed feeling instead. New VO total: 89.1 s.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -189,6 +231,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - ~~O-003 · Ballpoint ink colour.~~ Resolved by D-010.
 - **O-004 · VO pronunciation.** Whisper heard "Yashiyuki", "Jinza" and "Virgil LeBlot". Tobias will listen and confirm that Kokoro says Yoshiyuki, Ginza and Abloh correctly.
 - **O-005 · Price tag.** The ¥3,000 on the candle (beat "point") was invented as a placeholder. Real price or no price?
-- **O-006 · Ransom letters.** The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
+- ~~O-006 · Ransom letters.~~ Resolved by D-011. Was: The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
 - **O-007 · Underbush in the repo.** The Underbush font files are committed to the private repo (D-009). Fine, or gitignore them like Söhne?
-- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`).
+- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 waiting, collection `picks2` (D-113).
+- **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.

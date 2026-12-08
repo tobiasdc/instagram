@@ -317,30 +317,18 @@ const Jam: React.FC<{ b: Beat }> = ({ b }) => {
   );
 };
 
-/* ---------------- 6. The honest asterisk ---------------- */
+/* ---------------- 6. Empty-handed (D-206: no asterisk, the study is taken as given) ---------------- */
 
 const Asterisk: React.FC<{ b: Beat }> = ({ b }) => {
-  const rep = wf(b, "replicate"), anyone = wf(b, "anyone"), empty = wf(b, "empty");
+  const empty = wf(b, "empty");
   const f = useCurrentFrame();
-  if (f >= anyone) {
-    const flat = f >= empty + 8;
-    return (
-      <AbsoluteFill>
-        <PaperTable color={brand.creme} folds={false} />
-        <ShelfWall n={4} at={anyone} seed={4} />
-        {!flat && <ToCome label="empty tote, halftone" color={brand.creme} at={empty} seed={601} from={{ x: 0, y: -300, r: 6 }} style={{ left: 380, top: 900, width: 320, height: 380 }} />}
-        {flat && <ToCome label="empty tote, flat" color={brand.creme} at={empty + 8} seed={602} from={{ x: 0, y: -12, r: 0 }} rotate={-4} style={{ left: 330, top: 1150, width: 420, height: 150 }} />}
-      </AbsoluteFill>
-    );
-  }
-  const ax = 760, ay = 820;
+  const flat = f >= empty + 8;
   return (
     <AbsoluteFill>
       <PaperTable color={brand.creme} folds={false} />
-      <Label text="3%" at={0} seed={505} size={110} from={{ x: 0, y: 0, r: 0 }} style={{ left: 120, top: 760, width: 340, height: 170 }} />
-      <Label text="30%" at={0} seed={506} size={110} from={{ x: 0, y: 0, r: 0 }} style={{ left: 520, top: 760, width: 380, height: 170 }} />
-      <Stamp text="Contested" at={rep} style={{ left: 170, top: 760 }} />
-      <InkPath d={`M ${ax} ${ay - 40} L ${ax + 70} ${ay + 40} M ${ax + 70} ${ay - 40} L ${ax} ${ay + 40} M ${ax - 10} ${ay} L ${ax + 80} ${ay}`} color={BALLPOINT} width={6} tool="pen" at={rep + 8} dur={6} seed={2} />
+      <ShelfWall n={4} at={0} seed={4} />
+      {!flat && <ToCome label="empty tote, halftone" color={brand.creme} at={empty} seed={601} from={{ x: 0, y: -300, r: 6 }} style={{ left: 380, top: 900, width: 320, height: 380 }} />}
+      {flat && <ToCome label="empty tote, flat" color={brand.creme} at={empty + 8} seed={602} from={{ x: 0, y: -12, r: 0 }} rotate={-4} style={{ left: 330, top: 1150, width: 420, height: 150 }} />}
     </AbsoluteFill>
   );
 };

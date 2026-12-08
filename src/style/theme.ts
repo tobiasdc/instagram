@@ -136,6 +136,12 @@ export const light = {
 
 /** Fonts the ransom letters draw from. */
 export const ransomFonts = [
+  // condensed, wide, serif, sans, light and black: each letter cut from a different magazine (D-011)
+  { family: "Bebas Neue", weight: 400 },
+  { family: "Oswald", weight: 700 },
+  { family: "Soehne", weight: 400 },
+  { family: "Soehne", weight: 500 },
+  { family: "Newsreader", weight: 600 },
   { family: "Alfa Slab One", weight: 400 },
   { family: "Abril Fatface", weight: 400 },
   { family: "Anton", weight: 400 },

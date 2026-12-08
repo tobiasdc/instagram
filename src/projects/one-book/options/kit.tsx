@@ -3,8 +3,8 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { rand } from "../../../style/time";
 import { brand, fonts } from "../../../style/theme";
-import { PaperPiece, PaperTable, PrintedPhoto } from "../../../style/paper";
-import { RisoGround, Newsprint } from "../../../style/systems";
+import { PaperPiece, PaperTable, PrintedPhoto, PaperGround, PaperKind } from "../../../style/paper";
+import { Newsprint } from "../../../style/systems";
 import { Ghost, NEWS, Tape } from "../../../style/marks";
 import { INK, BALLPOINT } from "../OneBook";
 
@@ -28,7 +28,7 @@ export const Ground: React.FC<{ kind?: GroundKind; ghost?: boolean }> = ({ kind 
   const c = { zand: brand.zand, hemel: brand.hemel, geel: brand.geel, zwart: brand.antraciet, roze: brand.roze, oranje: brand.oranje }[kind];
   return (
     <AbsoluteFill>
-      <RisoGround color={c} style={{ inset: 0 }} />
+      <PaperGround color={c} kind={({ zand: "kraft", hemel: "sugar", geel: "sugar", zwart: "card", roze: "sugar", oranje: "sugar" } as Record<string, PaperKind>)[kind]} />
       {ghost && kind !== "zwart" && <Ghost src={NEWS.glasgow} x={-120} y={-60} width={1400} rotate={2} opacity={0.04} />}
     </AbsoluteFill>
   );
