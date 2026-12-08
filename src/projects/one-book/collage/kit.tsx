@@ -230,14 +230,37 @@ export const Show: React.FC<{ from?: number; to?: number; children: React.ReactN
   return f >= from && f < to ? <>{children}</> : null;
 };
 
-/** Subtitle: a strip of ink with Söhne Kräftig, sitting in the caption band (0.68 to 0.76 of the height: top 1330). */
-export const CollageSubtitle: React.FC<{ text: string; at: number; until: number; top?: number }> = ({ text, at, until, top = 1330 }) => {
+/** One spoken word, cut out as its own slip of the scene's paper: a degree or three off the line, a few pixels off the baseline, scissor edge, print grain. */
+const SubWordSlip: React.FC<{ w: string; at: number; seed: number; paper: string; ink: string }> = ({ w, at, seed, paper, ink }) => {
+  const p = usePlace(at, seed, { x: 0, y: 12, r: 0 });
+  const lean = (rand(seed + 1) > 0.5 ? 1 : -1) * (1 + rand(seed + 2) * 2.6);      // 1 to 3.6 degrees, left or right
+  const dy = Math.round((rand(seed + 3) - 0.5) * 9);                              // up to 4 px off the baseline
+  const dx = Math.round((rand(seed + 4) - 0.5) * 5);
+  return (
+    <div style={{ position: "relative", visibility: p.visible ? "visible" : "hidden", transform: `translate(${p.x + dx}px, ${p.y + dy}px) rotate(${lean + p.r}deg)` }}>
+      <div style={{ position: "absolute", inset: 0, background: paper, filter: `url(#cut-${seed % EDGE_VARIANTS})` }}>
+        <div style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity: 0.7, backgroundImage: url("collage/ground.png"), backgroundSize: "1080px 1920px", backgroundPosition: `${-Math.round(rand(seed + 5) * 600)}px ${-Math.round(rand(seed + 6) * 1200)}px` }} />
+      </div>
+      <div style={{ position: "relative", padding: "0 13px 5px", fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: 48, lineHeight: 1.16, letterSpacing: "-0.015em", color: ink, whiteSpace: "nowrap" }}>{w}</div>
+    </div>
+  );
+};
+
+export type SubPal = { paper: string; ink: string; alt: string; altInk: string };
+
+/**
+ * Subtitles as part of the collage: every word is its own cut slip of the scene's paper, set down on the voice, slightly crooked.
+ * The block grows upward from a fixed bottom edge (y 1490), above where Instagram puts the caption and comments (from about y 1500).
+ */
+export const CollageSubtitle: React.FC<{ words: { w: string; at: number }[]; at: number; until: number; pal: SubPal; id: number; bottom?: number }> = ({ words, at, until, pal, id, bottom = 1490 }) => {
   const f = useCurrentFrame();
   if (f < at || f >= until) return null;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center" }}>
-      <div style={{ background: "rgba(14,10,8,.94)", color: "#FBF4E4", fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: 44, lineHeight: 1.2, padding: "6px 18px", maxWidth: 700, width: "fit-content", textAlign: "center",
-        ...({ textWrap: "balance" } as React.CSSProperties) }}>{text}</div>
+    <div style={{ position: "absolute", left: 80, right: 80, bottom: 1920 - bottom, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "8px 9px" }}>
+      {words.map((wd, k) => {
+        const seed = id * 17 + k * 5 + 3, alt = rand(seed + 7) > 0.78;
+        return <SubWordSlip key={k} w={wd.w} at={wd.at} seed={seed} paper={alt ? pal.alt : pal.paper} ink={alt ? pal.altInk : pal.ink} />;
+      })}
     </div>
   );
 };

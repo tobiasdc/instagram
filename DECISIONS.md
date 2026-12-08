@@ -382,11 +382,26 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-232 · Collage: sound design as one mastered mix
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("add sound design. add like either marimba sound (known in the explainer video space) or something else, with sound effects."), Claude
 - **Decision**: Marimba, because it is the explainer sound and style/09 asks for it. `scripts/collage-audio.py` builds one file, `public/one-book/collage/mix.mp3`, which Remotion plays as a single `<Audio>`: the voice-over (compressed, peaks at -6 dBFS) with Virgil's own sound in his gap, a synthesised marimba bed (C major pentatonic arpeggios, 120 bpm, bass note and bell, 20 dB under the voice, +5 dB in the pauses and the last 1.5 s, a chord that rings out), and 239 effects (pop, tick, slide, whoosh, slam, thud, draw, till bell, marimba notes, riser) on the exact landing frame, planned in `collage/cues.ts` from the same word timings as the pictures. Master: two-pass loudnorm. Measured on the mp3: -14.1 LUFS integrated, -1.4 dBTP, LRA 2.9 LU (target -14 and -1). The last 1.9 s are no longer silent.
-- **Status**: active, the sounds are stand-ins (O-013)
+- **Status**: superseded by D-234 (the bouncy marimba bed and pop effects; the one-mix pipeline and the loudness targets stay)
 
 ### D-233 · Review by stills, not by full render
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("dont render it fully but just give me frames out of it if thats faster")
 - **Decision**: Reviews of the Collage cut go out as stills and contact sheets. `scripts/stills.mjs` renders many stills from one bundle. The full MP4 is only rendered when Tobias asks for it. The audio can be heard as `mix.mp3` on its own.
+- **Status**: active
+
+### D-234 · Collage: sound is serene, natural, pure
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("make the sound less gamification dopamine and make it serene, easy, natural, pure"), Claude
+- **Decision**: The rhythmic marimba and the pop / riser / slam effects are gone. The bed is a slow pad (two soft sines per note, 2.2 s attack, 3 s release) on four chords of 8 s each (Cmaj9, Am9, Fmaj7, Gsus2) with a few soft felt marimba notes that ring out, low-passed and run through a synthetic room (about 2.6 s). The effects are paper and air only: a soft set-down, a slide, a rustle, a breath at every beat change, a pencil line, and a single quiet chime on the big numbers (3 and 30 in the jam, "choosing" at the end). Their peaks sit at -21 to -30 dBFS before mastering (voice peaks at -6), in the same room. The bed lifts 4 dB in pauses and the last 1.5 s, drops 6 dB under Virgil. Measured on the mp3: -14.0 LUFS integrated, -1.4 dBTP, LRA 1.7 LU. The clip is level-matched to the voice plus 1 LU before mastering.
+- **Status**: active, the sounds are still synthesised (O-013)
+
+### D-235 · Collage: subtitles are cut paper, set low
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("make the subtitles sit more towards the bottom ... chop it up per word and make each word ... rotated left or right ... part of the video itself ... if there are more ways that you can integrate it more, do that."), Claude
+- **Decision**: The black caption box is gone. Every word is its own slip of the scene's paper (cream, with about one word in four in the scene's accent), 48 px Söhne Kräftig 500, rotated 1 to 3.6 degrees left or right, a few pixels off the baseline, with the scissor edge and the print grain. Words land on the frame they are spoken (real word times from the voice-over, spread for Virgil's own words), stepped on 2s like the rest of the paper. The block is anchored at y 1490 and grows upward, so it sits above where Instagram starts its caption and comments (about y 1500) and clears Virgil's clip (bottom y 1289) on two lines. It lives inside the lens split, so it gets the same RGB fringe as the scenes, and under the same grain. Pauses stay empty on purpose.
+- **Status**: active
+
+### D-236 · Full render: lower concurrency
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("render the full video now"), Claude
+- **Decision**: The full MP4 is rendered again now (this reverses D-233 for the MP4 only; stills stay the review method). A first run at concurrency 4 crashed the browser at frame 704 (the jam scene, many filtered layers), so the render runs at concurrency 2.
 - **Status**: active
 
 ---

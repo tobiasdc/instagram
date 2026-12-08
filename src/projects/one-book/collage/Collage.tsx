@@ -13,7 +13,7 @@ import { RGBSplit, Grain } from "../../../style/surface";
 import { rand, stepped } from "../../../style/time";
 import { Beat } from "../timing";
 import { TL, TOTAL, wf, tl, chunks, VIRGIL_SRC, V_FROM, V_INTRO, V_CLIP } from "./timeline";
-import { PAL, BOOK, BOOK_SPINE, KRAFTIG, Ground, Push, useKeys, Show, Cut, Duo, Photo, Dot, T, Tag, Line, Book, Person, CollageSubtitle } from "./kit";
+import { PAL, BOOK, BOOK_SPINE, KRAFTIG, Ground, Push, useKeys, Show, Cut, Duo, Photo, Dot, T, Tag, Line, Book, Person, CollageSubtitle, SubPal } from "./kit";
 
 export const COLLAGE_TOTAL = TOTAL;
 export const MIX_SRC = "one-book/collage/mix.mp3";
@@ -557,6 +557,17 @@ const SCENES: Record<string, React.FC<{ b: Beat }>> = {
   morioka: Morioka, room: Room, virgil: Virgil, point: Point, turn: Turn, landing: Landing,
 };
 
+/** The paper each scene's subtitle slips are cut from: the scene's own palette (one in four words in its accent). */
+const SUB_PAL: Record<string, SubPal> = {
+  A: { paper: PAL.A.cream, ink: PAL.A.ink, alt: PAL.A.red, altInk: PAL.A.cream },
+  B: { paper: PAL.B.cream, ink: PAL.B.ink, alt: PAL.B.mustard, altInk: PAL.B.ink },
+  C: { paper: PAL.C.cream, ink: PAL.C.ink, alt: PAL.C.ink, altInk: PAL.C.cream },
+  D: { paper: PAL.D.cream, ink: PAL.D.ink, alt: PAL.D.yellow, altInk: PAL.D.ink },
+};
+const SCENE_PAL: Record<string, string> = {
+  "cold-open": "A", flex: "C", problem: "B", "usual-fix": "D", jam: "A", asterisk: "C", morioka: "D", room: "B", virgil: "C", point: "A", turn: "D", landing: "B",
+};
+
 const Collage: React.FC = () => {
   void tl; void V_CLIP;
   return (
@@ -571,8 +582,11 @@ const Collage: React.FC = () => {
             return <Sequence key={b.id} from={b.from} durationInFrames={b.dur} name={b.id}><Sc b={b} /></Sequence>;
           })}
         </AbsoluteFill>
+        {/* subtitles are cut paper too: they sit inside the same lens split and under the same grain as the scenes */}
+        <AbsoluteFill>
+          {chunks.map((c, i) => c.text ? <CollageSubtitle key={i} id={i} words={c.words} at={c.at} until={chunks[i + 1]?.at ?? COLLAGE_TOTAL} pal={SUB_PAL[SCENE_PAL[c.beat]]} /> : null)}
+        </AbsoluteFill>
       </RGBSplit>
-      {chunks.map((c, i) => c.text ? <CollageSubtitle key={i} text={c.text} at={c.at} until={chunks[i + 1]?.at ?? COLLAGE_TOTAL} /> : null)}
       <Grain opacity={0.08} />
     </AbsoluteFill>
   );

@@ -59,18 +59,52 @@ const SUBS: Record<string, Sub[]> = {
   landing: [["you", 0, "You don't become a destination"], ["by", 0, "by carrying everything."], ["you", 1, null]],
 };
 
-export const chunks = (() => {
-  const out: { text: string | null; at: number }[] = [];
+export type SubWord = { w: string; at: number };
+export type Chunk = { text: string | null; at: number; words: SubWord[]; beat: string };
+
+/** Index of the nth word of a beat that starts with `key` (the same hit `wf` uses). */
+const wi = (b: Beat, key: string, n = 0) => {
+  const k = norm(key), hits: number[] = [];
+  b.words.forEach((w, i) => { if (norm(w.w).startsWith(k)) hits.push(i); });
+  return hits[n] ?? hits[hits.length - 1] ?? 0;
+};
+
+/** The words of a chunk, each with the frame it is said: real word times when the tokens line up, spread between the first and last token when not. */
+const wordTimes = (b: Beat, text: string, a: number, z: number): SubWord[] => {
+  const words = text.split(" "), tok = b.words.slice(a, z);
+  if (!tok.length) return words.map((w) => ({ w, at: b.from }));
+  if (tok.length === words.length) return words.map((w, k) => ({ w, at: b.from + tok[k].f }));
+  const f0 = tok[0].f, f1 = tok[tok.length - 1].f;
+  return words.map((w, k) => ({ w, at: b.from + Math.round(f0 + ((f1 - f0) * k) / Math.max(1, words.length - 1)) }));
+};
+
+/** Virgil's own words are timed from the clip: spread over the stretch he speaks, with room left for his pause. */
+const spread = (text: string, s0: number, s1: number): SubWord[] => {
+  const words = text.split(" ");
+  return words.map((w, k) => ({ w, at: s0 + Math.round((s1 - s0) * 0.8 * (k / words.length)) }));
+};
+
+export const chunks: Chunk[] = (() => {
+  const out: Chunk[] = [];
   TL.forEach((b) => {
     if (b.id === "virgil") {
-      out.push({ text: "The designer Virgil Abloh once put it like this.", at: b.from });
-      out.push({ text: "If I put this candle in an all-white gallery space,", at: clipFrame(7.7) });
-      out.push({ text: "it looks like a piece of art.", at: clipFrame(11.16) });
-      out.push({ text: "If I put it in a garage,", at: clipFrame(12.78) });
-      out.push({ text: "it looks like a piece of trash.", at: clipFrame(14.9) });
+      const intro = "The designer Virgil Abloh once put it like this.";
+      out.push({ text: intro, at: b.from, words: wordTimes(b, intro, 0, intro.split(" ").length), beat: b.id });
+      const lines: [number, string, number][] = [
+        [7.7, "If I put this candle in an all-white gallery space,", 11.16], [11.16, "it looks like a piece of art.", 12.78],
+        [12.78, "If I put it in a garage,", 14.9], [14.9, "it looks like a piece of trash.", 16.3],
+      ];
+      lines.forEach(([a, text, z]) => out.push({ text, at: clipFrame(a), words: spread(text, clipFrame(a), clipFrame(z)), beat: b.id }));
       return;
     }
-    (SUBS[b.id] ?? []).forEach(([key, n, text, off = 0]) => out.push({ text, at: b.from + wf(b, key, n) + off }));
+    const subs = SUBS[b.id] ?? [];
+    const starts = subs.map(([key, n, , off = 0]) => wi(b, key, n) - (off < 0 ? 1 : 0));
+    subs.forEach(([key, n, text, off = 0], i) => {
+      if (text === null) { out.push({ text: null, at: b.from + wf(b, key, n) + off, words: [], beat: b.id }); return; }
+      const z = starts[i + 1] ?? b.words.length;
+      const words = wordTimes(b, text, starts[i], z);
+      out.push({ text, at: words[0].at, words, beat: b.id });
+    });
   });
   return out;
 })();
