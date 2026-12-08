@@ -1,0 +1,56 @@
+{
+  "flex": {
+    "letter": "B",
+    "title": "Desktop week, dragged into place",
+    "note": "",
+    "chat": "on 1, B is good, but remove 'this week'"
+  },
+  "problem": {
+    "letter": "A",
+    "title": "Your A on cotton rag paper",
+    "note": ""
+  },
+  "usual-fix": {
+    "letter": "B",
+    "title": "Three waves on the VO (clip)",
+    "note": ""
+  },
+  "jam": {
+    "letter": "B",
+    "title": "'bought' on a slip under each label",
+    "note": ""
+  },
+  "asterisk": {
+    "letter": null,
+    "title": null,
+    "note": "",
+    "chat": "for 5 i need something simpler, like the round 1 version. but make bunch of different versions of that style"
+  },
+  "morioka": {
+    "letter": null,
+    "title": null,
+    "note": "",
+    "chat": "6 its too busy, just one bg block raster at very very very low opacity."
+  },
+  "virgil": {
+    "letter": null,
+    "title": null,
+    "note": "i just want the video of him playing here on black/antracite or something."
+  },
+  "point": {
+    "letter": "B",
+    "title": "Where the design goes: rings",
+    "note": "remove the 'shelf' 'room, the candle now looks a bit weird, make it more simple white bar and yellow flame, same size and position like the red book in the circle. maybe make it an other color circle, like brown."
+  },
+  "turn": {
+    "letter": "B",
+    "title": "Bigger cubbies, bigger paper",
+    "note": "remove 'this one' and center it.",
+    "chat": "for 9, use this color pallette. the book has the yellow color and everything around it has the blue tones in all kind of shades."
+  },
+  "landing": {
+    "letter": "B",
+    "title": "Through the open door",
+    "note": "remove everything around it, only photo on bg. no paper under it or frame."
+  }
+}

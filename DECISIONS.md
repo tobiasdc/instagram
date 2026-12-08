@@ -212,6 +212,11 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Round 2 picks are recorded in `projects/one-book/picks-round2.json`. Round 3 (`options/r3.tsx`, composition `OneBookOptions3`) covers only the beats still open; picks go to `picks3`. Options that need motion are marked `anim: true`, rendered as clips (`OneBookClip3-<n>`, with the beat's VO) and play in the picker. Build: `python3 scripts/build-picker.py <beats.json> --round 3`.
 - **Status**: active
 
+### D-115 · Picker round 4
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: Round 4 lives on the same picker page and saves to collection `picks4`. Each scene's dashed card shows the round 3 pick with both the page note and any chat note; scenes with no round 3 pick show what round 3 showed. A scene can now have up to eight options (the empty-handed beat has six).
+- **Status**: active
+
 ## Project: one-book ("Why does this bookstore only sell one book?")
 
 ### D-201 · Keep the paper direction, ignore the script's style notes
@@ -251,6 +256,41 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-208 · Landing is one photo
 - **Date**: 2026-12-08 · **Decided by**: Tobias
 - **Decision**: The landing is a single photo of the shop, centred on layered cream and white paper, nothing else.
+- **Status**: superseded by D-213
+
+### D-209 · Locked scenes after round 3
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Flex = round 3 B (desktop week, the orange bar dragged in), without the 'This week' heading. Problem = round 3 A (bars on cotton). Usual fix = round 3 B (three-waves clip). Jam = round 3 B ('bought' slips). Round 3 picks and notes are in `projects/one-book/picks-round3.json`, chat notes under `chat`.
+- **Status**: active
+
+### D-210 · The turn: one yellow book, everything else blue
+- **Date**: 2026-12-08 · **Decided by**: Tobias (palette, from a product-photo reference), Claude (mapping)
+- **Decision**: The turn is round 3 B (3 by 4 paper case) without 'this one', centred above the subtitle. The one book is Geel; the case, spines, back and ground are shades of the Hemel ramp (+80 to −80), each spine keeping its lightness. A soft dark-teal vignette, as in the reference.
+- **Status**: active
+
+### D-211 · The point: rings, plain candle
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The point is round 3 B (two target diagrams) without the 'shelf' and 'room' labels. The candle is a plain white bar with a yellow flame, the size and place of the red book below, in a brown centre ring.
+- **Status**: active
+
+### D-212 · Empty-handed in the round 1 style
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The empty-handed beat goes back to the round 1 look (black label, a big red cut glyph, a newsprint slip, mauve newsprint ground), in several simple variations. Doors and figures are out.
+- **Status**: active
+
+### D-213 · The landing is the photo alone
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Supersedes D-208. The landing is the photo through the open door (storefront.jpg), alone on a plain cream ground: no paper under it, no border, no frame.
+- **Status**: active
+
+### D-214 · Virgil is the clip itself
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The Virgil beat shows a video of Abloh speaking, on black or antraciet, nothing else. Until the clip exists the options use a placeholder still (D-204 photo). See O-011.
+- **Status**: active
+
+### D-215 · Morioka: one faint grid
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Round 3's layered grid sheets were too busy. The Morioka chain sits on one plain sheet with a single block grid at about 5 to 8% strength.
 - **Status**: active
 
 ---
@@ -264,6 +304,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-005 · Price tag.** The ¥3,000 on the candle (beat "point") was invented as a placeholder. Real price or no price?
 - ~~O-006 · Ransom letters.~~ Resolved by D-011. Was: The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
 - **O-007 · Underbush in the repo.** The Underbush font files are committed to the private repo (D-009). Fine, or gitignore them like Söhne?
-- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 waiting, collection `picks3` (D-114). Virgil has no pick yet.
+- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 done (`picks-round3.json`); round 4 waiting, collection `picks4` (D-115).
 - **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.
 - **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
+- **O-011 · Abloh clip.** D-214 needs the actual video of Abloh saying the candle line: the file, where it comes from, and whether we may use it (and the credit). This also settles the wording in D-205.

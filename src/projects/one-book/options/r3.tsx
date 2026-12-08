@@ -13,7 +13,7 @@ import { STUFF } from "./r2a";
 
 export type Opt3 = { t: string; n: string; C: React.FC; f?: number; anim?: boolean };
 const pen = BALLPOINT;
-const H = (text: string, x: number, y: number, size = 60, color: string = pen, rotate = 0) => (
+export const H = (text: string, x: number, y: number, size = 60, color: string = pen, rotate = 0) => (
   <Hand text={text} at={0} style={{ left: x, top: y, fontSize: size, transform: `rotate(${rotate}deg)`, whiteSpace: "nowrap" }} color={color} />
 );
 
@@ -35,7 +35,7 @@ const deckle = (w: number, h: number, seed: number, amp = 5) => {
   edge(Math.round(h / 5), (t, o) => [o, h - t * h]);
   return `polygon(${pts.join(",")})`;
 };
-const Sheet: React.FC<{ x: number; y: number; w: number; h: number; color: string; kind?: PaperKind; rotate?: number; seed?: number; lift?: number; deck?: boolean; children?: React.ReactNode }> = ({
+export const Sheet: React.FC<{ x: number; y: number; w: number; h: number; color: string; kind?: PaperKind; rotate?: number; seed?: number; lift?: number; deck?: boolean; children?: React.ReactNode }> = ({
   x, y, w, h, color, kind = "cotton", rotate = 0, seed = 1, lift = 0.5, deck = true, children,
 }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `rotate(${rotate}deg)`,
@@ -47,7 +47,7 @@ const Sheet: React.FC<{ x: number; y: number; w: number; h: number; color: strin
   </div>
 );
 /** Squared paper ("block raster"): printed grid on a sheet, the ink slightly broken by the paper. */
-const GridSheet: React.FC<{ x: number; y: number; w: number; h: number; rotate?: number; color?: string; line?: string; cell?: number; seed?: number; major?: boolean; deck?: boolean; lift?: number }> = ({
+export const GridSheet: React.FC<{ x: number; y: number; w: number; h: number; rotate?: number; color?: string; line?: string; cell?: number; seed?: number; major?: boolean; deck?: boolean; lift?: number }> = ({
   x, y, w, h, rotate = 0, color = brand.wit, line = "rgba(70,127,178,.34)", cell = 38, seed = 1, major = false, deck = false, lift = 0.45,
 }) => (
   <Sheet x={x} y={y} w={w} h={h} color={color} kind="card" rotate={rotate} seed={seed} deck={deck} lift={lift}>
@@ -64,7 +64,7 @@ const Drop: React.FC<{ at: number; seed: number; dy?: number; children: React.Re
   if (!p.visible) return null;
   return <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${p.x}px, ${p.y}px)` }}>{children}</div>;
 };
-const Txt: React.FC<{ x: number; y: number; w?: number; size: number; color?: string; weight?: number; children: React.ReactNode; align?: "left" | "center" | "right"; style?: React.CSSProperties }> = ({
+export const Txt: React.FC<{ x: number; y: number; w?: number; size: number; color?: string; weight?: number; children: React.ReactNode; align?: "left" | "center" | "right"; style?: React.CSSProperties }> = ({
   x, y, w, size, color = INK, weight = 400, children, align = "left", style,
 }) => <div style={{ position: "absolute", left: x, top: y, width: w, fontFamily: fonts.sans, fontWeight: weight, fontSize: size, lineHeight: 1.1, color, textAlign: align, ...style }}>{children}</div>;
 
@@ -77,7 +77,7 @@ const Txt: React.FC<{ x: number; y: number; w?: number; size: number; color?: st
 const C = { green: "#0A4C1F", orange: brand.oranje, amber: "#F18E33", black: brand.zwart, peach: "#FAD5B3", paper: "#FFF8F0" } as const;
 type Ev = { d: number; h0: number; h1: number; t: string; c: string; slot?: boolean };
 /** A week view of a calendar app, printed and cut: the grid is ink on paper, every event is its own cut-paper block. */
-const WeekGrid: React.FC<{ w: number; h: number; start: number; hours: number; events: Ev[]; ink?: string; head?: number; gut?: number; days?: string[]; size?: number; seed?: number }> = ({
+export const WeekGrid: React.FC<{ w: number; h: number; start: number; hours: number; events: Ev[]; ink?: string; head?: number; gut?: number; days?: string[]; size?: number; seed?: number }> = ({
   w, h, start, hours, events, ink = C.black, head = 70, gut = 64, days = ["Mon 8", "Tue 9", "Wed 10", "Thu 11", "Fri 12", "Sat 13", "Sun 14"], size = 22, seed = 1,
 }) => {
   const cw = (w - gut) / 7, rh = (h - head) / hours;
@@ -109,28 +109,12 @@ const WeekGrid: React.FC<{ w: number; h: number; start: number; hours: number; e
   );
 };
 const MO = (d: number, slot = false, h0 = 11, h1 = 13): Ev => ({ d, h0, h1, t: "Morioka Shoten", c: C.orange, slot });
-export const FLEX3: Opt3[] = [
-  { t: "Phone week, slotted in every day", n: "Your colours: a black paper phone on peach, a week view on its screen. Other plans in green and amber, and the same orange 'Morioka Shoten' block at 11:00 every day. Thursday's block is still being slotted in.", C: () => (
-    <><PaperGround color={C.peach} kind="sugar" />
-      <PaperPiece color={C.black} seed={1} lift={0.8} radius="88px" print="normal" style={{ left: 150, top: 150, width: 780, height: 1320 }}>
-        <div style={{ position: "absolute", left: 26, top: 26, right: 26, bottom: 26, borderRadius: 64, overflow: "hidden", background: C.paper }}>
-          <Fibre opacity={0.4} relief={0.3} seed={2} />
-          <Txt x={40} y={52} size={52} weight={600}>Tokyo</Txt>
-          <Txt x={40} y={114} size={26} style={{ opacity: 0.6 }}>8 to 14 June</Txt>
-          <div style={{ position: "absolute", left: 0, top: 170, width: 728, height: 1080 }}>
-            <WeekGrid w={720} h={1080} start={8} hours={11} size={21} seed={3} events={[
-              { d: 0, h0: 8, h1: 10, t: "Land HND", c: C.green }, { d: 0, h0: 14, h1: 16, t: "Hotel", c: C.amber }, { d: 1, h0: 15, h1: 17, t: "Itoya", c: C.green },
-              { d: 2, h0: 8, h1: 9.5, t: "Tsukiji", c: C.amber }, { d: 3, h0: 14, h1: 16, t: "21_21", c: C.green }, { d: 4, h0: 16, h1: 18, t: "Nezu", c: C.amber },
-              { d: 5, h0: 14, h1: 17, t: "Daikan-yama", c: C.green }, { d: 6, h0: 15, h1: 18, t: "Fly home", c: C.amber },
-              ...[0, 1, 2, 4, 5, 6].map((d) => MO(d)), MO(3, true)]} />
-          </div>
-        </div>
-      </PaperPiece></>) },
-  { t: "Desktop week, dragged into place", n: "A desktop calendar printed big on cream, laid on dark green. In the all-day row, a long orange cut-paper bar 'Morioka Shoten · one book, all week' is being dragged in by a black paper cursor, its dashed slot waiting.", C: () => {
-    const X = 60, Y = 300, Wd = 960, Ht = 1020;
+/** Flex B: the desktop week. Round 4 drops the 'This week' heading (head=false) and lifts the calendar to the optical centre. */
+export const DesktopWeek: React.FC<{ head?: boolean; Y?: number }> = ({ head = false, Y = head ? 300 : 250 }) => {
+    const X = 60, Wd = 960, Ht = 1020;
     return (
       <><PaperGround color={C.green} kind="card" />
-        <Txt x={70} y={150} size={64} weight={600} color={C.peach}>This week</Txt>
+        {head && <Txt x={70} y={150} size={64} weight={600} color={C.peach}>This week</Txt>}
         <PaperPiece color={C.paper} seed={1} lift={0.6} rotate={-1} print="normal" style={{ left: X, top: Y, width: Wd, height: Ht }}>
           <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 64, background: C.black }} />
           <Txt x={28} y={16} size={28} weight={500} color={C.peach}>‹  ›   June 2026</Txt>
@@ -151,7 +135,25 @@ export const FLEX3: Opt3[] = [
           <Txt x={18} y={14} size={28} weight={600} color={C.paper}>Morioka Shoten · one book, all week</Txt>
         </PaperPiece>
         <Shape x={X + 640} y={Y + 120} w={70} h={100} color={C.black} seed={6} lift={0.8} d="M 0 0 L 0 78 L 20 60 L 34 96 L 48 90 L 34 55 L 62 55 Z" /></>);
-  } },
+};
+export const FLEX3: Opt3[] = [
+  { t: "Phone week, slotted in every day", n: "Your colours: a black paper phone on peach, a week view on its screen. Other plans in green and amber, and the same orange 'Morioka Shoten' block at 11:00 every day. Thursday's block is still being slotted in.", C: () => (
+    <><PaperGround color={C.peach} kind="sugar" />
+      <PaperPiece color={C.black} seed={1} lift={0.8} radius="88px" print="normal" style={{ left: 150, top: 150, width: 780, height: 1320 }}>
+        <div style={{ position: "absolute", left: 26, top: 26, right: 26, bottom: 26, borderRadius: 64, overflow: "hidden", background: C.paper }}>
+          <Fibre opacity={0.4} relief={0.3} seed={2} />
+          <Txt x={40} y={52} size={52} weight={600}>Tokyo</Txt>
+          <Txt x={40} y={114} size={26} style={{ opacity: 0.6 }}>8 to 14 June</Txt>
+          <div style={{ position: "absolute", left: 0, top: 170, width: 728, height: 1080 }}>
+            <WeekGrid w={720} h={1080} start={8} hours={11} size={21} seed={3} events={[
+              { d: 0, h0: 8, h1: 10, t: "Land HND", c: C.green }, { d: 0, h0: 14, h1: 16, t: "Hotel", c: C.amber }, { d: 1, h0: 15, h1: 17, t: "Itoya", c: C.green },
+              { d: 2, h0: 8, h1: 9.5, t: "Tsukiji", c: C.amber }, { d: 3, h0: 14, h1: 16, t: "21_21", c: C.green }, { d: 4, h0: 16, h1: 18, t: "Nezu", c: C.amber },
+              { d: 5, h0: 14, h1: 17, t: "Daikan-yama", c: C.green }, { d: 6, h0: 15, h1: 18, t: "Fly home", c: C.amber },
+              ...[0, 1, 2, 4, 5, 6].map((d) => MO(d)), MO(3, true)]} />
+          </div>
+        </div>
+      </PaperPiece></>) },
+  { t: "Desktop week, dragged into place", n: "A desktop calendar printed big on cream, laid on dark green. In the all-day row, a long orange cut-paper bar 'Morioka Shoten · one book, all week' is being dragged in by a black paper cursor, its dashed slot waiting.", C: () => <DesktopWeek head /> },
   { t: "One day, a gap kept for the shop", n: "A Saturday day view, printed on a tall peach card on black: breakfast, stationery, a museum, a garden, all in green and amber. At 12:00 an empty dashed slot, and the orange 'Morioka Shoten, Ginza' block going into it from the side.", C: () => {
     const X = 150, Y = 160, Wd = 780, Ht = 1260, t0 = 8, n = 11, rh = (Ht - 220) / n, top = Y + 200;
     const ev: [number, number, string, string][] = [[8.5, 9.75, "Breakfast, Tsukiji", C.green], [10, 11.5, "Itoya, stationery", C.amber], [14, 15.75, "21_21 Design Sight", C.green], [16.25, 18, "Nezu museum garden", C.amber]];
@@ -406,7 +408,7 @@ export const ASTERISK3: Opt3[] = [
 /* ================================================================== */
 /* 7. Morioka: your E on squared paper, thicker marker, a sheet under. */
 /* ================================================================== */
-const MoriokaChain: React.FC<{ mk?: string }> = ({ mk = BALLPOINT }) => (
+export const MoriokaChain: React.FC<{ mk?: string }> = ({ mk = BALLPOINT }) => (
   <>
     <Snap src="map-ginza-1946.jpg" x={60} y={160} w={520} h={480} zoom={2.4} pos="51.5% 32%" seed={1} rotate={-3} />
     <Sticker x={322} y={398} d={34} />
@@ -449,8 +451,11 @@ export const MORIOKA3: Opt3[] = [
 /* ================================================================== */
 /* 11. The turn: your A, every book cut from paper.                     */
 /* ================================================================== */
-const PaperBooks: React.FC<{ w: number; h: number; seed: number; gaps?: number; lean?: number; labels?: boolean }> = ({ w, h, seed, gaps = 0.1, lean = 0.7, labels = true }) => {
-  const items = plan(w, h - 20, seed, gaps, lean);
+type Pal = (c: string, k: number) => string;
+const PaperBooks: React.FC<{ w: number; h: number; seed: number; gaps?: number; lean?: number; labels?: boolean; pal?: Pal }> = ({ w, h, seed, gaps = 0.1, lean = 0.7, labels = true, pal }) => {
+  const items = plan(w, h - 20, seed, gaps, lean).map((it, n) => !pal ? it
+    : it.kind === "book" ? { ...it, c: pal(it.c, seed * 7 + n) }
+    : it.kind === "stack" ? { ...it, books: it.books.map((b, m) => ({ ...b, c: pal(b.c, seed * 7 + n * 3 + m) })) } : it);
   return (
     <>
       {items.map((it, i) => {
@@ -484,29 +489,32 @@ const CUBBY = (cols: number, rows: number, cw: number, ch: number, t: number) =>
   }
   return d;
 };
-const PaperLit: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+type Lit = { glow: [string, string, string]; stand: string; book: string; shade: string };
+const LIT: Lit = { glow: ["#FFF1CF", "#E8D5AE", "#B9A27D"], stand: "#6B4F35", book: brand.geel, shade: brand.creme };
+const PaperLit: React.FC<{ w: number; h: number; lit?: Lit }> = ({ w, h, lit = LIT }) => (
   <>
-    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 55% at 50% 34%, #FFF1CF, #E8D5AE 55%, #B9A27D)" }} />
+    <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 60% 55% at 50% 34%, ${lit.glow[0]}, ${lit.glow[1]} 55%, ${lit.glow[2]})` }} />
     <PaperPiece color={brand.antraciet} seed={81} lift={0.1} style={{ left: w / 2 - 2, top: 0, width: 4, height: h * 0.24 }} />
-    <Shape x={w / 2 - 32} y={h * 0.24} w={64} h={30} color={brand.creme} seed={82} lift={0.4} d="M 30 0 L 70 0 L 100 100 L 0 100 Z" />
-    <PaperPiece color="#6B4F35" seed={83} lift={0.4} style={{ left: w / 2 - 46, top: h * 0.8, width: 92, height: h * 0.08 }} />
-    <Cover x={w / 2 - 40} y={h * 0.42} w={80} h={h * 0.39} color={brand.geel} seed={84} ink={INK} title="One" />
+    <Shape x={w / 2 - 32} y={h * 0.24} w={64} h={30} color={lit.shade} seed={82} lift={0.4} d="M 30 0 L 70 0 L 100 100 L 0 100 Z" />
+    <PaperPiece color={lit.stand} seed={83} lift={0.4} style={{ left: w / 2 - 46, top: h * 0.8, width: 92, height: h * 0.08 }} />
+    <Cover x={w / 2 - 40} y={h * 0.42} w={80} h={h * 0.39} color={lit.book} seed={84} ink={INK} title="One" />
   </>
 );
-const PaperCase: React.FC<{ x: number; y: number; cols: number; rows: number; cw: number; ch: number; special: number; seed: number; labels?: boolean }> = ({ x, y, cols, rows, cw, ch, special, seed, labels = true }) => {
+export type CaseLook = { back: string; frame: string; pal?: Pal; lit?: Lit; shade?: string };
+export const PaperCase: React.FC<{ x: number; y: number; cols: number; rows: number; cw: number; ch: number; special: number; seed: number; labels?: boolean; look?: CaseLook }> = ({ x, y, cols, rows, cw, ch, special, seed, labels = true, look }) => {
   const t = 18, W = cols * cw + t, Ht = rows * ch + t;
   return (
     <div style={{ position: "absolute", left: x, top: y, width: W, height: Ht }}>
-      <PaperPiece color="#3E2E22" seed={seed} lift={0.9} print="normal" style={{ left: 0, top: 0, width: W, height: Ht }} />
+      <PaperPiece color={look?.back ?? "#3E2E22"} seed={seed} lift={0.9} print="normal" style={{ left: 0, top: 0, width: W, height: Ht }} />
       {Array.from({ length: cols * rows }).map((_, i) => {
         const cx = t + (i % cols) * cw, cy = t + Math.floor(i / cols) * ch;
         return (
           <div key={i} style={{ position: "absolute", left: cx, top: cy, width: cw - t, height: ch - t, overflow: "hidden" }}>
-            {i === special ? <PaperLit w={cw - t} h={ch - t} /> : <PaperBooks w={cw - t} h={ch - t} seed={seed * 31 + i} gaps={0.12 + rand(seed + i) * 0.14} labels={labels} />}
-            <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 10px 14px rgba(0,0,0,.45), inset 6px 0 10px rgba(0,0,0,.25)", pointerEvents: "none" }} />
+            {i === special ? <PaperLit w={cw - t} h={ch - t} lit={look?.lit} /> : <PaperBooks w={cw - t} h={ch - t} seed={seed * 31 + i} gaps={0.12 + rand(seed + i) * 0.14} labels={labels} pal={look?.pal} />}
+            <div style={{ position: "absolute", inset: 0, boxShadow: look?.shade ?? "inset 0 10px 14px rgba(0,0,0,.45), inset 6px 0 10px rgba(0,0,0,.25)", pointerEvents: "none" }} />
           </div>);
       })}
-      <Shape x={0} y={0} w={W} h={Ht} evenodd color="#9A7148" seed={seed + 1} lift={0.6} d={CUBBY(cols, rows, cw, ch, t)}>
+      <Shape x={0} y={0} w={W} h={Ht} evenodd color={look?.frame ?? "#9A7148"} seed={seed + 1} lift={0.6} d={CUBBY(cols, rows, cw, ch, t)}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 2px, transparent 2px 13px)" }} />
       </Shape>
     </div>
