@@ -1,6 +1,7 @@
 // "Collage" kit: flat cut paper, printed ink, real halftone photographs. No light, no shadows, no props.
 // Palettes are taken from four collage references (olive/red/cream, deep green/orange/mustard, red/cream/tan, blue/yellow/orange).
 // Everything is placed on 2s like paper moved by hand (usePlace); everything shares one print grain (Ground + Grain).
+// Type: Söhne Kräftig (500) only, no Underbush, no other weight (D-228).
 import React from "react";
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { usePlace, EDGE_VARIANTS } from "../../../style/paper";
@@ -8,6 +9,9 @@ import { InkPath } from "../../../style/marks";
 import { Camera } from "../../../style/surface";
 import { rand, stepped } from "../../../style/time";
 import { fonts } from "../../../style/theme";
+
+/** Söhne Kräftig. The only weight this cut uses. */
+export const KRAFTIG = 500;
 
 /** One colour combination per setting. Shapes only use their own palette plus ink and cream. */
 export const PAL = {
@@ -105,8 +109,10 @@ const Shell: React.FC<Common & { children: React.ReactNode }> = ({ x, y, w, h, r
   );
 };
 
+export type Tex = "orange" | "mustard" | "red" | "cream" | "orange-lite" | "mustard-lite";
+
 /** A cut sheet: flat colour, or a CSS background (patterns), or a marbled ink texture. */
-export const Cut: React.FC<Common & { color?: string; bg?: string; tex?: "orange" | "mustard" | "red" | "cream"; shape?: CutShape; round?: string; children?: React.ReactNode }> = ({ color, bg, tex, shape = "rect", round, children, ...c }) => {
+export const Cut: React.FC<Common & { color?: string; bg?: string; tex?: Tex; shape?: CutShape; round?: string; children?: React.ReactNode }> = ({ color, bg, tex, shape = "rect", round, children, ...c }) => {
   const seed = c.seed ?? 1;
   const fill: React.CSSProperties = tex
     ? { backgroundImage: url(`collage/marble-${tex}.png`), backgroundSize: `${Math.round(Math.max(c.w, c.h) * 1.5)}px`, backgroundPosition: `${-Math.round(rand(seed) * 400)}px ${-Math.round(rand(seed + 3) * 400)}px` }
@@ -159,27 +165,27 @@ export const Dot: React.FC<{ x: number; y: number; r: number; color: string; at?
 /* ---------------- type ---------------- */
 
 /** Type printed on the sheet: big, flat, tight, no shadow. */
-export const T: React.FC<{ x: number; y: number; size: number; color: string; at?: number; seed?: number; weight?: 400 | 500 | 600; w?: number; align?: "left" | "center" | "right"; rotate?: number; children: React.ReactNode }> = ({
-  x, y, size, color, at = 0, seed = 3, weight = 600, w, align = "left", rotate = 0, children,
+export const T: React.FC<{ x: number; y: number; size: number; color: string; at?: number; seed?: number; w?: number; align?: "left" | "center" | "right"; rotate?: number; lh?: number; from?: Entry; children: React.ReactNode }> = ({
+  x, y, size, color, at = 0, seed = 3, w, align = "left", rotate = 0, lh = 1.02, from, children,
 }) => {
-  const p = usePlace(at, seed, { x: 0, y: -22, r: 0 });
+  const p = usePlace(at, seed, from ?? { x: 0, y: -22, r: 0 });
   if (!p.visible) return null;
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, transform: `translate(${p.x}px, ${p.y}px) rotate(${rotate}deg)`, fontFamily: fonts.sans, fontWeight: weight, fontSize: size,
-      lineHeight: 1.02, letterSpacing: size > 90 ? "-0.045em" : "-0.02em", color, textAlign: align, whiteSpace: "nowrap" }}>{children}</div>
+    <div style={{ position: "absolute", left: x, top: y, width: w, transform: `translate(${p.x}px, ${p.y}px) rotate(${rotate}deg)`, fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: size,
+      lineHeight: lh, letterSpacing: size > 90 ? "-0.04em" : "-0.02em", color, textAlign: align, whiteSpace: "nowrap" }}>{children}</div>
   );
 };
 
 /** A label strip: a block of paper with a line of type on it, width follows the text. */
-export const Tag: React.FC<{ x: number; y: number; bg: string; ink: string; size?: number; at?: number; seed?: number; rotate?: number; sub?: string; children: React.ReactNode }> = ({
-  x, y, bg, ink, size = 34, at = 0, seed = 2, rotate = 0, sub, children,
+export const Tag: React.FC<{ x: number; y: number; bg: string; ink: string; size?: number; at?: number; seed?: number; rotate?: number; sub?: string; from?: Entry; children: React.ReactNode }> = ({
+  x, y, bg, ink, size = 34, at = 0, seed = 2, rotate = 0, sub, from, children,
 }) => {
-  const p = usePlace(at, seed, { x: (rand(seed) - 0.5) * 60, y: 0, r: 0 });
+  const p = usePlace(at, seed, from ?? { x: (rand(seed) - 0.5) * 60, y: 0, r: 0 });
   if (!p.visible) return null;
   return (
     <div style={{ position: "absolute", left: x, top: y, transform: `translate(${p.x}px, ${p.y}px) rotate(${rotate + p.r}deg)`, background: bg, color: ink, padding: `${size * 0.32}px ${size * 0.6}px`, fontFamily: fonts.sans, whiteSpace: "nowrap" }}>
-      <div style={{ fontWeight: 600, fontSize: size, lineHeight: 1.08, letterSpacing: "-0.015em" }}>{children}</div>
-      {sub && <div style={{ fontWeight: 400, fontSize: size * 0.62, lineHeight: 1.1, opacity: 0.8, marginTop: size * 0.12 }}>{sub}</div>}
+      <div style={{ fontWeight: KRAFTIG, fontSize: size, lineHeight: 1.08, letterSpacing: "-0.015em" }}>{children}</div>
+      {sub && <div style={{ fontWeight: KRAFTIG, fontSize: size * 0.62, lineHeight: 1.1, opacity: 0.8, marginTop: size * 0.12 }}>{sub}</div>}
     </div>
   );
 };
@@ -204,16 +210,34 @@ export const Book: React.FC<{ x: number; y: number; w?: number; h?: number; at?:
     <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: w * 0.085, background: spine }} />
     {label && (
       <div style={{ position: "absolute", left: w * 0.22, right: w * 0.16, top: h * 0.14, height: h * 0.19, background: labelBg, display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: fonts.sans, fontWeight: 600, fontSize: h * 0.085, letterSpacing: "-0.02em", color: ink }}>{label}</div>
+        fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: h * 0.085, letterSpacing: "-0.02em", color: ink }}>{label}</div>
     )}
     <div style={{ position: "absolute", left: w * 0.22, right: w * 0.16, bottom: h * 0.12, height: Math.max(3, h * 0.012), background: spine }} />
   </Cut>
 );
 
 /** A paper-cut person seen from above: a round head on a half-oval of shoulders. No face, no shadow. */
-export const Person: React.FC<{ x: number; y: number; s?: number; head: string; body: string; at?: number; seed?: number; tex?: "orange" | "mustard" | "red" | "cream"; rotate?: number }> = ({ x, y, s = 1, head, body, at = 0, seed = 1, tex, rotate = 0 }) => (
+export const Person: React.FC<{ x: number; y: number; s?: number; head: string; body: string; at?: number; seed?: number; tex?: Tex; rotate?: number }> = ({ x, y, s = 1, head, body, at = 0, seed = 1, tex, rotate = 0 }) => (
   <>
     <Cut x={x - 62 * s} y={y} w={124 * s} h={78 * s} color={tex ? undefined : body} tex={tex} shape="semi" at={at} seed={seed} rotate={rotate} from={{ x: 0, y: -50, r: 0 }} />
     <Cut x={x - 27 * s} y={y - 36 * s} w={54 * s} h={54 * s} color={head} shape="ellipse" at={at} seed={seed + 1} rotate={rotate} from={{ x: 0, y: -50, r: 0 }} rough={false} />
   </>
 );
+
+/** Show children only between two frames of the scene (paper that is picked up again). */
+export const Show: React.FC<{ from?: number; to?: number; children: React.ReactNode }> = ({ from = 0, to = 1e9, children }) => {
+  const f = useCurrentFrame();
+  return f >= from && f < to ? <>{children}</> : null;
+};
+
+/** Subtitle: a strip of ink with Söhne Kräftig, sitting in the caption band (0.68 to 0.76 of the height: top 1330). */
+export const CollageSubtitle: React.FC<{ text: string; at: number; until: number; top?: number }> = ({ text, at, until, top = 1330 }) => {
+  const f = useCurrentFrame();
+  if (f < at || f >= until) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "rgba(14,10,8,.94)", color: "#FBF4E4", fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: 44, lineHeight: 1.2, padding: "6px 18px", maxWidth: 700, width: "fit-content", textAlign: "center",
+        ...({ textWrap: "balance" } as React.CSSProperties) }}>{text}</div>
+    </div>
+  );
+};

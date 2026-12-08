@@ -3,7 +3,7 @@
 
     python3 -I scripts/collage.py public/one-book/collage
 
-marble-<name>.png   two-colour marbled ink (warped bands, pitted edges), like a risograph marbling.
+marble-<name>.png   two-colour marbled ink (warped bands, pitted edges), like a risograph marbling. "-lite" = veins in a darker shade, not black.
 ground.png          neutral grey, fine grain + a few paper fibres, for overlay/soft-light blending.
                     No lighting gradient on purpose: the collage is flat.
 """
@@ -74,5 +74,8 @@ if __name__ == "__main__":
     marble(7, "#E8A014", "#0F0B08", freq=5, coverage=0.44, warp=0.13).save(f"{out}/marble-mustard.png")
     marble(5, "#D93A4B", "#2A0A0E", freq=9, coverage=0.32).save(f"{out}/marble-red.png")
     marble(9, "#F4E4D2", "#2A0A0E", freq=11, coverage=0.30, vertical=True).save(f"{out}/marble-cream.png")
+    # "lite" ink for the data bars: the veins are a darker shade of the bar, not black, so the chart reads as one colour per bar (D-229)
+    marble(3, "#FF5A2B", "#C23A14", freq=7, coverage=0.26).save(f"{out}/marble-orange-lite.png")
+    marble(7, "#E8A014", "#B97A0A", freq=5, coverage=0.34, warp=0.13).save(f"{out}/marble-mustard-lite.png")
     ground().save(f"{out}/ground.png")
     print("done")

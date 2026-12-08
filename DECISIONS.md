@@ -306,7 +306,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-217 · Virgil is his own clip, on white
 - **Date**: 2026-12-08 · **Decided by**: Tobias
 - **Decision**: Supersedes the dark ground in D-214. Tobias supplied the clip (`public/one-book/assets/virgil-clip.mp4`, 640x360, 33 s, XQ watermark bottom right, source unknown). It sits 16:9 on plain white with a 70 px margin each side and rounded corners, no shadow. His line runs from 7.7 s to 16.3 s of the source, so the clip starts at 7.46 s with his own sound. The Kokoro line for this beat then needs re-timing (a short intro, then his clip), which has not been done: see O-011.
-- **Status**: active
+- **Status**: active for the Paper and Studio cuts; superseded by D-231 for the Collage cut
 
 ### D-218 · The turn: bordeaux ground
 - **Date**: 2026-12-08 · **Decided by**: Tobias (colour), Claude (shade)
@@ -358,6 +358,37 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: The real-photo layer is the shop's own photographs and the 1946 map as one-colour halftone prints (the existing `*-halftone.png`, ink coloured per setting over a sheet of paper colour, cropped into strips), plus the old Ginza, bookshop and jars halftones. Marbled ink shapes are generated (`scripts/collage.py`). No AI images. Archive photographs of strangers were tried and dropped: Wikimedia rate-limits the proxy and the Library of Congress set is wartime portraits of named people with no link to the story.
 - **Status**: active
 
+### D-228 · Collage cut approved; Söhne Kräftig 500 is the only type
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Tobias on the Collage cut: "i really like this style" (answers the wait in D-225). Then: "lets not use underbrush. and use only soehne kraftig fw-500." Every word in the Collage cut is Söhne Kräftig 500 (`KRAFTIG` in `collage/kit.tsx`: labels, headlines, big numbers, bracket glyphs, subtitles). No Underbush, no Buch, no Halbfett. The old `Hand` handwriting component is no longer used in this cut. Big type reads lighter than it did at 600; sizes were kept.
+- **Status**: active
+
+### D-229 · Collage round 2: the review fixes
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("fix:" on a frame-by-frame review that scored the reel 6/10), Claude (what to do about each point)
+- **Decision**: All 12 scenes re-laid inside Instagram's safe box (nothing that matters above y 215, below y 1290 or right of x 950; captions at y 1330, in the 0.68 to 0.76 band). Labels are 36 px and up. Frame 0 is now the hook: the question "Why does this bookstore only sell one book?", the yellow book and a huge "One book." (the first 2 s work with the sound off). The last second of the reel is that same frame again, so it loops. Jam study: the table starts on "jam table" and each panel draws the same 100 shoppers, 3 lit against 30 lit, so the tenfold jump is visible. Usual fix: three beats (spines multiplying, more shelves, more stuff at a till). Room: pieces swap and arrive one by one when it "rebuilds", weeks 10 to 14 are labelled. Turn: shelf books have varied widths, bands, labels and leans. Point: a bigger candle (and book) straddling the rings, so they read as targets and not as an eye. Chart bars use a "lite" marble (veins in a darker shade of the bar, not black, `scripts/collage.py`). Subtitles are hand-broken on clauses (`collage/timeline.ts`), spelled "flavors" like the labels, and left out where a label already says it (10,000 books, 30% did, "Morioka designs the room", the last line). The last line is now the biggest type on its frame, with the yellow book back under it.
+  Kept although the review disagreed, because Tobias locked them: the "[ ]" and "in the bag" (D-216), the rings (D-211), the shop photo alone as the ending image (D-213; the type sits under the photo, the photo itself is untouched), and the usual-fix beat itself. Not touched, as the review said: the bars at 13 to 17 s, the Morioka collage, the stepped paper motion, the voice pace.
+- **Status**: active
+
+### D-230 · Collage: a clearer Tokyo scene
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("the second scene with tokyo, 8 to 14 june i dont find clear enough. make a much clearer different scene, keep the colorstyle."), Claude
+- **Decision**: The three itinerary lanes with 21 tiny labels are gone, and so are the invented dates and stops. New scene, same red grid palette: a seven-day calendar, a yellow "One book, all week" bar laid across all seven days, then ten itinerary cards of which five carry the yellow book ("Morioka Shoten is on half of them"). The bar slides in on "one book", the cards on "half", the five books on "design world's".
+- **Status**: active
+
+### D-231 · Collage: Virgil bigger, 9:16, on the red grid
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("make the virgil video bigger and 9/16", "put a bg on it with a color combination maybe like a grid")
+- **Decision**: Supersedes D-217 for the Collage cut (the Paper and Studio cuts keep the white ground). The clip is cropped to portrait, 600 x 1067, centred a little right of the middle so his face sits in the centre and part of the can stays in. It sits on the red grid of palette C with a cream mount. The words are set big on his own words: "White gallery" and "Garage" as tags on the clip, "ART" and "TRASH" as paper strips at its sides, stepped punch-ins (1.08, 1.2, back out, 1.22). His sound is matched to the voice-over (it was about 3 LU too loud at volume 3). The source is 640 x 360, so the crop is enlarged about 3.2 times and is soft; a better source would fix that (O-011).
+- **Status**: active
+
+### D-232 · Collage: sound design as one mastered mix
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("add sound design. add like either marimba sound (known in the explainer video space) or something else, with sound effects."), Claude
+- **Decision**: Marimba, because it is the explainer sound and style/09 asks for it. `scripts/collage-audio.py` builds one file, `public/one-book/collage/mix.mp3`, which Remotion plays as a single `<Audio>`: the voice-over (compressed, peaks at -6 dBFS) with Virgil's own sound in his gap, a synthesised marimba bed (C major pentatonic arpeggios, 120 bpm, bass note and bell, 20 dB under the voice, +5 dB in the pauses and the last 1.5 s, a chord that rings out), and 239 effects (pop, tick, slide, whoosh, slam, thud, draw, till bell, marimba notes, riser) on the exact landing frame, planned in `collage/cues.ts` from the same word timings as the pictures. Master: two-pass loudnorm. Measured on the mp3: -14.1 LUFS integrated, -1.4 dBTP, LRA 2.9 LU (target -14 and -1). The last 1.9 s are no longer silent.
+- **Status**: active, the sounds are stand-ins (O-013)
+
+### D-233 · Review by stills, not by full render
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("dont render it fully but just give me frames out of it if thats faster")
+- **Decision**: Reviews of the Collage cut go out as stills and contact sheets. `scripts/stills.mjs` renders many stills from one bundle. The full MP4 is only rendered when Tobias asks for it. The audio can be heard as `mix.mp3` on its own.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -374,3 +405,5 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
 - **O-012 · Hands and cut-out photographs.** The Vox look leans on cut-out hands and faces as halftone photographs. We have none that belong to this story. Options: Tobias supplies a few (hands, a reader), or he approves spending Figma AI credits on a few cut-out plates (D-225). Until then the Collage cut uses the shop photographs, marbled ink and paper-cut figures.
 - **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the paper animatic does not yet use the clip (the Studio cut does, D-224). His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.
+- **O-013 · Licensed marimba and effects.** The marimba bed and all effects in `mix.mp3` are synthesised (D-232). They are clean and sit on the frame, but they are not Epidemic Sound quality. Before publishing: a licensed marimba track (about 120 bpm, C major) and a paper / whoosh / pop pack, or approval to keep the synthesised ones. `scripts/collage-audio.py` takes the new files in one place.
+- **O-014 · Length.** The review wanted about 75 s and a cut of the usual-fix beat. The reel is 92.1 s. Cutting or merging beats needs the Kokoro voice-over re-timed, so it was not done (D-229 keeps the beat). Decide whether to go for 75 s.
