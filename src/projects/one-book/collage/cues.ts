@@ -52,6 +52,11 @@ add(j("3"), "set", -5); add(j("3", 0, 4), "chime", 0, 1);
 add(j("6", 0, -2), "place", -2); add(j("6"), "rustle", -2); add(j("6", 0, 2), "rustle", -4);
 add(j("30"), "set", -5); add(j("30", 0, 2), "chime", 1, 2);
 
+// 6 the footnote and the empty-handed line
+add(at("asterisk", "study"), "place", -2); add(at("asterisk", "replicate"), "set", -4);
+add(at("asterisk", "bookstore"), "place", -2); add(at("asterisk", "empty"), "slide"); add(at("asterisk", "empty", 0, 1), "slide", -3);
+add(at("asterisk", "empty", 0, 5), "set", -5);
+
 // 7 Morioka
 const m = (k: string, n = 0, off = 0) => at("morioka", k, n, off);
 add(m("Morioka"), "place", -2); add(m("Morioka", 0, 8), "place", -5);

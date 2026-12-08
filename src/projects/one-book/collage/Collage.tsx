@@ -296,7 +296,7 @@ const Jam: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- 6. Empty-handed: red, cream (reference 3) ---------------- */
 
 const Asterisk: React.FC<{ b: Beat }> = ({ b }) => {
-  const P = PAL.C, e = wf(b, "empty");
+  const P = PAL.C, e = wf(b, "empty"), study = wf(b, "study"), rep = wf(b, "replicate");
   const glyph = (ch: string, x: number, dir: number) => (
     <Show from={e}>
       <GlyphIn at={e} ch={ch} x={x} dir={dir} />
@@ -305,6 +305,12 @@ const Asterisk: React.FC<{ b: Beat }> = ({ b }) => {
   return (
     <Push dur={b.dur} amt={0.04}>
       <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />
+      {/* the footnote: "that study has been hard to replicate" */}
+      <Show to={e - 2}>
+        <GlyphIn at={study} ch="*" x={330} dir={0} top={640} />
+        <Tag x={300} y={400} bg={P.cream} ink={P.ink} size={64} at={rep} seed={21} rotate={-2}>hard to replicate</Tag>
+      </Show>
+      {/* the empty-handed line */}
       <Tag x={330} y={340} bg={P.ink} ink={P.cream} size={78} at={wf(b, "bookstore")} seed={8}>in the bag</Tag>
       {glyph("[", 170, -1)}{glyph("]", 690, 1)}
       <Dot x={130} y={250} r={34} color={P.dark} at={e + 4} seed={9} />
@@ -312,10 +318,10 @@ const Asterisk: React.FC<{ b: Beat }> = ({ b }) => {
     </Push>
   );
 };
-const GlyphIn: React.FC<{ at: number; ch: string; x: number; dir: number }> = ({ at, ch, x, dir }) => {
+const GlyphIn: React.FC<{ at: number; ch: string; x: number; dir: number; top?: number }> = ({ at, ch, x, dir, top = 470 }) => {
   const f = useCurrentFrame();
   const k = Math.max(0, 1 - stepped(f - at, 2) / 6);
-  return <div style={{ position: "absolute", left: x, top: 470, fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: 620, lineHeight: 1, color: PAL.C.cream, transform: `translate(${dir * 260 * k}px, 0)`, filter: "url(#cut-3)" }}>{ch}</div>;
+  return <div style={{ position: "absolute", left: x, top, fontFamily: fonts.sans, fontWeight: KRAFTIG, fontSize: 620, lineHeight: 1, color: PAL.C.cream, transform: `translate(${dir * 260 * k}px, 0)`, filter: "url(#cut-3)" }}>{ch}</div>;
 };
 
 /* ---------------- 7. Enter Morioka: blue, yellow routed lines (reference 4) ---------------- */
@@ -575,7 +581,7 @@ const Landing: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- assembly ---------------- */
 
 const SCENES: Record<string, React.FC<{ b: Beat }>> = {
-  "cold-open": ColdOpen, flex: Flex, problem: Problem, "usual-fix": UsualFix, jam: Jam,
+  "cold-open": ColdOpen, flex: Flex, problem: Problem, "usual-fix": UsualFix, jam: Jam, asterisk: Asterisk,
   morioka: Morioka, room: Room, virgil: Virgil, point: Point, turn: Turn, landing: Landing,
 };
 
@@ -618,4 +624,4 @@ export const OneBookCollageComp: React.FC = () => (
   <Composition id="OneBookCollage" component={Collage} durationInFrames={COLLAGE_TOTAL} fps={FPS} width={W} height={H} />
 );
 
-void BOOK; void Photo; void Asterisk;
+void BOOK; void Photo;

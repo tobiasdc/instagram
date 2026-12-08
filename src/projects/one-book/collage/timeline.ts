@@ -12,14 +12,12 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9%]/g, "");
  * The scenes were drawn for the script. He says some of it in his own words, so a scene's cue word can point at the word he
  * says instead: scene key -> [word he says, nth hit (negative: counted from the end)].
  */
-const ALIAS: Record<string, Record<string, [string, number]>> = {
-  problem: { today: ["now", 0], about: ["that's", 1] },
-  jam: { "2000": ["researchers", 0], "6": ["six", 0], choice: ["options", 0] },
+export const ALIAS: Record<string, Record<string, [string, number]>> = {
+  jam: { "6": ["six", 0] },
   morioka: { jinza: ["ginza", 0] },
-  room: { rebuilds: ["changes", 0], cookbook: ["cooking", 0], ceramics: ["ceramic", 0], sometimes: ["author", 0], talking: ["and", -1], whoever: ["author", 0], walks: ["there", -1] },
-  turn: { only: ["around", 1] },
 };
 
+export const aliased = (b: Beat, k: string) => !!ALIAS[b.id]?.[norm(k)];
 const hits = (b: Beat, k: string) => b.words.filter((w) => norm(w.w).startsWith(k));
 /** Local frame (inside its beat) of the nth word that starts with `key`. */
 export const wf = (b: Beat, key: string, n = 0) => {
@@ -61,6 +59,8 @@ const LINGER = 18;   // frames a clause stays after its last word
 /** a clause never ends on one of these: the line is not finished */
 const OPEN = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "and", "but", "that", "with", "for", "so", "or", "is", "are", "by", "from", "around"]);
 const open = (w: string) => OPEN.has(norm(w));
+/** a new line likes to start on one of these */
+const STARTS = new Set(["in", "of", "to", "at", "on", "with", "for", "around", "by", "from", "because", "and", "but", "that", "which", "when", "if"]);
 const chunkBeat = (b: Beat): Chunk[] => {
   // units: a sentence, or a clause that ends on a comma or on a breath (16 frames between two word starts)
   const units: number[][] = [];
@@ -69,6 +69,10 @@ const chunkBeat = (b: Beat): Chunk[] => {
     cur.push(i);
     const next = b.words[i + 1];
     if (!next || /[.?!]$/.test(w.w) || ((/,$/.test(w.w) || next.f - w.f >= 16) && cur.length >= 2 && !open(w.w))) { units.push(cur); cur = []; }
+    else if (/,$/.test(w.w) && cur.length === 1 && units.length && !/[.?!,]$/.test(b.words[units[units.length - 1].slice(-1)[0]].w)) {
+      // a lone word that ends on a comma belongs to the clause before it ("... 10,000 | books,")
+      units[units.length - 1].push(i); cur = [];
+    }
   });
   // a unit that is too long for two lines of slips is cut into equal parts
   const out: Chunk[] = [];
@@ -79,7 +83,10 @@ const chunkBeat = (b: Beat): Chunk[] => {
     const cuts = [0];
     for (let p = 1; p < parts; p++) {
       let c = Math.round((p * u.length) / parts);
-      for (const d of [0, 1, -1, 2, -2]) { const k = c + d; if (k > cuts[cuts.length - 1] + 1 && k < u.length - 1 && !open(b.words[u[k - 1]].w)) { c = k; break; } }
+      const ok = (k: number) => k > cuts[cuts.length - 1] + 1 && k < u.length - 1 && !open(b.words[u[k - 1]].w);
+      // best: right before a preposition or conjunction ("... jam table | in the supermarket"), else the nearest cut that is not after an open word
+      const near = [0, 1, -1, 2, -2].map((d) => c + d).filter(ok);
+      c = near.find((k) => Math.abs(k - c) <= 1 && STARTS.has(norm(b.words[u[k]].w))) ?? near[0] ?? c;
       cuts.push(c);
     }
     cuts.push(u.length);

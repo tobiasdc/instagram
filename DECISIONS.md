@@ -407,17 +407,17 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-237 · Collage: Tobias's own voice is the voice-over
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("use my recording ... put in the video also my videos"), Claude
 - **Decision**: The Collage cut no longer uses Kokoro. The voice-over is Tobias's phone recording (Instagram Edits prompter, about 10 minutes, many takes of the script, on camera). The first take (raw 0 to 19.8 s, "not good" per Tobias) is skipped. `scripts/own-voice.py` cuts the best phrases out of the later takes and builds `public/one-book/own/voice-own.flac` plus `src/projects/one-book/own/timing-own.ts`, which replaces the Kokoro timing for this cut only. The Kokoro files stay in the repo for the other cuts. The 700 MB recording stays out of the repo; it is rebuilt with `python3 -I scripts/own-voice.py <recording.mp4> <workdir>`.
-- **Status**: active
+- **Status**: partly superseded by D-242 (the voice now comes from the voice memo; the on-camera shots and the pipeline stay)
 
 ### D-238 · Own voice: enhancement chain and mastering
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("make my voice sound good as a voiceover"), Claude
 - **Decision**: iPhone, storage room. The phone already gates most of the room (floor between -45 and -80 dBFS), so the clean-up is light on purpose, a heavy denoiser would make him sound underwater. Chain on the whole recording: high-pass 70 Hz, RNNoise (`arnndn`, mix 0.8), cuts at 280 and 520 Hz for boxiness and the small-room hum, boosts at 3.2 and 5.4 kHz for presence, +2 dB shelf at 8.5 kHz, compressor 2.5:1, limiter. Then every phrase is levelled to -23 dBFS speech RMS (at most 6 dB of movement), 8 ms fades at every cut. `collage-audio.py` adds a lighter second compression for his voice and the same serene bed as D-234. Measured on `mix.mp3`: -14.0 LUFS integrated, -1.5 dBTP, LRA 2.3 LU, 108.1 s. Claude cannot listen: the quality is measured and transcribed back (the assembled voice-over reads correctly through Whisper), not heard. Tobias is the ear.
-- **Status**: active, awaiting Tobias's listen
+- **Status**: partly superseded by D-243 (the chain now only treats the voice on the three camera shots)
 
 ### D-239 · Own voice: which takes, and how they are cut
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("best sounding, best looking, punchiest ... filler words help me being natural ... I talk a little slower with small breaks, I think that's fine"), Claude
 - **Decision**: Phrase-level picks, not whole takes. Whisper's word times drift up to half a second over a long file, so every cut is placed on energy (speech islands above -52 dBFS) and each island is transcribed alone. His wording stays where it is natural ("there's like photos on the wall", "the less likely they are willing to buy", "Researchers put a jam table in a supermarket"). Pauses are rebuilt and tightened (sentence 0.45 to 0.55 s, clause 0.3 to 0.4 s, inside a phrase 0.15 to 0.25 s, where the recording has 0.6 to 1.3 s of hesitation) but never removed, because he said the slower pace with small breaths is fine. Two fixes: "In 2015, he opened a shop in Ginza," is spliced to "in a small building from 1929." because in the take he said 1921; "So Yoshiyuki Morioka went the other way." and "Virgil Abloh once said it like this." are the cleanest reads of those lines. The asterisk beat is dropped: no take has "Anyone who has walked out of a bookstore empty-handed knows the feeling". Result: 108.1 s (the Kokoro cut was 92.1 s). "Half the design world's Tokyo itinerary" keeps the script wording; his "top of every designer's itinerary" variant is not used.
-- **Status**: active, see O-015 to O-017
+- **Status**: superseded by D-244 (the picks are now made from the voice memo; the rebuilt pauses stay, tighter)
 
 ### D-240 · Own voice: Tobias on camera
 - **Date**: 2026-12-08 · **Decided by**: Tobias ("put in the video also my videos ... for example at the start"), Claude
@@ -427,6 +427,36 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-241 · Collage: subtitles follow his words
 - **Date**: 2026-12-08 · **Decided by**: Claude (follows D-235)
 - **Decision**: The subtitle text is no longer typed per beat. It is generated from the word times of his voice-over (`chunkBeat` in `collage/timeline.ts`): one clause at a time, broken on sentence ends, commas and pauses of 16 frames or more, split in equal parts when a clause runs over 8 words or 46 characters, and never ending a line on a word that opens a phrase (a, the, of, to, in, and, by ...). A slip lingers 18 frames after its last word. The look is unchanged from D-235. The landing card still reads "You become one by choosing." while he says "destination": the card is the written form, the slips carry his words.
+- **Status**: active
+
+### D-242 · The voice memo is the voice of the reel
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("is this recording better? is it possible to use this audio? refine it and cut it sharp"), Claude
+- **Decision**: A Voice Memos recording (4 min 19 s, stereo AAC, 48 kHz, one long read of the script with retakes) replaces the video's audio as the voice. Measured against the video recording, same method on both: speech 7 dB hotter (-20.4 against -27.1 dBFS RMS); noise 39 dB under the speech against 43 (the video's floor is gated by the Edits app, so its floor says little); room tail the same (the level falls 25 dB in 100 ms after a phrase, against 21); long-term spectrum much fuller and brighter, 160 to 630 Hz sits 8 to 14 dB over 1 kHz where the video sits between -3 and 4 dB, and 2 to 5 kHz is 2 to 8 dB higher. That is a closer microphone, not a cleaner room. It also holds two lines the video takes never had: the replication caveat and the empty-handed line. It has no picture, see D-245. Claude cannot hear it; two A/B clips of the same three lines (video voice, voice memo) went to Tobias at the same loudness.
+- **Status**: active, awaiting Tobias's listen (O-018)
+
+### D-243 · Voice memo: enhancement chain
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: Stereo to mono (mid, the sides are 9 dB down and add room), high-pass 75 Hz, RNNoise at 75 % (the room is quiet, it only polishes), -3 dB at 200 Hz and -2 dB at 450 Hz (proximity), -2 dB at 4.2 kHz (phone-mic presence peak), compressor 2.2:1, limiter; then every phrase is levelled to -23 dBFS speech RMS (at most 6 dB of movement), 8 ms fades. A first try matched the memo to the video's tone and cut up to 8 dB of body, which would have thinned a good voice: the video's microphone is the thin one, so the trims stay small. `collage-audio.py` adds its light second compression and the serene bed (D-234). Measured on `mix.mp3`: -14.0 LUFS, -1.5 dBTP, LRA 1.9 LU, 101.3 s.
+- **Status**: active
+
+### D-244 · The cut from the voice memo, sharper
+- **Date**: 2026-12-08 · **Decided by**: Tobias ("cut it sharp"), Claude
+- **Decision**: Phrase-level picks from the memo, the last clean pass of each line (chosen by recogniser confidence and pitch range as well as by the transcript; no ears involved). The small recogniser misheard three lines, so the doubtful phrases were checked with the medium model: "went the other way", "30% did", "You become one by choosing". His own words stay: "researchers put out the jam table in the supermarket", "They designed a room around it", "And his idea was simple". Pauses are tighter than before: sentence 0.35 to 0.45 s, clause 0.2 to 0.3 s, inside a phrase 0.12 to 0.2 s (the memo has 0.4 to 2 s of hesitation there), but the small breaths stay. "That's why you make plans to go there." is gone, the memo does not say it. "A cookbook brings ceramics." is the weakest line (two short islands, the recogniser struggled with it). Result: 101.3 s (the video-voice cut was 108.1 s).
+- **Status**: active, see O-019
+
+### D-245 · Camera shots keep the video's own voice
+- **Date**: 2026-12-08 · **Decided by**: Claude (follows D-240)
+- **Decision**: The memo has no picture, and lips cannot be synced to another performance, so the three on-camera shots keep the voice of the video take they were cut from: the hook ("This bookstore in Tokyo only sells one book."), the line before Virgil, and the first clause of the turn ("So here's the thing, you can't build a room around 10,000 books,"). The memo takes over at the cut, in the turn at the sentence end ("You can only do it around one."). The camera voice is moved towards the memo's tone with a match EQ (smoothed, at most 4 dB, no boost under 125 Hz), because the camera mic sits at least 6 dB under in the body (100 to 630 Hz) and 4 to 6 dB under in 2 to 5 kHz (after the video's own chain). It will still sound like a different microphone for 3 to 4 s at a time. If that bothers Tobias: drop the shots, or film again while the memo runs (O-020).
+- **Status**: active, see O-020
+
+### D-246 · The asterisk beat is back, as a footnote
+- **Date**: 2026-12-08 · **Decided by**: Claude (reverses the omission in D-239)
+- **Decision**: "Well, that study has been hard to replicate. But anyone who has walked out of a bookstore empty-handed knows the feeling." is the asterisk beat again (7 s). The caveat gets a cream asterisk and a tag "hard to replicate"; both stay until "empty-handed", where the brackets land as before. Sound cues for it are back in `cues.ts`.
+- **Status**: active
+
+### D-247 · Subtitles: lone comma words, cut points
+- **Date**: 2026-12-08 · **Decided by**: Claude (follows D-241)
+- **Decision**: A clause never leaves a lone word that ends on a comma ("10,000 | books,") and never carries it into the next sentence: it joins the clause before it. When a long clause is split, the cut goes right before a preposition or conjunction when one is within a word of the middle ("researchers put out the jam table | in the supermarket"). The scene cue table (`ALIAS` in `collage/timeline.ts`) shrank to the two words he says differently from the scene's key ("six" for 6, "Ginza" for Jinza): every other cue word is spoken as written, checked by a script over all 84 lookups.
 - **Status**: active
 
 ---
@@ -447,7 +477,9 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the paper animatic does not yet use the clip (the Studio cut does, D-224). His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.
 - **O-013 · Licensed marimba and effects.** The marimba bed and all effects in `mix.mp3` are synthesised (D-232). They are clean and sit on the frame, but they are not Epidemic Sound quality. Before publishing: a licensed marimba track (about 120 bpm, C major) and a paper / whoosh / pop pack, or approval to keep the synthesised ones. `scripts/collage-audio.py` takes the new files in one place.
 - **O-014 · Length.** The review wanted about 75 s and a cut of the usual-fix beat. The reel is 92.1 s. Cutting or merging beats needs the Kokoro voice-over re-timed, so it was not done (D-229 keeps the beat). Decide whether to go for 75 s.
-- **O-015 · The empty-handed line.** No take has "Anyone who has walked out of a bookstore empty-handed knows the feeling", so the asterisk beat is out of the own-voice cut (D-239). Record that line once, same room, and the beat goes back in.
+- ~~O-015 · The empty-handed line.~~ Resolved by D-242 and D-246: the voice memo has it.
 - **O-016 · The first video.** I treated raw 0 to 19.8 s as "the first video" and skipped it (the first hard cut in the file). Confirm that is the one you meant.
 - **O-017 · 108 s.** The reel is now 108.1 s with his slower pace and small breaths (was 92.1 s; O-014 still asks for about 75 s). Fine to keep, or should I cut harder, for example by tightening the pauses further or merging the usual-fix beat?
 - **O-018 · Listen.** Claude measured the voice (-23 LUFS speech, -14 LUFS master) but cannot hear it. If anything sounds thin, over-clean or harsh, say what and the chain in `scripts/own-voice.py` gets adjusted.
+- **O-019 · Re-record two lines.** "A cookbook brings ceramics." is the weakest phrase in the memo (the recogniser could not agree on it, it may be mumbled): say it again, a little slower, in the same room. The same goes for "With six flavors, 30% did." if it sounds thin to you (one take only).
+- **O-020 · Camera shots and the voice.** The three face shots carry the video's voice (D-245), the rest is the memo. Keep that, drop the face shots, or film yourself again with the voice memo running next to the phone (then the lips and the good voice are one take)?
