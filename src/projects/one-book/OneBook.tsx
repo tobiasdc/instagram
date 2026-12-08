@@ -12,9 +12,10 @@ import { RGBSplit, Grain, Camera } from "../../style/surface";
 import { rand, stepped } from "../../style/time";
 import { BEATS, TOTAL, Beat } from "./timing";
 
-const INK = "#1D1B1A";
-const BALLPOINT = "#2B3A8C";
-const asset = (f: string) => staticFile(`one-book/assets/${f}`);
+export const INK = "#1D1B1A";
+// Pen ink from the palette (D-010): antraciet reads as a real black ballpoint on cream and white paper.
+export const BALLPOINT = brand.antraciet;
+export const asset = (f: string) => staticFile(`one-book/assets/${f}`);
 
 /* ---------------- timing helpers ---------------- */
 
@@ -37,7 +38,7 @@ const useFall = (at: number, seed = 1) => {
 /* ---------------- shared pieces ---------------- */
 
 /** A placeholder for an asset still to be sourced: a paper card with a small sentence-case note. */
-const ToCome: React.FC<{ label: string; color?: string; at: number; seed: number; style: React.CSSProperties; rotate?: number; children?: React.ReactNode; from?: { x?: number; y?: number; r?: number } }> = ({
+export const ToCome: React.FC<{ label: string; color?: string; at: number; seed: number; style: React.CSSProperties; rotate?: number; children?: React.ReactNode; from?: { x?: number; y?: number; r?: number } }> = ({
   label, color = brand.zand, at, seed, style, rotate = 0, children, from,
 }) => (
   <PaperPiece color={color} at={at} seed={seed} rotate={rotate} lift={0.3} style={style} from={from}>
@@ -47,7 +48,7 @@ const ToCome: React.FC<{ label: string; color?: string; at: number; seed: number
 );
 
 /** A black label block with a number on it (moodboard 01). */
-const Label: React.FC<{ text: string; at: number; seed: number; style: React.CSSProperties; size?: number; rotate?: number; from?: { x?: number; y?: number; r?: number } }> = ({
+export const Label: React.FC<{ text: string; at: number; seed: number; style: React.CSSProperties; size?: number; rotate?: number; from?: { x?: number; y?: number; r?: number } }> = ({
   text, at, seed, style, size = 96, rotate = -1, from,
 }) => (
   <PaperPiece color={brand.zwart} at={at} seed={seed} rotate={rotate} lift={0.3} print="normal" style={style} from={from}>
@@ -55,10 +56,10 @@ const Label: React.FC<{ text: string; at: number; seed: number; style: React.CSS
   </PaperPiece>
 );
 
-const SPINE_COLORS = [brand.rood, brand.oranje, brand.geel, brand.hemel, brand.zwart, brand.creme, brand.terracotta, brand.olijf, brand.rozeBruin, brand.mauve, brand.zand, brand.bos];
+export const SPINE_COLORS = [brand.rood, brand.oranje, brand.geel, brand.hemel, brand.zwart, brand.creme, brand.terracotta, brand.olijf, brand.rozeBruin, brand.mauve, brand.zand, brand.bos];
 
 /** A printed shelf of book spines: rows of standing books, a dark shelf board under each row. */
-const SpinesPrint: React.FC<{ seed: number; rows?: number }> = ({ seed, rows = 3 }) => (
+export const SpinesPrint: React.FC<{ seed: number; rows?: number }> = ({ seed, rows = 3 }) => (
   <div style={{ position: "absolute", inset: 10, display: "flex", flexDirection: "column", gap: 8 }}>
     {Array.from({ length: rows }).map((_, r) => (
       <div key={r} style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 2, borderBottom: `7px solid ${INK}`, overflow: "hidden" }}>
@@ -72,20 +73,20 @@ const SpinesPrint: React.FC<{ seed: number; rows?: number }> = ({ seed, rows = 3
 );
 
 /** The shopfront from the cold open (placeholder drawing until the real facade arrives). */
-const Shopfront: React.FC<{ at: number; from?: { x?: number; y?: number; r?: number } }> = ({ at, from = { y: 260, x: 0, r: 0 } }) => (
+export const Shopfront: React.FC<{ at: number; from?: { x?: number; y?: number; r?: number } }> = ({ at, from = { y: 260, x: 0, r: 0 } }) => (
   <ToCome label="Morioka Shoten shopfront, halftone" at={at} seed={11} from={from} style={{ left: 360, top: 760, width: 360, height: 460 }}>
     <div style={{ position: "absolute", left: 30, right: 30, top: 40, height: 26, background: INK, opacity: 0.85 }} />
     <div style={{ position: "absolute", left: 40, top: 100, width: 100, height: 120, border: `5px solid ${INK}` }} />
     <div style={{ position: "absolute", left: 200, top: 100, width: 120, height: 300, background: brand.mauve800 }} />
   </ToCome>
 );
-const ShopBook: React.FC<{ at: number }> = ({ at }) => (
+export const ShopBook: React.FC<{ at: number }> = ({ at }) => (
   <PaperPiece color={brand.rood} at={at} seed={12} lift={0.4} from={{ y: -90, x: 0, r: 6 }} style={{ left: 573, top: 1072, width: 54, height: 78 }} />
 );
 
 /** Floorplan of the room in ballpoint on graph paper. `speed` > 1 redraws it fast. */
-const FLOOR = { x: 140, y: 380, w: 800, h: 900 };
-const Floorplan: React.FC<{ at: number; speed?: number; labels?: boolean }> = ({ at, speed = 1, labels = true }) => {
+export const FLOOR = { x: 140, y: 380, w: 800, h: 900 };
+export const Floorplan: React.FC<{ at: number; speed?: number; labels?: boolean }> = ({ at, speed = 1, labels = true }) => {
   const { x, y, w, h } = FLOOR;
   const walls = polyline([[x + 300, y + h], [x, y + h], [x, y], [x + w, y], [x + w, y + h], [x + 460, y + h]], 3);
   return (
@@ -103,16 +104,16 @@ const Floorplan: React.FC<{ at: number; speed?: number; labels?: boolean }> = ({
   );
 };
 
-/** Handwriting in ballpoint (Caveat as stand-in). Appears whole, the way a quick note does on 2s. */
-const Hand: React.FC<{ text: string; at: number; style: React.CSSProperties; color?: string }> = ({ text, at, style, color = BALLPOINT }) => {
+/** Handwriting in Underbush, Tobias's own hand. Appears whole, the way a quick note does on 2s. */
+export const Hand: React.FC<{ text: string; at: number; style: React.CSSProperties; color?: string }> = ({ text, at, style, color = BALLPOINT }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const n = Math.min(text.length, Math.ceil(stepped(f - at, 2) * 1.6) + 1);
-  return <div style={{ position: "absolute", fontFamily: fonts.hand, fontWeight: 700, color, mixBlendMode: "multiply", whiteSpace: "nowrap", ...style }}>{text.slice(0, n)}</div>;
+  return <div style={{ position: "absolute", fontFamily: fonts.hand, fontWeight: 400, color, mixBlendMode: "multiply", whiteSpace: "nowrap", ...style }}>{text.slice(0, n)}</div>;
 };
 
 /** Serif line typing on in stepped chunks; children can wrap words in <Hl> for a highlighter swipe. */
-const TypeLine: React.FC<{ text: string; at: number; until: number; style: React.CSSProperties }> = ({ text, at, until, style }) => {
+export const TypeLine: React.FC<{ text: string; at: number; until: number; style: React.CSSProperties }> = ({ text, at, until, style }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const n = Math.round(interpolate(stepped(f, 2), [at, until], [0, text.length], { extrapolateRight: "clamp" }));
@@ -120,7 +121,7 @@ const TypeLine: React.FC<{ text: string; at: number; until: number; style: React
 };
 
 /** A rubber stamp: thumps down (placed, not scaled), patchy ink, multiplied into the paper. */
-const Stamp: React.FC<{ text: string; at: number; style: React.CSSProperties }> = ({ text, at, style }) => {
+export const Stamp: React.FC<{ text: string; at: number; style: React.CSSProperties }> = ({ text, at, style }) => {
   const p = usePlace(at, 55, { x: 0, y: -24, r: 3 });
   if (!p.visible) return null;
   return (
@@ -190,7 +191,7 @@ const Flex: React.FC<{ b: Beat }> = ({ b }) => {
 
 /* ---------------- 3. The problem ---------------- */
 
-const Slab: React.FC<{ x: number; y: number; w: number; at: number; seed: number; fallAt?: number }> = ({ x, y, w, at, seed, fallAt }) => {
+export const Slab: React.FC<{ x: number; y: number; w: number; at: number; seed: number; fallAt?: number }> = ({ x, y, w, at, seed, fallAt }) => {
   const fall = useFall(fallAt ?? 1e9, seed);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${fall.x}px, ${fall.y}px) rotate(${fall.r}deg)` }}>
@@ -226,7 +227,7 @@ const Problem: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- 4. The usual fix ---------------- */
 
 /** Wall of shelf tiles: n x n, filling the frame. */
-const ShelfWall: React.FC<{ n: number; at: number; seed?: number; tileHole?: number; holeContent?: React.ReactNode }> = ({ n, at, seed = 1, tileHole, holeContent }) => {
+export const ShelfWall: React.FC<{ n: number; at: number; seed?: number; tileHole?: number; holeContent?: React.ReactNode }> = ({ n, at, seed = 1, tileHole, holeContent }) => {
   const tw = W / n, th = H / n;
   return (
     <>
@@ -269,8 +270,8 @@ const UsualFix: React.FC<{ b: Beat }> = ({ b }) => {
 
 /* ---------------- 5. The jam experiment ---------------- */
 
-const JAM = [brand.rood, brand.oranje, brand.terracotta, brand.rozeBruin, brand.geel, brand.donkerrood, brand.roze, brand.mauve];
-const Jar: React.FC<{ x: number; y: number; w: number; h: number; at: number; seed: number; hl?: number }> = ({ x, y, w, h, at, seed, hl }) => {
+export const JAM = [brand.rood, brand.oranje, brand.terracotta, brand.rozeBruin, brand.geel, brand.donkerrood, brand.roze, brand.mauve];
+export const Jar: React.FC<{ x: number; y: number; w: number; h: number; at: number; seed: number; hl?: number }> = ({ x, y, w, h, at, seed, hl }) => {
   const f = useCurrentFrame();
   return (
     <PaperPiece color={JAM[seed % JAM.length]} seed={seed} lift={0.3} at={at} from={{ x: 0, y: -18, r: 0 }} radius={`${w * 0.18}px ${w * 0.18}px ${w * 0.1}px ${w * 0.1}px`} style={{ left: x, top: y, width: w, height: h }}>
@@ -347,7 +348,7 @@ const Asterisk: React.FC<{ b: Beat }> = ({ b }) => {
 /* ---------------- 7. Enter Morioka ---------------- */
 
 /** A printed city map: a dense irregular street grid, a few main roads, the river (Sumida-ish), parks. */
-const MapPrint: React.FC = () => {
+export const MapPrint: React.FC = () => {
   const streets: string[] = [];
   for (let i = 0; i < 46; i++) {
     const y = i * 34 + (rand(i) - 0.5) * 14, tilt = (rand(i + 50) - 0.5) * 40;
@@ -463,7 +464,7 @@ const Room: React.FC<{ b: Beat }> = ({ b }) => {
 const QUOTE1 = "If I put this candle in an all-white gallery space, it looks like a piece of art.";
 const QUOTE2 = "If I put it in a garage, it looks like a piece of trash.";
 
-const Candle: React.FC<{ at?: number }> = ({ at = 0 }) => (
+export const Candle: React.FC<{ at?: number }> = ({ at = 0 }) => (
   <>
     <PaperPiece color={brand.creme} seed={901} lift={0.4} at={at} from={{ x: 0, y: 0, r: 0 }} style={{ left: 485, top: 900, width: 110, height: 300 }} />
     <PaperPiece color={brand.oranje} seed={902} lift={0.3} at={at} from={{ x: 0, y: 0, r: 0 }} radius="50% 50% 50% 50% / 60% 60% 40% 40%" style={{ left: 518, top: 838, width: 44, height: 70 }} />

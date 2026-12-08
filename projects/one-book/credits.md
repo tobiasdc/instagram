@@ -8,3 +8,12 @@
 
 Still needed: Morioka Shoten shopfront and room (press images from the shop, or illustration), Ginza map (public domain map or drawn), jam jars, shelves, ceramics, candle, gallery, garage, pointing hand (public-domain engravings), music bed and SFX (licensed library).
 Facts: taken as given per Tobias, 2026-12-08. Jam study: Iyengar & Lepper, published 2000. Abloh quote: wording to be replaced with Tobias's sourced version.
+
+## Photos (Library of Congress, public domain, used for halftone prints)
+
+- Book stall, New Orleans, 1940s (FSA/OWI). loc.gov/item/2017850480. Files: `bookshop-halftone.png`, `bookshop-orange.png`, `bookshop-lines.png`
+- Garage, Tears-McFarlane house, Denver (HABS). loc.gov/item/co0010. Files: `garage-halftone.png`, `garage-lines.png`
+- "Ginza Street, the chief commercial thoroughfare of Tokyo", stereograph, 1900s. loc.gov/item/00650289. Files: `ginza1900-halftone.png`, `ginza1900-lines.png`
+- "View of Ginza from Sukiyabashi, Tokyo", postcard. loc.gov/item/2025713298. File: `ginza-night-halftone.png`. Check the rights statement on the item page before publishing; the postcard's date is not confirmed.
+- "Thurbers' fruit preserves and jellies", trade card, 19th century. loc.gov/item/93506660. File: `jars-halftone.png`
+

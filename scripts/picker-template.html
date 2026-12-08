@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One book scene picker</title>
+<meta name="claude:search" content="A contact sheet of storyboard stills for a vertical explainer video, five options for each of twelve scenes. You open a still large, choose one per scene and leave a note; choices are saved for the next round of edits. It looks like a printer's proof sheet pinned to a studio wall: cut-paper frames in rows on a pale grey ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working proof sheet. Calm, exact, the frames do the talking.
+   IDEA: a printer's contact sheet pinned to the studio wall, one strip of five per scene.
+   PICTURE: the stills themselves, large, in rows; the chosen one gets a yellow marker frame.
+   COLOUR and TYPE: pale paper grey ground, near-black ink, the reel's yellow #FFBF16 as the one accent. Hanken Grotesk.
+   LAYOUT: header with progress and scene links; per scene a band with its narration then a strip of five. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F2F0,#171615);--card:light-dark(#FFFFFF,#22201F);--ink:light-dark(#0D0C0B,#EDEAE4);--soft:light-dark(#6E554E,#B9ABA5);--line:light-dark(#DDD8D2,#34312F);--hl:#FFBF16}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.lede{max-width:66ch;margin:0;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.meter{flex:1 1 220px;max-width:360px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--hl);transition:width .3s}
+#status{font-size:14px;color:var(--soft)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px max(4vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+nav a.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hl)}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,.shot:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+section{border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:18px;max-width:1100px}
+.head h2{font-size:28px;line-height:1.1;margin:0;font-weight:600}
+.head h2 span{color:var(--soft);font-weight:500;margin-right:10px}
+.line{margin:0;font-size:17px;max-width:70ch}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,42vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.strip>*{scroll-snap-align:start}}
+@media(max-width:520px){.strip{grid-auto-columns:76vw}}
+.opt{display:flex;flex-direction:column;background:var(--card);border-radius:10px;padding:8px;border:2px solid transparent;transition:border-color .2s}
+.opt.on{border-color:var(--hl);box-shadow:0 0 0 4px color-mix(in srgb,var(--hl) 35%,transparent)}
+.shot{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;aspect-ratio:9/16}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.cap{padding:10px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cap b{font-size:16px;line-height:1.25;font-weight:600}
+.cap b span{display:inline-block;min-width:1.4em;color:var(--soft)}
+.cap p{margin:0;font-size:14px;line-height:1.45;color:var(--soft);flex:1}
+.pick{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.opt.on .pick{background:var(--hl);border-color:var(--hl);color:#0D0C0B}
+.note{margin-top:16px;max-width:720px}
+.note label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.note textarea{width:100%;min-height:64px;font:16px/1.45 "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh}
+dialog::backdrop{background:rgba(13,12,11,.86)}
+.lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px;gap:12px;color:#EDEAE4}
+.lb img{justify-self:center;height:100%;max-width:100%;object-fit:contain;border-radius:6px}
+.lbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.lbbar button{min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid #4A4542;background:#22201F;color:#EDEAE4;font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.lbbar .go{background:var(--hl);border-color:var(--hl);color:#0D0C0B}
+#lbcap{flex-basis:100%;text-align:center;font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>One book: pick a frame for every scene</h1>
+  <p class="lede">Five cut-paper options for each of the twelve scenes, each built on one of the reference frames. Open a still to see it large, choose one per scene and add a note if something should change. Your choices save here and Claude reads them for the next round.</p>
+  <div class="bar"><div class="meter" aria-hidden="true"><i id="meter"></i></div><span id="count">0 of 12 chosen</span><span id="status">Loading saved choices…</span></div>
+</header>
+<nav class="scroll" id="nav" aria-label="Scenes"></nav>
+<main id="main"></main>
+<footer class="band">Stills at two thirds of 1080 by 1920. Photos: Library of Congress (public domain) and Wikimedia Commons (Virgil Abloh, CC BY-SA 4.0, Myles Kalus Anak Jihem). Grey "to come" cards are assets still to be made.</footer>
+<dialog id="lb" aria-label="Still, large">
+  <div class="lb"><img id="lbimg" alt="">
+    <div class="lbbar"><button id="prev" aria-label="Previous still">←</button><button class="go" id="lbpick">Choose this one</button><button id="next" aria-label="Next still">→</button><button id="close">Close</button><div id="lbcap"></div></div>
+  </div>
+</dialog>
+<script>
+{
+const DATA = /*DATA*/[];
+const L = "ABCDE";
+const picks = {};          // beat id -> {option, note}
+let db = null;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const status = (t) => { $("#status").textContent = t; };
+
+$("#nav").innerHTML = DATA.map((b, i) => `<a href="#${b.id}" id="nav-${b.id}">${i + 1}. ${esc(b.name)}</a>`).join("");
+$("#main").innerHTML = DATA.map((b, i) => `
+  <section class="band" id="${b.id}">
+    <div class="head"><h2><span>${i + 1}</span>${esc(b.name)}</h2><p class="line">${esc(b.line)}</p></div>
+    <div class="strip">${b.opts.map((o, j) => `
+      <article class="opt" id="o-${b.id}-${j}">
+        <button class="shot" data-b="${i}" data-o="${j}" aria-label="Open ${L[j]} large"><img src="${o.img}" alt="${esc(o.t)}" loading="lazy" width="720" height="1280"></button>
+        <div class="cap"><b><span>${L[j]}</span>${esc(o.t)}</b><p>${esc(o.n)}</p>
+          <button class="pick" data-b="${i}" data-o="${j}" aria-pressed="false">Choose ${L[j]}</button></div>
+      </article>`).join("")}</div>
+    <div class="note"><label for="n-${b.id}">Notes for this scene</label><textarea id="n-${b.id}" data-b="${i}" placeholder="What to keep, change or combine"></textarea></div>
+  </section>`).join("");
+
+function paint() {
+  let n = 0;
+  DATA.forEach((b) => {
+    const p = picks[b.id] || {};
+    b.opts.forEach((_, j) => {
+      const on = p.option === j;
+      $(`#o-${b.id}-${j}`).classList.toggle("on", on);
+      $(`#o-${b.id}-${j} .pick`).setAttribute("aria-pressed", on);
+      $(`#o-${b.id}-${j} .pick`).textContent = on ? `Chosen: ${L[j]}` : `Choose ${L[j]}`;
+    });
+    if (p.option !== undefined && p.option !== null) n++;
+    $(`#nav-${b.id}`).classList.toggle("done", p.option !== undefined && p.option !== null);
+    const ta = $(`#n-${b.id}`); if (document.activeElement !== ta) ta.value = p.note || "";
+  });
+  $("#count").textContent = `${n} of 12 chosen`;
+  $("#meter").style.width = `${(n / 12) * 100}%`;
+}
+
+function local(save) {
+  try { if (save) localStorage.setItem("onebook-picks", JSON.stringify(picks)); else Object.assign(picks, JSON.parse(localStorage.getItem("onebook-picks") || "{}")); } catch (e) {}
+}
+const saving = {};
+async function save(id) {
+  local(true);
+  if (!db) { status("Saved in this browser only"); return; }
+  if (saving[id]) { saving[id].again = true; return; }
+  saving[id] = {};
+  const b = DATA.find((x) => x.id === id), p = picks[id] || {};
+  try {
+    await db.doc(`picks/${id}`).set({ beat: id, option: p.option ?? null, letter: p.option != null ? L[p.option] : null, title: p.option != null ? b.opts[p.option].t : null, note: p.note || "", savedAt: new Date().toString() });
+    status("Saved");
+  } catch (e) { status("Could not save to the page; kept in this browser"); }
+  const again = saving[id].again; delete saving[id];
+  if (again) save(id);
+}
+function choose(bi, oi) {
+  const id = DATA[bi].id; const p = picks[id] = { ...(picks[id] || {}) };
+  p.option = p.option === oi ? null : oi;
+  paint(); save(id);
+}
+
+document.addEventListener("click", (e) => {
+  const pk = e.target.closest(".pick"); if (pk) return choose(+pk.dataset.b, +pk.dataset.o);
+  const sh = e.target.closest(".shot"); if (sh) return openLb(+sh.dataset.b, +sh.dataset.o);
+});
+document.addEventListener("change", (e) => {
+  if (!e.target.matches("textarea")) return;
+  const id = DATA[+e.target.dataset.b].id; picks[id] = { ...(picks[id] || {}), note: e.target.value }; save(id); paint();
+});
+
+let cur = [0, 0]; const lb = $("#lb");
+function showLb() {
+  const [b, o] = cur, opt = DATA[b].opts[o];
+  $("#lbimg").src = opt.img; $("#lbimg").alt = opt.t;
+  $("#lbcap").textContent = `${b + 1}. ${DATA[b].name}, option ${L[o]}: ${opt.t}`;
+  const on = (picks[DATA[b].id] || {}).option === o;
+  $("#lbpick").textContent = on ? `Chosen: ${L[o]}` : "Choose this one";
+}
+function openLb(b, o) { cur = [b, o]; showLb(); try { lb.showModal(); } catch (e) { lb.setAttribute("open", ""); } }
+function step(d) { let [b, o] = cur; o += d; if (o > 4) { o = 0; b = (b + 1) % 12; } if (o < 0) { o = 4; b = (b + 11) % 12; } cur = [b, o]; showLb(); }
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+$("#close").onclick = () => lb.close();
+$("#lbpick").onclick = () => { choose(cur[0], cur[1]); showLb(); };
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+document.addEventListener("keydown", (e) => { if (!lb.open) return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+local(false); paint();
+const timer = setTimeout(() => status(db ? "Saved choices could not be loaded; new choices still save" : "Saving in this browser only"), 10000);
+(async () => {
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); status("Saving in this browser only"); return; }
+  try {
+    const snap = await db.collection("picks").get();
+    clearTimeout(timer);
+    snap.docs.forEach((d) => { const v = d.data(); const id = (typeof v.beat === "string" && v.beat) || d.id || (d.ref && d.ref.id); if (id && DATA.some((b) => b.id === id)) picks[id] = { option: typeof v.option === "number" ? v.option : null, note: typeof v.note === "string" ? v.note : "" }; });
+    paint(); status("Choices save to this page");
+  } catch (e) { clearTimeout(timer); status("Saved choices could not be loaded; new choices still save"); }
+})();
+}
+</script>
+</body>
+</html>

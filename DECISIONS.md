@@ -75,6 +75,24 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Why**: Instagram Reels; 24 fps suits the motion on 2s.
 - **Status**: active
 
+### D-008 · Söhne for all type, the serif type-on included
+- **Date**: 2026-12-08
+- **Decided by**: Tobias
+- **Decision**: Every typeset word is Söhne. `fonts.serif` now points to Söhne, and Newsreader is no longer used.
+- **Status**: active. Resolves part of O-001.
+
+### D-009 · Underbush for handwriting
+- **Date**: 2026-12-08
+- **Decided by**: Tobias
+- **Decision**: All handwritten marks use Underbush, Tobias's own handwriting face, drawn with Claude in 2026. Regular and Light are for notes, Underbush Title for large handwritten words. It replaces Caveat. The fonts live in `public/fonts/underbush/` and are committed, because they are Tobias's own work in a private repo (see O-007).
+- **Status**: active. Resolves O-001.
+
+### D-010 · Pen ink comes from the palette
+- **Date**: 2026-12-08
+- **Decided by**: Tobias ("swap it"), Claude (the pick)
+- **Decision**: Pen lines and handwriting use `brand.antraciet` (#212121) instead of cobalt #2B3A8C. It reads as a real black ballpoint on cream and white paper.
+- **Status**: active. Resolves O-003. The colour itself is Claude's pick, so say if you want another.
+
 ## Production
 
 ### D-101 · No subagents for the build
@@ -123,6 +141,19 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Every decision goes into this file, with who made it and why. `CLAUDE.md` tells future sessions to read it first.
 - **Status**: active
 
+### D-108 · Scenes are chosen from still options
+- **Date**: 2026-12-08
+- **Decided by**: Tobias
+- **Decision**: Before animating, each beat gets five finished still options, each built on a reference template (refs 01, 11 to 23). Tobias picks one per beat on a picker page, and the picks are stored in the page's database, where Claude reads them. Code is in `src/projects/<proj>/options/`, the composition is `OneBookOptions` (frame n is option n), and `scripts/build-picker.py` builds the page.
+- **Why**: Faster control over composition than judging a full animatic.
+- **Status**: active
+
+### D-109 · Photo sources for one-book
+- **Date**: 2026-12-08
+- **Decided by**: Claude (default)
+- **Decision**: Use public-domain Library of Congress photos, halftoned with `scripts/halftone.py`. They are listed in `projects/one-book/credits.md`. No photo of a different building or shop is presented as Morioka Shoten: the real shopfront and room stay "to come" until there's a usable image.
+- **Status**: active
+
 ## Project: one-book ("Why does this bookstore only sell one book?")
 
 ### D-201 · Keep the paper direction, ignore the script's style notes
@@ -153,8 +184,11 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 
 ## Open items (need Tobias)
 
-- **O-001 · Stand-in fonts.** OneBook still uses Caveat (handwriting) and Newsreader (serif type-on), which conflicts with D-002, Söhne for everything. Options: (a) Söhne for all of it; (b) keep handwriting as real scanned ballpoint, not a font.
+- ~~O-001 · Stand-in fonts.~~ Resolved by D-008 and D-009.
 - **O-002 · Systems proof treatment.** Tobias (2026-12-08): the systems proof doesn't have the same depth and richness as the paper proof, and doesn't feel like one single video. To revisit.
-- **O-003 · Ballpoint ink colour.** The pen lines use `#2B3A8C` (cobalt), which is not in the Kleuren palette. Keep it as "real ballpoint", or swap to a palette colour?
-- **O-004 · VO pronunciation.** Whisper heard "Yashiyuki", "Jinza" and "Virgil LeBlot". Tobias to listen and confirm Kokoro says Yoshiyuki, Ginza and Abloh correctly.
+- ~~O-003 · Ballpoint ink colour.~~ Resolved by D-010.
+- **O-004 · VO pronunciation.** Whisper heard "Yashiyuki", "Jinza" and "Virgil LeBlot". Tobias will listen and confirm that Kokoro says Yoshiyuki, Ginza and Abloh correctly.
 - **O-005 · Price tag.** The ¥3,000 on the candle (beat "point") was invented as a placeholder. Real price or no price?
+- **O-006 · Ransom letters.** The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
+- **O-007 · Underbush in the repo.** The Underbush font files are committed to the private repo (D-009). Fine, or gitignore them like Söhne?
+- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`).

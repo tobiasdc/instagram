@@ -21,6 +21,12 @@ local("Caveat", "Caveat-700.woff2", "700");
 local("Soehne", "soehne/Soehne-Buch.otf", "400");
 local("Soehne", "soehne/Soehne-Kraftig.otf", "500");
 local("Soehne", "soehne/Soehne-Halbfett.otf", "600");
+// Underbush: Tobias's own handwriting face (drawn with Claude, 2026). Regular/Light for notes,
+// Title for large handwritten words. Used for every handwritten mark; everything else is Söhne.
+local("Underbush", "underbush/Underbush-Light.ttf", "300");
+local("Underbush", "underbush/Underbush-Regular.ttf", "400");
+local("Underbush Title", "underbush/UnderbushTitle-Light.ttf", "300");
+local("Underbush Title", "underbush/UnderbushTitle-Regular.ttf", "400");
 local("Inter", "Inter-400.woff2", "400");
 local("Inter", "Inter-700.woff2", "700");
 local("Inter", "Inter-900.woff2", "900");
@@ -47,10 +53,11 @@ export const fonts = {
   headline: SOEHNE, // Halbfett 600, large; was Bebas Neue
   condensed: "Bebas Neue", // only where a condensed cut is needed (Söhne Schmal if licensed)
   punch: "Playfair Display",
-  serif: "Newsreader",
+  serif: SOEHNE, // was Newsreader; Söhne for everything (D-008)
   mono: "IBM Plex Mono",
   numeral: "Archivo Black",
-  hand: "Caveat",
+  hand: `"Underbush", "Soehne", sans-serif`, // handwriting (D-009)
+  handTitle: `"Underbush Title", "Underbush", sans-serif`,
 };
 
 export const dark = {
