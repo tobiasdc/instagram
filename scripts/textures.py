@@ -71,7 +71,8 @@ def dust(out, w=1440, h=2560):
 def papers(outdir, w=1080, h=1920):
     """Four paper surfaces as grey value maps (128 = the paper's own colour), for mix-blend overlay on a flat colour.
     card: smooth cold-press card, fine tooth and a few fibres. kraft: brown-paper pulp with long fibres and specks.
-    laid: laid lines and chain lines like Ingres paper. sugar: coarse construction paper with light and dark flecks."""
+    laid: laid lines and chain lines like Ingres paper. sugar: coarse construction paper with light and dark flecks.
+    cotton: mould-made rag paper, soft formation and felt print (the high-end sheet)."""
     from PIL import ImageDraw
     def tooth(sigma, amp):
         a = rng.standard_normal((h, w)).astype(np.float32)
@@ -111,6 +112,10 @@ def papers(outdir, w=1080, h=1920):
     chain = np.exp(-((((xx + 3 * np.sin(yy / 90)) % 118) - 59) ** 2) / 6) * 7
     save("laid", tooth(0.7, 4) + laid + chain + fibres(1500, 10, 36, 10))
     save("sugar", tooth(1.4, 9) + fibres(5000, 10, 34, 18, width=2) + clumps(40, 3) + specks(2400, 40, 1.6))
+    # cotton: mould-made rag paper. Soft cloudy formation, the felt's woven print, a few long fine fibres. No specks.
+    felt = np.sin((xx + yy) * (2 * math.pi / 9.0)) * np.sin((xx - yy) * (2 * math.pi / 9.0))
+    felt = np.asarray(Image.fromarray(((felt * 40) + 128).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32) - 128
+    save("cotton", clumps(70, 4.5) + clumps(16, 2.2) + tooth(1.1, 3.2) + felt / (felt.std() + 1e-6) * 2.2 * (0.6 + 0.4 * clumps(120, 1) / 1.0) + fibres(900, 30, 90, 7, dark=0.4))
 
 def ink(src, out, width=1800):
     im = Image.open(src).convert("L")

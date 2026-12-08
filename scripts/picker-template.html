@@ -45,7 +45,9 @@ section{border-bottom:1px solid var(--line)}
 .ref .cap b span{min-width:0;margin-right:6px}
 .opt.on{border-color:var(--hl);box-shadow:0 0 0 4px color-mix(in srgb,var(--hl) 35%,transparent)}
 .shot{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;aspect-ratio:9/16}
-.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover}
+.shot .play{position:absolute;left:10px;top:10px;font:600 12px "Hanken Grotesk",sans-serif;background:rgba(13,12,11,.75);color:#EDEAE4;padding:4px 8px;border-radius:6px}
+.shot{position:relative}
 .cap{padding:10px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cap b{font-size:16px;line-height:1.25;font-weight:600}
 .cap b span{display:inline-block;min-width:1.4em;color:var(--soft)}
@@ -58,7 +60,8 @@ section{border-bottom:1px solid var(--line)}
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh}
 dialog::backdrop{background:rgba(13,12,11,.86)}
 .lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px;gap:12px;color:#EDEAE4}
-.lb img{justify-self:center;height:100%;max-width:100%;object-fit:contain;border-radius:6px}
+.lb img,.lb video{justify-self:center;height:100%;max-width:100%;object-fit:contain;border-radius:6px;min-height:0}
+.lb [hidden]{display:none}
 .lbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 .lbbar button{min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid #4A4542;background:#22201F;color:#EDEAE4;font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
 .lbbar .go{background:var(--hl);border-color:var(--hl);color:#0D0C0B}
@@ -77,7 +80,7 @@ footer{color:var(--soft);font-size:14px}
 <main id="main"></main>
 <footer class="band">/*FOOTER*/</footer>
 <dialog id="lb" aria-label="Still, large">
-  <div class="lb"><img id="lbimg" alt="">
+  <div class="lb"><img id="lbimg" alt=""><video id="lbvid" controls playsinline loop hidden></video>
     <div class="lbbar"><button id="prev" aria-label="Previous still">←</button><button class="go" id="lbpick">Choose this one</button><button id="next" aria-label="Next still">→</button><button id="close">Close</button><div id="lbcap"></div></div>
   </div>
 </dialog>
@@ -86,6 +89,7 @@ footer{color:var(--soft);font-size:14px}
 const DATA = /*DATA*/[];
 const COL = "/*COL*/";
 const L = "ABCDE";
+const PREV = "/*PREV*/";
 const picks = {};          // beat id -> {option, note}
 let db = null;
 const $ = (s, r = document) => r.querySelector(s);
@@ -97,11 +101,11 @@ $("#main").innerHTML = DATA.map((b, i) => `
   <section class="band" id="${b.id}">
     <div class="head"><h2><span>${i + 1}</span>${esc(b.name)}</h2><p class="line">${esc(b.line)}</p></div>
     <div class="strip" style="--n:${b.opts.length + (b.prev !== undefined ? 1 : 0)}">${b.prev === undefined ? "" : `
-      <article class="ref" aria-label="Your round 1 pick">${b.prev && b.prev.img ? `<button class="shot" data-ref="${i}" aria-label="Open your round 1 pick large"><img src="${b.prev.img}" alt="${esc(b.prev.t)}" loading="lazy" width="720" height="1280"></button>` : `<div class="empty">Nothing chosen in round 1</div>`}
-        <div class="cap"><b><span>Round 1${b.prev && b.prev.letter ? ", " + esc(b.prev.letter) : ""}</span>${b.prev && b.prev.t ? esc(b.prev.t) : ""}</b><p>${b.prev && b.prev.note ? "Your note: " + esc(b.prev.note) : "Your earlier pick, for reference."}</p></div>
+      <article class="ref" aria-label="Your earlier pick">${b.prev && b.prev.img ? `<button class="shot" data-ref="${i}" aria-label="Open your earlier pick large"><img src="${b.prev.img}" alt="${esc(b.prev.t)}" loading="lazy" width="720" height="1280"></button>` : `<div class="empty">Nothing chosen yet</div>`}
+        <div class="cap"><b><span>${esc((b.prev && b.prev.label) || PREV)}${b.prev && b.prev.letter ? ", " + esc(b.prev.letter) : ""}</span>${b.prev && b.prev.t ? esc(b.prev.t) : ""}</b><p>${b.prev && b.prev.note ? "Your note: " + esc(b.prev.note) : "Your earlier pick, for reference."}</p></div>
       </article>`}${b.opts.map((o, j) => `
       <article class="opt" id="o-${b.id}-${j}">
-        <button class="shot" data-b="${i}" data-o="${j}" aria-label="Open ${L[j]} large"><img src="${o.img}" alt="${esc(o.t)}" loading="lazy" width="720" height="1280"></button>
+        <button class="shot" data-b="${i}" data-o="${j}" aria-label="Open ${L[j]} large">${o.vid ? `<video src="${o.vid}" poster="${o.img}" muted loop autoplay playsinline preload="metadata" aria-label="${esc(o.t)}"></video><span class="play">Clip, tap for sound</span>` : `<img src="${o.img}" alt="${esc(o.t)}" loading="lazy" width="720" height="1280">`}</button>
         <div class="cap"><b><span>${L[j]}</span>${esc(o.t)}</b><p>${esc(o.n)}</p>
           <button class="pick" data-b="${i}" data-o="${j}" aria-pressed="false">Choose ${L[j]}</button></div>
       </article>`).join("")}</div>
@@ -151,7 +155,7 @@ function choose(bi, oi) {
 
 document.addEventListener("click", (e) => {
   const pk = e.target.closest(".pick"); if (pk) return choose(+pk.dataset.b, +pk.dataset.o);
-  const sh = e.target.closest(".shot"); if (sh && sh.dataset.ref !== undefined) { const r = DATA[+sh.dataset.ref].prev; $("#lbimg").src = r.img; $("#lbimg").alt = r.t; $("#lbcap").textContent = `Round 1 pick, ${r.letter}: ${r.t}`; $("#lbpick").hidden = true; cur = [+sh.dataset.ref, -1]; try { lb.showModal(); } catch (er) { lb.setAttribute("open", ""); } return; }
+  const sh = e.target.closest(".shot"); if (sh && sh.dataset.ref !== undefined) { const r = DATA[+sh.dataset.ref].prev; $("#lbimg").src = r.img; $("#lbimg").alt = r.t; vid(null); $("#lbcap").textContent = `${r.label || PREV} pick, ${r.letter}: ${r.t}`; $("#lbpick").hidden = true; cur = [+sh.dataset.ref, -1]; try { lb.showModal(); } catch (er) { lb.setAttribute("open", ""); } return; }
   if (sh) return openLb(+sh.dataset.b, +sh.dataset.o);
 });
 document.addEventListener("change", (e) => {
@@ -164,15 +168,17 @@ function showLb() {
   if (cur[1] < 0) cur[1] = 0;
   $("#lbpick").hidden = false;
   const [b, o] = cur, opt = DATA[b].opts[o];
-  $("#lbimg").src = opt.img; $("#lbimg").alt = opt.t;
+  $("#lbimg").src = opt.img; $("#lbimg").alt = opt.t; vid(opt.vid || null);
   $("#lbcap").textContent = `${b + 1}. ${DATA[b].name}, option ${L[o]}: ${opt.t}`;
   const on = (picks[DATA[b].id] || {}).option === o;
   $("#lbpick").textContent = on ? `Chosen: ${L[o]}` : "Choose this one";
 }
+function vid(src) { const v = $("#lbvid"); $("#lbimg").hidden = !!src; v.hidden = !src; if (src) { if (!v.src.endsWith(src)) v.src = src; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); } }
 function openLb(b, o) { cur = [b, o]; showLb(); try { lb.showModal(); } catch (e) { lb.setAttribute("open", ""); } }
 function step(d) { let [b, o] = cur; o += d; if (o >= DATA[b].opts.length) { b = (b + 1) % DATA.length; o = 0; } if (o < 0) { b = (b + DATA.length - 1) % DATA.length; o = DATA[b].opts.length - 1; } cur = [b, o]; showLb(); }
 $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
 $("#close").onclick = () => lb.close();
+lb.addEventListener("close", () => $("#lbvid").pause());
 $("#lbpick").onclick = () => { choose(cur[0], cur[1]); showLb(); };
 lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 document.addEventListener("keydown", (e) => { if (!lb.open) return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });

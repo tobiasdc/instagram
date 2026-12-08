@@ -5,6 +5,8 @@ from a beats.json dump of timing.ts, and the rendered stills. Writes out/picker<
 
 usage: python3 scripts/build-picker.py <beats.json> [--round 2]
 Round 2 also shows the round 1 pick per scene (projects/one-book/picks-round1.json) and saves to "picks2".
+Round 3 shows the round 2 pick (projects/one-book/picks-round2.json, else the round 1 pick), carries clips from
+out/clips3/clip-<n>.mp4 for options marked `anim: true`, and saves to "picks3". Beats come from the option file order.
 """
 import json, re, shutil, sys
 from pathlib import Path
@@ -12,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OPT_DIR = ROOT / "src/projects/one-book/options"
 RND = int(sys.argv[sys.argv.index("--round") + 1]) if "--round" in sys.argv else 1
+NAMES_BY_ID = dict(zip(["cold-open", "flex", "problem", "usual-fix", "jam", "asterisk", "morioka", "room", "virgil", "point", "turn", "landing"],
+    ["Cold open", "The flex", "The problem", "The usual fix", "The jam study", "Empty-handed", "Enter Morioka", "The room changes", "Virgil", "The point", "The turn", "The landing"]))
 NAMES = ["Cold open", "The flex", "The problem", "The usual fix", "The jam study", "Empty-handed", "Enter Morioka", "The room changes", "Virgil", "The point", "The turn", "The landing"]
 CFG = {
     1: dict(order=[("beatsA.tsx", ["COLD", "FLEX", "PROBLEM", "USUAL"]), ("beatsB.tsx", ["JAM", "ASTERISK", "MORIOKA", "ROOM"]), ("beatsC.tsx", ["VIRGIL", "POINT", "TURN", "LANDING"])],
@@ -24,6 +28,12 @@ CFG = {
             title="One book, round 2: pick again",
             lede="New options for every scene, built from your round 1 picks and notes. The dashed card on the left of each scene is what you chose last time. Coloured grounds are now paper (card, kraft, laid and sugar paper) instead of riso ink. Choose one per scene, or leave a note; Claude reads both.",
             footer="Stills at two thirds of 1080 by 1920. Store photos: supplied by you (source to confirm before publishing). Map: AMS L902 sheet 12, Nihombashi, 1946, US Army Map Service, public domain (University of Texas PCL). Other photos: Library of Congress (public domain) and Wikimedia Commons (Virgil Abloh, CC BY-SA 4.0, Myles Kalus Anak Jihem)."),
+    3: dict(order=[("r3.tsx", ["FLEX3", "PROBLEM3", "USUAL3", "JAM3", "ASTERISK3", "MORIOKA3"]), ("r2c.tsx", ["VIRGIL2"]), ("r3.tsx", ["POINT3", "TURN3", "LANDING3"])],
+            ids=["flex", "problem", "usual-fix", "jam", "asterisk", "morioka", "virgil", "point", "turn", "landing"],
+            stills="out/options3", out="out/picker3", col="picks3",
+            title="One book, round 3: nearly there",
+            lede="Built from your round 2 picks and notes. Cold open (B, the shop in the middle) and the room (C, cookbook week) are locked, so they're not here. Virgil had no pick yet, so its round 2 options are back. The usual fix is now two short clips with the voice-over: tap one to hear it. The dashed card in each row is your last pick and note.",
+            footer="Stills at two thirds of 1080 by 1920, clips at half size. Store photos: supplied by you (source to confirm before publishing). Map: AMS L902 sheet 12, 1946, US Army Map Service, public domain (University of Texas PCL). Other photos: Library of Congress (public domain) and Wikimedia Commons (Virgil Abloh, CC BY-SA 4.0, Myles Kalus Anak Jihem). Flex colours: your five, matched to the nearest swatches in your colour system."),
 }[RND]
 OUT = ROOT / CFG["out"]
 
@@ -32,20 +42,28 @@ groups = []
 for fname, consts in CFG["order"]:
     src = (OPT_DIR / fname).read_text()
     for c in consts:
-        start = src.index(f"export const {c}: Opt[] = [")
+        start = src.index(f"export const {c}: Opt")
         end = src.find("\n];", start)
-        groups.append(re.findall(r'\{ t: "(.*?)", n: "(.*?)", C:', src[start:end]))
-assert len(groups) == 12 and all(1 <= len(g) <= 5 for g in groups), [len(g) for g in groups]
-prev = json.load(open(ROOT / "projects/one-book/picks-round1.json")) if RND == 2 else {}
+        groups.append(re.findall(r'\{ t: "(.*?)", n: "(.*?)",( f: \d+,)?( anim: true,)? C:', src[start:end]))
+assert len(groups) == (10 if RND == 3 else 12) and all(1 <= len(g) <= 5 for g in groups), [len(g) for g in groups]
+prev = json.load(open(ROOT / "projects/one-book/picks-round1.json")) if RND in (2, 3) else {}
+prev2 = json.load(open(ROOT / "projects/one-book/picks-round2.json")) if RND == 3 else {}
+if RND == 3:
+    by = {b["id"]: b for b in beats}
+    beats = [by[i] for i in CFG["ids"]]
+    NAMES = [NAMES_BY_ID[i] for i in CFG["ids"]]
 
 (OUT / "img").mkdir(parents=True, exist_ok=True)
 data, k = [], 0
 for i, (b, g) in enumerate(zip(beats, groups)):
     opts = []
-    for j, (t, n) in enumerate(g):
+    for j, (t, n, _f, anim) in enumerate(g):
         name = f"{b['id']}-{'abcde'[j]}.jpeg"
         shutil.copy(ROOT / f"{CFG['stills']}/element-{k:02d}.jpeg", OUT / "img" / name)
         opts.append({"t": t, "n": n, "img": f"img/{name}"})
+        if anim:
+            shutil.copy(ROOT / f"out/clips3/clip-{k}.mp4", OUT / "img" / f"{b['id']}-{'abcde'[j]}.mp4")
+            opts[-1]["vid"] = f"img/{b['id']}-{'abcde'[j]}.mp4"
         k += 1
     entry = {"id": b["id"], "name": NAMES[i], "line": b["text"], "opts": opts}
     if RND == 2:
@@ -55,12 +73,21 @@ for i, (b, g) in enumerate(zip(beats, groups)):
             name = f"r1-{b['id']}.jpeg"
             shutil.copy(ROOT / f"out/picker/img/{b['id']}-{p['letter'].lower()}.jpeg", OUT / "img" / name)
             entry["prev"]["img"] = f"img/{name}"
+    if RND == 3:
+        p2, p1 = prev2.get(b["id"], {}), prev[b["id"]]
+        use = ("round2", p2) if p2.get("letter") else ("round1", p1)
+        src_dir = "out/picker2/img" if use[0] == "round2" else "out/picker/img"
+        entry["prev"] = {"letter": use[1]["letter"], "t": use[1]["title"], "note": p2.get("note") or "", "img": None, "label": "Round 1" if use[0] == "round1" and p1["letter"] else "Round 2"}
+        if use[1]["letter"]:
+            name = f"prev-{b['id']}.jpeg"
+            shutil.copy(ROOT / f"{src_dir}/{b['id']}-{use[1]['letter'].lower()}.jpeg", OUT / "img" / name)
+            entry["prev"]["img"] = f"img/{name}"
     data.append(entry)
 
 page = (ROOT / "scripts/picker-template.html").read_text()
 for key in ("title", "lede", "footer"):
     page = page.replace(f"/*{key.upper()}*/", CFG[key])
-page = page.replace("/*COL*/", CFG["col"])
+page = page.replace("/*COL*/", CFG["col"]).replace("/*PREV*/", {1: "Round 1", 2: "Round 1", 3: "Round 2"}[RND])
 page = page.replace("/*DATA*/[]", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
 (OUT / "index.html").write_text(page)
 print("wrote", OUT / "index.html", "with", k, "stills")

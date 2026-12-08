@@ -1,0 +1,14 @@
+{
+  "cold-open": {"letter": "B", "title": "Blue board, the shop in the middle", "note": ""},
+  "flex": {"letter": null, "title": null, "note": "hmmm, make it more a digital calendar with it slotted in there. see if you can use this color combination, look up closes variables from color system: #19522F, #F85C20, #E48609, #070702, #F9D4AA"},
+  "problem": {"letter": null, "title": null, "note": "keep original from round 1, make the bg texture more high end paper than paint like now. also remove the photo, just the bars centered."},
+  "usual-fix": {"letter": "B", "title": "The book loses the stage", "note": "remove 'the book is in here somewhere'. animate it first with the book and then slowly > fast coming in other stuff."},
+  "jam": {"letter": "A", "title": "Jars filled to the result", "note": "remove 'bought a jar' because it is weird, but the percentages without context also dont saye verything. maybe add under each black bar 'bought' or in it."},
+  "asterisk": {"letter": null, "title": null, "note": "still not satisfied. maybe a door closing?"},
+  "morioka": {"letter": "E", "title": "Zoom: map, building, room, book", "note": "good, make the bg a block raster, with another blockraster under it like 3% rotated or newspaper. make the lines and markers stroke width thicker and more textures real made."},
+  "room": {"letter": "C", "title": "Cookbook week: ceramics", "note": ""},
+  "virgil": {"letter": null, "title": null, "note": ""},
+  "point": {"letter": null, "title": null, "note": "make versions of this being inforgraphics, a vs b or diagrams etc."},
+  "turn": {"letter": "A", "title": "Your B, with real books", "note": "make all books feel like paper cut"},
+  "landing": {"letter": null, "title": null, "note": "not good yet. it just needs to be one photo of morioka shoten (maybe in front of his store) centered on layered simple cream white bg."}
+}

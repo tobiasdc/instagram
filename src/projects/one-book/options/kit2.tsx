@@ -14,7 +14,7 @@ export const AESOP = [brand.zand, brand.rozeBruin, brand.olijf, brand.bos, brand
 
 const drop = (l = 0.5) =>
   `drop-shadow(0 ${1 + l * 2}px ${1 + l * 1.5}px rgba(13,12,11,${0.3 + l * 0.1})) drop-shadow(0 ${3 + l * 9}px ${5 + l * 12}px rgba(13,12,11,${0.12 + l * 0.07}))`;
-const lum = (hex: string) => {
+export const lum = (hex: string) => {
   const n = parseInt(hex.slice(1), 16);
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 };
@@ -320,15 +320,15 @@ export const Cover: React.FC<P & { w?: number; h?: number; title?: string; autho
 
 /* ---------------- real shelves ---------------- */
 
-const TITLES = ["Quiet Rooms", "The Salt Year", "Paper City", "North of Here", "Small Hours", "On Tea", "Field Notes", "The Long Table", "Winter Light", "Glass", "Second Light",
+export const TITLES = ["Quiet Rooms", "The Salt Year", "Paper City", "North of Here", "Small Hours", "On Tea", "Field Notes", "The Long Table", "Winter Light", "Glass", "Second Light",
   "A Year of Bread", "The Orchard", "Margins", "Rain Index", "Stone and Moss", "Night Train", "The Lamp", "Harbour", "Wild Rice", "Ink", "The Gardener", "Low Tide", "Common Birds",
   "Letters Home", "The Kiln", "Slow Fire", "Maps", "Snow Country Notes", "Copper", "Thin Walls", "A Short History of Chairs", "Indigo", "The Ferry", "Plain Food", "Sea Glass",
   "Old Streets", "Dust", "The Weaver", "Moss", "Orange Grove", "Ten Walks", "Fieldwork", "Clay", "The Archive", "Noon", "Cedar", "Tide Tables", "Landfall", "Paper Boats"];
 const AUTH = ["Ito", "Mori", "Sato", "Hale", "Varga", "Okafor", "Lind", "Abe", "Ruiz", "Kato", "Moss", "Berg", "Ono", "Park", "Vos", "Diaz"];
-const SPINE = ["#A41C25", "#3B3836", "#473C2B", "#685017", "#6E554E", "#A74025", "#C8C0A8", "#B99F99", "#FFFAEB", "#212121", "#641602", "#2E4A5E", "#5D6B4C", "#D8C9A3", "#8A6E4B", "#E4DBC6", "#3E5470", "#7A2E2E"];
+export const SPINE = ["#A41C25", "#3B3836", "#473C2B", "#685017", "#6E554E", "#A74025", "#C8C0A8", "#B99F99", "#FFFAEB", "#212121", "#641602", "#2E4A5E", "#5D6B4C", "#D8C9A3", "#8A6E4B", "#E4DBC6", "#3E5470", "#7A2E2E"];
 
-type BookSpec = { w: number; h: number; c: string; t: string; a: string; lean: number; flat: boolean; band: number };
-const plan = (width: number, h: number, seed: number, gaps: number, lean: number) => {
+export type BookSpec = { w: number; h: number; c: string; t: string; a: string; lean: number; flat: boolean; band: number };
+export const plan = (width: number, h: number, seed: number, gaps: number, lean: number) => {
   const out: ({ kind: "book" } & BookSpec & { x: number } | { kind: "gap"; x: number; w: number } | { kind: "stack"; x: number; books: BookSpec[] })[] = [];
   let x = 6, i = 0;
   while (x < width - 30) {

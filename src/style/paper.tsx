@@ -74,7 +74,7 @@ export const Relief: React.FC<{ opacity?: number; seed?: number }> = ({ opacity 
   }} />
 );
 
-export type PaperKind = "card" | "kraft" | "laid" | "sugar";
+export type PaperKind = "card" | "kraft" | "laid" | "sugar" | "cotton";
 /**
  * A full sheet of coloured paper as the ground (D-012): flat colour + a real paper surface
  * (scripts/textures.py papers). Card, kraft, laid or sugar paper, never blotchy "riso" clouds.

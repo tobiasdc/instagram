@@ -6,6 +6,7 @@ import { SystemsProofComp } from "./SystemsProof";
 import { OneBookComp } from "./projects/one-book/OneBook";
 import { OneBookOptionsComp } from "./projects/one-book/options/Options";
 import { OneBookOptions2Comp } from "./projects/one-book/options/Options2";
+import { OneBookOptions3Comp } from "./projects/one-book/options/Options3";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
       <OneBookComp />
       <OneBookOptionsComp />
       <OneBookOptions2Comp />
+      <OneBookOptions3Comp />
     </>
   );
 };

@@ -110,6 +110,22 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: The room and Virgil beats follow the navy Frey collage reference: ornate frames, tacked tickets, year tags, a red sticker. Colours come from the restrained Aesop set (`AESOP` in `options/kit2.tsx`). Navy (#24304A) is allowed only as the ground for these frame scenes; it is not a palette colour.
 - **Status**: active
 
+### D-014 · Fine paper for chart grounds
+- **Date**: 2026-12-08 · **Decided by**: Tobias (brief), Claude (method)
+- **Decision**: A fifth paper kind, `cotton` (mould-made rag paper: soft formation, felt print, few fibres; `scripts/textures.py papers`), for grounds that should feel high-end. Charts can sit on a deckle-edged sheet (`Sheet` in `options/r3.tsx`) so the paper reads as one heavy sheet.
+- **Why**: Tobias: the problem chart's ground still looked like paint, wanted "more high end paper".
+- **Status**: active
+
+### D-015 · Flex colours
+- **Date**: 2026-12-08 · **Decided by**: Tobias (colours), Claude (matching)
+- **Decision**: For the flex calendar Tobias gave #19522F, #F85C20, #E48609, #070702, #F9D4AA. Matched to the nearest swatches in the Beige Test ramps (CIELAB distance): Groen −60 #0A4C1F, Oranje #EE7200 (the system has no redder orange; ΔE 16), Oranje +20 #F18E33, Zwart #0D0C0B, Oranje +70 #FAD5B3.
+- **Status**: active
+
+### D-016 · Marker lines heavier
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Pen and marker lines over photos are about twice as thick (12 px pen, 15 px loops at 1080 wide), handwriting at 66 to 72 px, and prints get real tape.
+- **Status**: active
+
 ## Production
 
 ### D-101 · No subagents for the build
@@ -191,6 +207,11 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Round 2 options per Tobias's notes on round 1 (`projects/one-book/picks-round1.json`). Composition `OneBookOptions2`, code in `options/r2a.tsx`, `r2b.tsx`, `r2c.tsx` and `kit2.tsx`. Built with `python3 scripts/build-picker.py <beats.json> --round 2` and published to the same picker page, which shows the round-1 pick beside each row. Round-2 picks go to the db collection `picks2`; round 1 stays in `picks`.
 - **Status**: active
 
+### D-114 · Picker round 3, clips in the picker
+- **Date**: 2026-12-08 · **Decided by**: Claude (default)
+- **Decision**: Round 2 picks are recorded in `projects/one-book/picks-round2.json`. Round 3 (`options/r3.tsx`, composition `OneBookOptions3`) covers only the beats still open; picks go to `picks3`. Options that need motion are marked `anim: true`, rendered as clips (`OneBookClip3-<n>`, with the beat's VO) and play in the picker. Build: `python3 scripts/build-picker.py <beats.json> --round 3`.
+- **Status**: active
+
 ## Project: one-book ("Why does this bookstore only sell one book?")
 
 ### D-201 · Keep the paper direction, ignore the script's style notes
@@ -222,6 +243,16 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: The "honest asterisk" beat is dropped: the study is taken as true (see D-203). The VO line is now "Anyone who has walked out of a bookstore empty-handed knows the feeling." The beat shows the empty-handed feeling instead. New VO total: 89.1 s.
 - **Status**: active
 
+### D-207 · Locked scenes after round 2
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Cold open = round 2 B (blue board, the shop in the middle). Room = round 2 C (cookbook week: ceramics). Round 2 picks with notes, to refine: usual fix B (animate: book alone, then stuff slow to fast, no handwriting), jam A ('bought' instead of 'bought a jar'), Morioka E (squared paper, heavier marker), turn A (all books cut paper). Problem goes back to round 1 A, without the photo.
+- **Status**: active
+
+### D-208 · Landing is one photo
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: The landing is a single photo of the shop, centred on layered cream and white paper, nothing else.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -233,5 +264,6 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-005 · Price tag.** The ¥3,000 on the candle (beat "point") was invented as a placeholder. Real price or no price?
 - ~~O-006 · Ransom letters.~~ Resolved by D-011. Was: The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
 - **O-007 · Underbush in the repo.** The Underbush font files are committed to the private repo (D-009). Fine, or gitignore them like Söhne?
-- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 waiting, collection `picks2` (D-113).
+- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 waiting, collection `picks3` (D-114). Virgil has no pick yet.
 - **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.
+- **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
