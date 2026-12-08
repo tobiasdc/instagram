@@ -17,8 +17,9 @@ p.add_argument("--contrast", type=float, default=1.35)
 p.add_argument("--width", type=int, default=1400, help="output width; render at >= 1.3x on-screen size")
 p.add_argument("--grain", type=float, default=0.18, help="stochastic noise mixed in, like the capitol lamp ref")
 p.add_argument("--paper", default=None, help="hex; fill the subject silhouette with paper so it is an opaque cut-out")
-p.add_argument("--silhouette", choices=["none", "column", "all"], default="none",
+p.add_argument("--silhouette", choices=["none", "column", "all", "alpha"], default="none",
                help="column: subject fills downward from its top edge (buildings); all: whole rectangle")
+p.add_argument("--gamma", type=float, default=1.0, help="<1 opens up shadows before screening (dark skin, night shots); >1 deepens")
 p.add_argument("--drop-saturated", action="store_true", help="treat saturated colour as paper (strip graphics off a reference)")
 p.add_argument("--min-run", type=int, default=14, help="column silhouette starts at the first run of this many subject px")
 p.add_argument("--mode", choices=["dots", "lines"], default="dots",
@@ -27,7 +28,9 @@ p.add_argument("--wave", type=float, default=0.6, help="lines mode: sine amplitu
 p.add_argument("--relief", type=float, default=2.2, help="lines mode: how far tone bends the lines, in cells")
 a = p.parse_args()
 
-src_rgb = Image.open(a.src).convert("RGB")
+src_img = Image.open(a.src)
+src_alpha = src_img.getchannel("A") if src_img.mode == "RGBA" else None
+src_rgb = Image.new("RGB", src_img.size, (255, 255, 255)); src_rgb.paste(src_img.convert("RGB"), mask=src_alpha)
 im = src_rgb.convert("L")
 h = round(im.height * a.width / im.width)
 im = im.resize((a.width, h), Image.LANCZOS)
@@ -39,6 +42,8 @@ if a.drop_saturated:
     L[sat > 0.14] = 255
     im = Image.fromarray(L.astype(np.uint8))
 im = ImageEnhance.Contrast(ImageOps.autocontrast(im, cutoff=1)).enhance(a.contrast)
+if a.gamma != 1.0:
+    im = im.point(lambda v: round(255 * (v / 255) ** a.gamma))
 g = np.asarray(im.filter(ImageFilter.GaussianBlur(a.cell * 0.25)), dtype=np.float32) / 255.0
 
 S = 3  # supersample for clean dots
@@ -77,6 +82,8 @@ ink = tuple(int(a.ink[k:k + 2], 16) for k in (0, 2, 4))
 if a.paper and a.silhouette != "none":
     if a.silhouette == "all":
         mask = np.ones((h, a.width), bool)
+    elif a.silhouette == "alpha":  # a cut-out from scripts/cutout.py: keep its shape and its white rim
+        mask = np.asarray(src_alpha.resize((a.width, h), Image.LANCZOS)) > 127
     else:
         lum = rgb.mean(2)
         subject = (sat < 0.12) & (lum < 0.82)  # unsaturated and not paper-white: the photo subject

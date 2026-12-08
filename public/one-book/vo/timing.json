@@ -1,0 +1,1601 @@
+{
+ "duration": 91.26,
+ "beats": [
+  {
+   "id": "cold-open",
+   "start": 0.0,
+   "end": 2.56,
+   "text": "This bookstore in Tokyo sells exactly one book.",
+   "words": [
+    {
+     "w": "This",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "bookstore",
+     "start": 0.16,
+     "end": 0.48
+    },
+    {
+     "w": "in",
+     "start": 0.48,
+     "end": 0.64
+    },
+    {
+     "w": "Tokyo",
+     "start": 0.64,
+     "end": 1.02
+    },
+    {
+     "w": "sells",
+     "start": 1.02,
+     "end": 1.46
+    },
+    {
+     "w": "exactly",
+     "start": 1.46,
+     "end": 1.9
+    },
+    {
+     "w": "one",
+     "start": 1.9,
+     "end": 2.28
+    },
+    {
+     "w": "book.",
+     "start": 2.28,
+     "end": 2.52
+    }
+   ]
+  },
+  {
+   "id": "flex",
+   "start": 2.78,
+   "end": 9.014,
+   "text": "Not one book at a time. One book, for a whole week. And somehow, it's on half the design world's Tokyo itinerary.",
+   "words": [
+    {
+     "w": "not",
+     "start": 2.78,
+     "end": 2.92
+    },
+    {
+     "w": "one",
+     "start": 2.92,
+     "end": 3.16
+    },
+    {
+     "w": "book",
+     "start": 3.16,
+     "end": 3.34
+    },
+    {
+     "w": "at",
+     "start": 3.34,
+     "end": 3.46
+    },
+    {
+     "w": "a",
+     "start": 3.46,
+     "end": 3.6
+    },
+    {
+     "w": "time,",
+     "start": 3.6,
+     "end": 3.9
+    },
+    {
+     "w": "one",
+     "start": 4.16,
+     "end": 4.42
+    },
+    {
+     "w": "book",
+     "start": 4.42,
+     "end": 4.64
+    },
+    {
+     "w": "for",
+     "start": 4.64,
+     "end": 4.86
+    },
+    {
+     "w": "a",
+     "start": 4.86,
+     "end": 4.98
+    },
+    {
+     "w": "whole",
+     "start": 4.98,
+     "end": 5.16
+    },
+    {
+     "w": "week,",
+     "start": 5.16,
+     "end": 5.48
+    },
+    {
+     "w": "and",
+     "start": 5.78,
+     "end": 6.02
+    },
+    {
+     "w": "somehow",
+     "start": 6.02,
+     "end": 6.42
+    },
+    {
+     "w": "it's",
+     "start": 6.42,
+     "end": 6.68
+    },
+    {
+     "w": "on",
+     "start": 6.68,
+     "end": 6.76
+    },
+    {
+     "w": "half",
+     "start": 6.76,
+     "end": 6.94
+    },
+    {
+     "w": "the",
+     "start": 6.94,
+     "end": 7.12
+    },
+    {
+     "w": "Design",
+     "start": 7.12,
+     "end": 7.44
+    },
+    {
+     "w": "World's",
+     "start": 7.44,
+     "end": 7.88
+    },
+    {
+     "w": "Tokyo",
+     "start": 7.88,
+     "end": 8.24
+    },
+    {
+     "w": "itinerary.",
+     "start": 8.24,
+     "end": 8.92
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "start": 9.234,
+   "end": 17.439,
+   "text": "To see why that's strange, look at how bookstores are doing. Japan had around twenty-one thousand of them at the start of the century. Today, it's about half that.",
+   "words": [
+    {
+     "w": "to",
+     "start": 9.234,
+     "end": 9.354
+    },
+    {
+     "w": "see",
+     "start": 9.354,
+     "end": 9.474
+    },
+    {
+     "w": "why",
+     "start": 9.474,
+     "end": 9.694
+    },
+    {
+     "w": "that's",
+     "start": 9.694,
+     "end": 9.974
+    },
+    {
+     "w": "strange",
+     "start": 9.974,
+     "end": 10.334
+    },
+    {
+     "w": "look",
+     "start": 10.334,
+     "end": 10.714
+    },
+    {
+     "w": "at",
+     "start": 10.714,
+     "end": 10.874
+    },
+    {
+     "w": "how",
+     "start": 10.874,
+     "end": 11.074
+    },
+    {
+     "w": "bookstores",
+     "start": 11.074,
+     "end": 11.534
+    },
+    {
+     "w": "are",
+     "start": 11.534,
+     "end": 11.714
+    },
+    {
+     "w": "doing.",
+     "start": 11.714,
+     "end": 12.034
+    },
+    {
+     "w": "Japan",
+     "start": 12.774,
+     "end": 12.774
+    },
+    {
+     "w": "had",
+     "start": 12.774,
+     "end": 13.014
+    },
+    {
+     "w": "around",
+     "start": 13.014,
+     "end": 13.254
+    },
+    {
+     "w": "21",
+     "start": 13.254,
+     "end": 13.654
+    },
+    {
+     "w": ",000",
+     "start": 13.654,
+     "end": 14.214
+    },
+    {
+     "w": "of",
+     "start": 14.214,
+     "end": 14.334
+    },
+    {
+     "w": "them",
+     "start": 14.334,
+     "end": 14.454
+    },
+    {
+     "w": "at",
+     "start": 14.454,
+     "end": 14.574
+    },
+    {
+     "w": "the",
+     "start": 14.574,
+     "end": 14.674
+    },
+    {
+     "w": "start",
+     "start": 14.674,
+     "end": 14.854
+    },
+    {
+     "w": "of",
+     "start": 14.854,
+     "end": 14.974
+    },
+    {
+     "w": "the",
+     "start": 14.974,
+     "end": 15.074
+    },
+    {
+     "w": "century.",
+     "start": 15.074,
+     "end": 15.474
+    },
+    {
+     "w": "Today,",
+     "start": 15.934,
+     "end": 16.154
+    },
+    {
+     "w": "it's",
+     "start": 16.474,
+     "end": 16.714
+    },
+    {
+     "w": "about",
+     "start": 16.714,
+     "end": 16.894
+    },
+    {
+     "w": "half",
+     "start": 16.894,
+     "end": 17.114
+    },
+    {
+     "w": "that.",
+     "start": 17.114,
+     "end": 17.414
+    }
+   ]
+  },
+  {
+   "id": "usual-fix",
+   "start": 17.659,
+   "end": 23.152,
+   "text": "And the ones that survive mostly do the same thing. More titles. More shelves. More stuff at the checkout.",
+   "words": [
+    {
+     "w": "and",
+     "start": 17.659,
+     "end": 17.759
+    },
+    {
+     "w": "the",
+     "start": 17.759,
+     "end": 17.839
+    },
+    {
+     "w": "ones",
+     "start": 17.839,
+     "end": 18.019
+    },
+    {
+     "w": "that",
+     "start": 18.019,
+     "end": 18.179
+    },
+    {
+     "w": "survive",
+     "start": 18.179,
+     "end": 18.499
+    },
+    {
+     "w": "mostly",
+     "start": 18.499,
+     "end": 18.819
+    },
+    {
+     "w": "do",
+     "start": 18.819,
+     "end": 19.119
+    },
+    {
+     "w": "the",
+     "start": 19.119,
+     "end": 19.259
+    },
+    {
+     "w": "same",
+     "start": 19.259,
+     "end": 19.479
+    },
+    {
+     "w": "thing.",
+     "start": 19.479,
+     "end": 19.879
+    },
+    {
+     "w": "More",
+     "start": 20.259,
+     "end": 20.399
+    },
+    {
+     "w": "titles,",
+     "start": 20.399,
+     "end": 20.759
+    },
+    {
+     "w": "more",
+     "start": 21.219,
+     "end": 21.339
+    },
+    {
+     "w": "shelves,",
+     "start": 21.339,
+     "end": 21.739
+    },
+    {
+     "w": "more",
+     "start": 22.059,
+     "end": 22.219
+    },
+    {
+     "w": "stuff",
+     "start": 22.219,
+     "end": 22.459
+    },
+    {
+     "w": "at",
+     "start": 22.459,
+     "end": 22.619
+    },
+    {
+     "w": "the",
+     "start": 22.619,
+     "end": 22.739
+    },
+    {
+     "w": "checkout.",
+     "start": 22.739,
+     "end": 22.919
+    }
+   ]
+  },
+  {
+   "id": "jam",
+   "start": 23.372,
+   "end": 38.606,
+   "text": "Which is odd, because a famous experiment suggests more choice can make us buy less. In a study published in two thousand, researchers set up a jam table in a supermarket. With twenty-four flavours, three percent of shoppers bought a jar. With six flavours, thirty percent did.",
+   "words": [
+    {
+     "w": "Which",
+     "start": 23.372,
+     "end": 23.492
+    },
+    {
+     "w": "is",
+     "start": 23.492,
+     "end": 23.632
+    },
+    {
+     "w": "odd",
+     "start": 23.632,
+     "end": 23.992
+    },
+    {
+     "w": "because",
+     "start": 23.992,
+     "end": 24.252
+    },
+    {
+     "w": "a",
+     "start": 24.252,
+     "end": 24.432
+    },
+    {
+     "w": "famous",
+     "start": 24.432,
+     "end": 24.732
+    },
+    {
+     "w": "experiment",
+     "start": 24.732,
+     "end": 25.272
+    },
+    {
+     "w": "suggests",
+     "start": 25.272,
+     "end": 25.672
+    },
+    {
+     "w": "more",
+     "start": 25.672,
+     "end": 26.032
+    },
+    {
+     "w": "choice",
+     "start": 26.032,
+     "end": 26.412
+    },
+    {
+     "w": "can",
+     "start": 26.412,
+     "end": 26.592
+    },
+    {
+     "w": "make",
+     "start": 26.592,
+     "end": 26.772
+    },
+    {
+     "w": "us",
+     "start": 26.772,
+     "end": 26.912
+    },
+    {
+     "w": "buy",
+     "start": 26.912,
+     "end": 27.132
+    },
+    {
+     "w": "less.",
+     "start": 27.132,
+     "end": 27.412
+    },
+    {
+     "w": "In",
+     "start": 27.952,
+     "end": 28.012
+    },
+    {
+     "w": "a",
+     "start": 28.012,
+     "end": 28.132
+    },
+    {
+     "w": "study",
+     "start": 28.132,
+     "end": 28.312
+    },
+    {
+     "w": "published",
+     "start": 28.312,
+     "end": 28.692
+    },
+    {
+     "w": "in",
+     "start": 28.692,
+     "end": 28.912
+    },
+    {
+     "w": "2000,",
+     "start": 28.912,
+     "end": 29.552
+    },
+    {
+     "w": "researchers",
+     "start": 30.012,
+     "end": 30.272
+    },
+    {
+     "w": "set",
+     "start": 30.272,
+     "end": 30.632
+    },
+    {
+     "w": "up",
+     "start": 30.632,
+     "end": 30.772
+    },
+    {
+     "w": "a",
+     "start": 30.772,
+     "end": 30.912
+    },
+    {
+     "w": "jam",
+     "start": 30.912,
+     "end": 31.152
+    },
+    {
+     "w": "table",
+     "start": 31.152,
+     "end": 31.552
+    },
+    {
+     "w": "in",
+     "start": 31.552,
+     "end": 31.712
+    },
+    {
+     "w": "a",
+     "start": 31.712,
+     "end": 31.812
+    },
+    {
+     "w": "supermarket.",
+     "start": 31.812,
+     "end": 32.232
+    },
+    {
+     "w": "With",
+     "start": 32.832,
+     "end": 32.952
+    },
+    {
+     "w": "24",
+     "start": 32.952,
+     "end": 33.432
+    },
+    {
+     "w": "flavors,",
+     "start": 33.432,
+     "end": 33.972
+    },
+    {
+     "w": "3",
+     "start": 34.332,
+     "end": 34.512
+    },
+    {
+     "w": "%",
+     "start": 34.512,
+     "end": 34.832
+    },
+    {
+     "w": "of",
+     "start": 34.832,
+     "end": 34.992
+    },
+    {
+     "w": "shoppers",
+     "start": 34.992,
+     "end": 35.352
+    },
+    {
+     "w": "bought",
+     "start": 35.352,
+     "end": 35.632
+    },
+    {
+     "w": "a",
+     "start": 35.632,
+     "end": 35.752
+    },
+    {
+     "w": "jar.",
+     "start": 35.752,
+     "end": 36.032
+    },
+    {
+     "w": "With",
+     "start": 36.492,
+     "end": 36.652
+    },
+    {
+     "w": "6",
+     "start": 36.652,
+     "end": 36.872
+    },
+    {
+     "w": "flavors,",
+     "start": 36.872,
+     "end": 37.412
+    },
+    {
+     "w": "30",
+     "start": 37.692,
+     "end": 37.972
+    },
+    {
+     "w": "%",
+     "start": 37.972,
+     "end": 38.312
+    },
+    {
+     "w": "did.",
+     "start": 38.312,
+     "end": 38.572
+    }
+   ]
+  },
+  {
+   "id": "asterisk",
+   "start": 38.826,
+   "end": 44.571,
+   "text": "That study has been hard to replicate. But anyone who has walked out of a bookstore empty-handed knows the feeling.",
+   "words": [
+    {
+     "w": "that",
+     "start": 38.826,
+     "end": 38.946
+    },
+    {
+     "w": "study",
+     "start": 38.946,
+     "end": 39.226
+    },
+    {
+     "w": "has",
+     "start": 39.226,
+     "end": 39.446
+    },
+    {
+     "w": "been",
+     "start": 39.446,
+     "end": 39.626
+    },
+    {
+     "w": "hard",
+     "start": 39.626,
+     "end": 39.906
+    },
+    {
+     "w": "to",
+     "start": 39.906,
+     "end": 40.086
+    },
+    {
+     "w": "replicate.",
+     "start": 40.086,
+     "end": 40.566
+    },
+    {
+     "w": "But",
+     "start": 41.166,
+     "end": 41.206
+    },
+    {
+     "w": "anyone",
+     "start": 41.206,
+     "end": 41.466
+    },
+    {
+     "w": "who",
+     "start": 41.466,
+     "end": 41.726
+    },
+    {
+     "w": "has",
+     "start": 41.726,
+     "end": 41.846
+    },
+    {
+     "w": "walked",
+     "start": 41.846,
+     "end": 42.086
+    },
+    {
+     "w": "out",
+     "start": 42.086,
+     "end": 42.286
+    },
+    {
+     "w": "of",
+     "start": 42.286,
+     "end": 42.346
+    },
+    {
+     "w": "a",
+     "start": 42.346,
+     "end": 42.426
+    },
+    {
+     "w": "bookstore",
+     "start": 42.426,
+     "end": 42.766
+    },
+    {
+     "w": "empty",
+     "start": 42.766,
+     "end": 43.146
+    },
+    {
+     "w": "-handed",
+     "start": 43.146,
+     "end": 43.526
+    },
+    {
+     "w": "knows",
+     "start": 43.526,
+     "end": 43.906
+    },
+    {
+     "w": "the",
+     "start": 43.906,
+     "end": 44.166
+    },
+    {
+     "w": "feeling.",
+     "start": 44.166,
+     "end": 44.406
+    }
+   ]
+  },
+  {
+   "id": "morioka",
+   "start": 44.791,
+   "end": 55.574,
+   "text": "Yoshiyuki Morioka went the other way. In twenty fifteen, he opened a shop in Ginza, in one small room of a building from nineteen twenty-nine. His idea: a single room, a single book.",
+   "words": [
+    {
+     "w": "Yashiyuki",
+     "start": 44.791,
+     "end": 45.331
+    },
+    {
+     "w": "Morioka",
+     "start": 45.331,
+     "end": 45.851
+    },
+    {
+     "w": "went",
+     "start": 45.851,
+     "end": 46.051
+    },
+    {
+     "w": "the",
+     "start": 46.051,
+     "end": 46.191
+    },
+    {
+     "w": "other",
+     "start": 46.191,
+     "end": 46.371
+    },
+    {
+     "w": "way.",
+     "start": 46.371,
+     "end": 46.711
+    },
+    {
+     "w": "In",
+     "start": 47.091,
+     "end": 47.171
+    },
+    {
+     "w": "2015,",
+     "start": 47.171,
+     "end": 47.611
+    },
+    {
+     "w": "he",
+     "start": 47.971,
+     "end": 48.031
+    },
+    {
+     "w": "opened",
+     "start": 48.031,
+     "end": 48.271
+    },
+    {
+     "w": "a",
+     "start": 48.271,
+     "end": 48.451
+    },
+    {
+     "w": "shop",
+     "start": 48.451,
+     "end": 48.691
+    },
+    {
+     "w": "in",
+     "start": 48.691,
+     "end": 48.911
+    },
+    {
+     "w": "Jinza",
+     "start": 48.911,
+     "end": 49.311
+    },
+    {
+     "w": "in",
+     "start": 49.311,
+     "end": 49.651
+    },
+    {
+     "w": "one",
+     "start": 49.651,
+     "end": 49.891
+    },
+    {
+     "w": "small",
+     "start": 49.891,
+     "end": 50.211
+    },
+    {
+     "w": "room",
+     "start": 50.211,
+     "end": 50.471
+    },
+    {
+     "w": "of",
+     "start": 50.471,
+     "end": 50.631
+    },
+    {
+     "w": "a",
+     "start": 50.631,
+     "end": 50.731
+    },
+    {
+     "w": "building",
+     "start": 50.731,
+     "end": 50.931
+    },
+    {
+     "w": "from",
+     "start": 50.931,
+     "end": 51.231
+    },
+    {
+     "w": "1929.",
+     "start": 51.231,
+     "end": 52.031
+    },
+    {
+     "w": "His",
+     "start": 52.731,
+     "end": 52.891
+    },
+    {
+     "w": "idea,",
+     "start": 52.891,
+     "end": 53.351
+    },
+    {
+     "w": "a",
+     "start": 53.711,
+     "end": 53.911
+    },
+    {
+     "w": "single",
+     "start": 53.911,
+     "end": 54.151
+    },
+    {
+     "w": "room,",
+     "start": 54.151,
+     "end": 54.551
+    },
+    {
+     "w": "a",
+     "start": 54.791,
+     "end": 54.831
+    },
+    {
+     "w": "single",
+     "start": 54.831,
+     "end": 55.091
+    },
+    {
+     "w": "book.",
+     "start": 55.091,
+     "end": 55.411
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "start": 55.794,
+   "end": 67.295,
+   "text": "Every week, a new book. And every week, the room rebuilds itself around it. A cookbook brings ceramics. A photobook brings prints on the walls. Sometimes the author is just sitting there, talking to whoever walks in.",
+   "words": [
+    {
+     "w": "Every",
+     "start": 55.794,
+     "end": 56.034
+    },
+    {
+     "w": "week,",
+     "start": 56.034,
+     "end": 56.254
+    },
+    {
+     "w": "a",
+     "start": 56.294,
+     "end": 56.434
+    },
+    {
+     "w": "new",
+     "start": 56.434,
+     "end": 56.614
+    },
+    {
+     "w": "book.",
+     "start": 56.614,
+     "end": 56.854
+    },
+    {
+     "w": "And",
+     "start": 57.254,
+     "end": 57.334
+    },
+    {
+     "w": "every",
+     "start": 57.334,
+     "end": 57.594
+    },
+    {
+     "w": "week,",
+     "start": 57.594,
+     "end": 57.834
+    },
+    {
+     "w": "the",
+     "start": 57.854,
+     "end": 58.034
+    },
+    {
+     "w": "room",
+     "start": 58.034,
+     "end": 58.234
+    },
+    {
+     "w": "rebuilds",
+     "start": 58.234,
+     "end": 58.774
+    },
+    {
+     "w": "itself",
+     "start": 58.774,
+     "end": 59.014
+    },
+    {
+     "w": "around",
+     "start": 59.014,
+     "end": 59.334
+    },
+    {
+     "w": "it.",
+     "start": 59.334,
+     "end": 59.574
+    },
+    {
+     "w": "A",
+     "start": 59.854,
+     "end": 59.974
+    },
+    {
+     "w": "cookbook",
+     "start": 59.974,
+     "end": 60.334
+    },
+    {
+     "w": "brings",
+     "start": 60.334,
+     "end": 60.574
+    },
+    {
+     "w": "ceramics.",
+     "start": 60.574,
+     "end": 61.194
+    },
+    {
+     "w": "A",
+     "start": 61.594,
+     "end": 61.734
+    },
+    {
+     "w": "photo",
+     "start": 61.734,
+     "end": 61.994
+    },
+    {
+     "w": "book",
+     "start": 61.994,
+     "end": 62.294
+    },
+    {
+     "w": "brings",
+     "start": 62.294,
+     "end": 62.574
+    },
+    {
+     "w": "prints",
+     "start": 62.574,
+     "end": 62.854
+    },
+    {
+     "w": "on",
+     "start": 62.854,
+     "end": 63.074
+    },
+    {
+     "w": "the",
+     "start": 63.074,
+     "end": 63.174
+    },
+    {
+     "w": "walls.",
+     "start": 63.174,
+     "end": 63.454
+    },
+    {
+     "w": "Sometimes",
+     "start": 64.074,
+     "end": 64.394
+    },
+    {
+     "w": "the",
+     "start": 64.394,
+     "end": 64.594
+    },
+    {
+     "w": "author",
+     "start": 64.594,
+     "end": 64.854
+    },
+    {
+     "w": "is",
+     "start": 64.854,
+     "end": 65.074
+    },
+    {
+     "w": "just",
+     "start": 65.074,
+     "end": 65.214
+    },
+    {
+     "w": "sitting",
+     "start": 65.214,
+     "end": 65.474
+    },
+    {
+     "w": "there,",
+     "start": 65.474,
+     "end": 65.774
+    },
+    {
+     "w": "talking",
+     "start": 65.894,
+     "end": 66.174
+    },
+    {
+     "w": "to",
+     "start": 66.174,
+     "end": 66.434
+    },
+    {
+     "w": "whoever",
+     "start": 66.434,
+     "end": 66.634
+    },
+    {
+     "w": "walks",
+     "start": 66.634,
+     "end": 66.974
+    },
+    {
+     "w": "in.",
+     "start": 66.974,
+     "end": 67.214
+    }
+   ]
+  },
+  {
+   "id": "virgil",
+   "start": 67.515,
+   "end": 77.747,
+   "text": "The designer Virgil Abloh once put it like this. If I put this candle in an all-white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash.",
+   "words": [
+    {
+     "w": "The",
+     "start": 67.515,
+     "end": 67.615
+    },
+    {
+     "w": "designer",
+     "start": 67.615,
+     "end": 67.935
+    },
+    {
+     "w": "Virgil",
+     "start": 67.935,
+     "end": 68.395
+    },
+    {
+     "w": "LeBlot",
+     "start": 68.395,
+     "end": 68.755
+    },
+    {
+     "w": "once",
+     "start": 68.755,
+     "end": 69.015
+    },
+    {
+     "w": "put",
+     "start": 69.015,
+     "end": 69.215
+    },
+    {
+     "w": "it",
+     "start": 69.215,
+     "end": 69.295
+    },
+    {
+     "w": "like",
+     "start": 69.295,
+     "end": 69.475
+    },
+    {
+     "w": "this.",
+     "start": 69.475,
+     "end": 69.815
+    },
+    {
+     "w": "If",
+     "start": 70.215,
+     "end": 70.295
+    },
+    {
+     "w": "I",
+     "start": 70.295,
+     "end": 70.435
+    },
+    {
+     "w": "put",
+     "start": 70.435,
+     "end": 70.615
+    },
+    {
+     "w": "this",
+     "start": 70.615,
+     "end": 70.815
+    },
+    {
+     "w": "candle",
+     "start": 70.815,
+     "end": 71.115
+    },
+    {
+     "w": "in",
+     "start": 71.115,
+     "end": 71.335
+    },
+    {
+     "w": "an",
+     "start": 71.335,
+     "end": 71.475
+    },
+    {
+     "w": "all",
+     "start": 71.475,
+     "end": 71.715
+    },
+    {
+     "w": "-white",
+     "start": 71.715,
+     "end": 71.995
+    },
+    {
+     "w": "gallery",
+     "start": 71.995,
+     "end": 72.335
+    },
+    {
+     "w": "space,",
+     "start": 72.335,
+     "end": 72.795
+    },
+    {
+     "w": "it",
+     "start": 72.995,
+     "end": 73.215
+    },
+    {
+     "w": "looks",
+     "start": 73.215,
+     "end": 73.395
+    },
+    {
+     "w": "like",
+     "start": 73.395,
+     "end": 73.615
+    },
+    {
+     "w": "a",
+     "start": 73.615,
+     "end": 73.755
+    },
+    {
+     "w": "piece",
+     "start": 73.755,
+     "end": 73.895
+    },
+    {
+     "w": "of",
+     "start": 73.895,
+     "end": 74.075
+    },
+    {
+     "w": "art.",
+     "start": 74.075,
+     "end": 74.335
+    },
+    {
+     "w": "If",
+     "start": 74.875,
+     "end": 74.975
+    },
+    {
+     "w": "I",
+     "start": 74.975,
+     "end": 75.115
+    },
+    {
+     "w": "put",
+     "start": 75.115,
+     "end": 75.295
+    },
+    {
+     "w": "it",
+     "start": 75.295,
+     "end": 75.395
+    },
+    {
+     "w": "in",
+     "start": 75.395,
+     "end": 75.475
+    },
+    {
+     "w": "a",
+     "start": 75.475,
+     "end": 75.575
+    },
+    {
+     "w": "garage,",
+     "start": 75.575,
+     "end": 75.935
+    },
+    {
+     "w": "it",
+     "start": 76.235,
+     "end": 76.395
+    },
+    {
+     "w": "looks",
+     "start": 76.395,
+     "end": 76.575
+    },
+    {
+     "w": "like",
+     "start": 76.575,
+     "end": 76.815
+    },
+    {
+     "w": "a",
+     "start": 76.815,
+     "end": 76.915
+    },
+    {
+     "w": "piece",
+     "start": 76.915,
+     "end": 77.075
+    },
+    {
+     "w": "of",
+     "start": 77.075,
+     "end": 77.255
+    },
+    {
+     "w": "trash.",
+     "start": 77.255,
+     "end": 77.475
+    }
+   ]
+  },
+  {
+   "id": "point",
+   "start": 77.967,
+   "end": 81.461,
+   "text": "Most stores try to sell you the candle. Morioka designs the room.",
+   "words": [
+    {
+     "w": "Most",
+     "start": 77.967,
+     "end": 78.147
+    },
+    {
+     "w": "stores",
+     "start": 78.147,
+     "end": 78.467
+    },
+    {
+     "w": "try",
+     "start": 78.467,
+     "end": 78.747
+    },
+    {
+     "w": "to",
+     "start": 78.747,
+     "end": 78.867
+    },
+    {
+     "w": "sell",
+     "start": 78.867,
+     "end": 79.047
+    },
+    {
+     "w": "you",
+     "start": 79.047,
+     "end": 79.187
+    },
+    {
+     "w": "the",
+     "start": 79.187,
+     "end": 79.307
+    },
+    {
+     "w": "candle.",
+     "start": 79.307,
+     "end": 79.627
+    },
+    {
+     "w": "Morioka",
+     "start": 80.167,
+     "end": 80.487
+    },
+    {
+     "w": "designs",
+     "start": 80.487,
+     "end": 80.907
+    },
+    {
+     "w": "the",
+     "start": 80.907,
+     "end": 81.167
+    },
+    {
+     "w": "room.",
+     "start": 81.167,
+     "end": 81.367
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 81.681,
+   "end": 86.722,
+   "text": "And here's the thing: you can't design a room around ten thousand books. You can only do it for one.",
+   "words": [
+    {
+     "w": "And",
+     "start": 81.681,
+     "end": 81.781
+    },
+    {
+     "w": "here's",
+     "start": 81.781,
+     "end": 82.041
+    },
+    {
+     "w": "the",
+     "start": 82.041,
+     "end": 82.141
+    },
+    {
+     "w": "thing,",
+     "start": 82.141,
+     "end": 82.361
+    },
+    {
+     "w": "you",
+     "start": 82.701,
+     "end": 82.841
+    },
+    {
+     "w": "can't",
+     "start": 82.841,
+     "end": 83.121
+    },
+    {
+     "w": "design",
+     "start": 83.121,
+     "end": 83.401
+    },
+    {
+     "w": "a",
+     "start": 83.401,
+     "end": 83.541
+    },
+    {
+     "w": "room",
+     "start": 83.541,
+     "end": 83.781
+    },
+    {
+     "w": "around",
+     "start": 83.781,
+     "end": 84.101
+    },
+    {
+     "w": "10",
+     "start": 84.101,
+     "end": 84.421
+    },
+    {
+     "w": ",000",
+     "start": 84.421,
+     "end": 84.801
+    },
+    {
+     "w": "books,",
+     "start": 84.801,
+     "end": 85.101
+    },
+    {
+     "w": "you",
+     "start": 85.501,
+     "end": 85.641
+    },
+    {
+     "w": "can",
+     "start": 85.641,
+     "end": 85.741
+    },
+    {
+     "w": "only",
+     "start": 85.741,
+     "end": 86.001
+    },
+    {
+     "w": "do",
+     "start": 86.001,
+     "end": 86.221
+    },
+    {
+     "w": "it",
+     "start": 86.221,
+     "end": 86.301
+    },
+    {
+     "w": "for",
+     "start": 86.301,
+     "end": 86.461
+    },
+    {
+     "w": "one.",
+     "start": 86.461,
+     "end": 86.701
+    }
+   ]
+  },
+  {
+   "id": "landing",
+   "start": 86.942,
+   "end": 91.04,
+   "text": "You don't become a destination by carrying everything. You become one by choosing.",
+   "words": [
+    {
+     "w": "You",
+     "start": 86.942,
+     "end": 87.042
+    },
+    {
+     "w": "don't",
+     "start": 87.042,
+     "end": 87.202
+    },
+    {
+     "w": "become",
+     "start": 87.202,
+     "end": 87.402
+    },
+    {
+     "w": "a",
+     "start": 87.402,
+     "end": 87.542
+    },
+    {
+     "w": "destination",
+     "start": 87.542,
+     "end": 87.962
+    },
+    {
+     "w": "by",
+     "start": 87.962,
+     "end": 88.362
+    },
+    {
+     "w": "carrying",
+     "start": 88.362,
+     "end": 88.722
+    },
+    {
+     "w": "everything.",
+     "start": 88.722,
+     "end": 89.242
+    },
+    {
+     "w": "You",
+     "start": 89.742,
+     "end": 89.782
+    },
+    {
+     "w": "become",
+     "start": 89.782,
+     "end": 90.042
+    },
+    {
+     "w": "one",
+     "start": 90.042,
+     "end": 90.282
+    },
+    {
+     "w": "by",
+     "start": 90.282,
+     "end": 90.522
+    },
+    {
+     "w": "choosing.",
+     "start": 90.522,
+     "end": 90.802
+    }
+   ]
+  }
+ ]
+}

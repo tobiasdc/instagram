@@ -1,0 +1,19 @@
+{
+  "title": "Why does this bookstore only sell one book?",
+  "voice": "am_michael",
+  "speed": 1.28,
+  "beats": [
+    {"id": "cold-open", "text": "This bookstore in Tokyo sells exactly one book."},
+    {"id": "flex", "text": "Not one book at a time. One book, for a whole week. And somehow, it's on half the design world's Tokyo itinerary."},
+    {"id": "problem", "text": "To see why that's strange, look at how bookstores are doing. Japan had around twenty-one thousand of them at the start of the century. Today, it's about half that."},
+    {"id": "usual-fix", "text": "And the ones that survive mostly do the same thing. More titles. More shelves. More stuff at the checkout."},
+    {"id": "jam", "text": "Which is odd, because a famous experiment suggests more choice can make us buy less. In a study published in two thousand, researchers set up a jam table in a supermarket. With twenty-four flavours, three percent of shoppers bought a jar. With six flavours, thirty percent did."},
+    {"id": "asterisk", "text": "That study has been hard to replicate. But anyone who has walked out of a bookstore empty-handed knows the feeling."},
+    {"id": "morioka", "text": "Yoshiyuki Morioka went the other way. In twenty fifteen, he opened a shop in Ginza, in one small room of a building from nineteen twenty-nine. His idea: a single room, a single book."},
+    {"id": "room", "text": "Every week, a new book. And every week, the room rebuilds itself around it. A cookbook brings ceramics. A photobook brings prints on the walls. Sometimes the author is just sitting there, talking to whoever walks in."},
+    {"id": "virgil", "text": "The designer Virgil Abloh once put it like this. If I put this candle in an all-white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash.", "note": "PLACEHOLDER quote wording: replace with Tobias's sourced quote"},
+    {"id": "point", "text": "Most stores try to sell you the candle. Morioka designs the room."},
+    {"id": "turn", "text": "And here's the thing: you can't design a room around ten thousand books. You can only do it for one."},
+    {"id": "landing", "text": "You don't become a destination by carrying everything. You become one by choosing."}
+  ]
+}
