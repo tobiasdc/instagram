@@ -98,8 +98,8 @@ const Problem: React.FC<{ b: Beat }> = ({ b }) => {
       <Cut x={110} y={base} w={860} h={10} color={P.cream} at={0} seed={8} from={{ x: -300, y: 0, r: 0 }} />
       <T x={236} y={base + 36} size={46} color={P.cream} at={wf(b, "century")} seed={9}>2000</T>
       <T x={640} y={base + 36} size={46} color={P.cream} at={wf(b, "Today")} seed={10}>Today</T>
-      <Line d={`M 500 392 L 740 392 L 740 764`} color={P.cream} width={8} at={wf(b, "about")} dur={10} seed={11} dots={[[500, 392], [740, 764]]} dotR={14} />
-      <T x={560} y={640} size={90} color={P.cream} at={wf(b, "half")} seed={12}>about half</T>
+      <Line d={`M 500 392 L 930 392 L 930 770`} color={P.cream} width={8} at={wf(b, "about")} dur={10} seed={11} dots={[[500, 392], [930, 770]]} dotR={14} />
+      <T x={556} y={650} size={72} color={P.cream} at={wf(b, "half")} seed={12}>about half</T>
       <Dot x={940} y={290} r={30} color={P.cream} at={wf(b, "Japan") + 6} seed={13} />
       <Dot x={90} y={1360} r={24} color={P.orange} at={wf(b, "21") + 4} seed={14} />
     </Push>
@@ -128,7 +128,7 @@ const ITEMS: Item[] = (() => {
   for (let i = 0; i < 30; i++) {
     const a = rand(i + 100) * Math.PI * 2, d = rand(i + 101) * 240, w = 90 + rand(i + 102) * 100;
     const kind = i % 3 === 0 ? "pat" : "dot";
-    out.push({ wave: 2, kind, x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * 0.95, w, h: kind === "dot" ? w : w * (0.8 + rand(i + 103) * 0.5), r: (rand(i + 104) - 0.5) * 30, c: i + 1, d });
+    out.push({ wave: 2, kind, x: cx + 60 + Math.cos(a) * d * 0.85, y: cy + 70 + Math.sin(a) * d * 0.8, w, h: kind === "dot" ? w : w * (0.8 + rand(i + 103) * 0.5), r: (rand(i + 104) - 0.5) * 30, c: i + 1, d });
   }
   return out.sort((a, b) => a.wave - b.wave || b.d - a.d);
 })();
