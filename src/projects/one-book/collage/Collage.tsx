@@ -61,7 +61,7 @@ const Lane: React.FC<{ y0: number; at: number; stripAt: number; offs: number[]; 
       {pts.map(([x, y], k) => (
         <React.Fragment key={k}>
           <Dot x={x} y={y} r={17} color={P.cream} at={at + k * 2} seed={seed + k} />
-          {names[k] && <T x={x - 60} y={offs[k] < 110 ? y + 30 : y - 52} size={24} weight={600} color={P.cream} w={120} align="center" at={at + k * 2 + 2} seed={seed + k + 20}>{names[k]}</T>}
+          {names[k] && <T x={x - 60} y={offs[k] < 110 ? y + 30 : y - 52} size={20} weight={600} color={P.cream} w={130} align="center" at={at + k * 2 + 2} seed={seed + k + 20}>{names[k]}</T>}
         </React.Fragment>
       ))}
       <Cut x={70} y={y0 + 290} w={940} h={74} color={P.ink} at={stripAt} seed={seed + 40} from={{ x: -520, y: 0, r: 0 }}>
@@ -75,11 +75,11 @@ const Flex: React.FC<{ b: Beat }> = ({ b }) => {
   return (
     <Push dur={b.dur} amt={0.04}>
       <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />
-      <T x={90} y={36} size={46} color={P.cream} at={0} seed={3}>Tokyo, 8 to 14 June</T>
-      {DAYS.map((d, k) => <T key={d} x={110 + k * 140 - 36} y={112} size={24} weight={600} color={P.tan} w={72} align="center" at={k} seed={50 + k}>{d}</T>)}
-      <Lane y0={200} at={0} stripAt={wf(b, "one", 1)} offs={[120, 40, 190, 70, 210, 30, 150]} names={["Arrive", "Itoya", "Tsukiji", "21_21", "Nezu", "Daikanyama", "Fly home"]} seed={60} />
-      <Lane y0={600} at={wf(b, "half")} stripAt={wf(b, "half") + 8} offs={[60, 170, 90, 200, 40, 160, 100]} names={["Hotel", null, "Ginza", "Café", null, "Omotesando", "Gallery"]} seed={80} />
-      <Lane y0={1000} at={wf(b, "Design")} stripAt={wf(b, "Design") + 8} offs={[200, 110, 30, 140, 220, 80, 170]} names={[null, "Archive", "Studio", null, "Print shop", "Ceramics", null]} seed={100} />
+      <T x={90} y={70} size={46} color={P.cream} at={0} seed={3}>Tokyo, 8 to 14 June</T>
+      {DAYS.map((d, k) => <T key={d} x={110 + k * 140 - 36} y={156} size={24} weight={600} color={P.tan} w={72} align="center" at={k} seed={50 + k}>{d}</T>)}
+      <Lane y0={250} at={0} stripAt={wf(b, "one", 1)} offs={[120, 40, 190, 70, 210, 30, 150]} names={["Arrive", "Itoya", "Tsukiji", "21_21", "Nezu", "Daikanyama", "Fly home"]} seed={60} />
+      <Lane y0={640} at={wf(b, "half")} stripAt={wf(b, "half") + 8} offs={[60, 170, 90, 200, 40, 160, 100]} names={["Hotel", null, "Ginza", "Café", null, "Omotesando", "Gallery"]} seed={80} />
+      <Lane y0={1030} at={wf(b, "Design")} stripAt={wf(b, "Design") + 8} offs={[200, 110, 30, 140, 220, 80, 170]} names={[null, "Archive", "Studio", null, "Print shop", "Ceramics", null]} seed={100} />
     </Push>
   );
 };
@@ -215,14 +215,14 @@ const Morioka: React.FC<{ b: Beat }> = ({ b }) => {
       <Cut x={600} y={1330} w={400} h={70} color={P.deep} at={t.room} seed={4} />
       <Cut x={40} y={1390} w={420} h={60} color={P.navy} alpha={0.9} at={t.room + 2} seed={5} />
       <Tag x={300} y={54} bg={P.cream} ink={P.ink} size={40} at={t.man} seed={6} sub="Bookseller">Yoshiyuki Morioka</Tag>
-      <Duo src="map-ginza-1946-ink.png" x={50} y={170} w={440} h={400} paper={P.orange} ink={P.deep} view={{ x: 435, y: 324, w: 520 }} rotate={-2} at={t.ginza - 8} seed={7} />
+      <Duo src="map-ginza-1946-ink.png" x={50} y={170} w={440} h={400} paper={P.orange} ink={P.deep} view={{ x: 330, y: 230, w: 760 }} rotate={-2} at={t.ginza - 8} seed={7} />
       <Tag x={40} y={500} bg={P.deep} ink={P.yellow} size={84} at={t.y15} seed={8} rotate={-2}>2015</Tag>
       <Duo src="store/building-halftone.png" x={610} y={170} w={400} h={560} paper={P.cream} ink={P.deep} rotate={2} at={t.b29 - 40} seed={9} />
       <Tag x={690} y={660} bg={P.deep} ink={P.yellow} size={84} at={t.b29} seed={10} rotate={2}>1929</Tag>
       <Duo src="store/room-halftone.png" x={50} y={730} w={500} h={640} paper={P.sky} ink={P.deep} rotate={-1} at={t.room - 8} seed={11} />
       <Book x={650} y={950} w={260} h={370} rotate={3} at={t.book} seed={12} />
       <Line d="M 490 370 L 610 370" color={P.yellow} width={10} at={t.b29 - 44} dur={6} seed={13} dots={[[490, 370], [610, 370]]} dotR={14} />
-      <Line d="M 810 730 L 810 850 L 550 850" color={P.yellow} width={10} at={t.room - 14} dur={8} seed={14} dots={[[810, 730], [550, 850]]} dotR={14} />
+      <Line d="M 930 730 L 930 850 L 550 850" color={P.yellow} width={10} at={t.room - 14} dur={8} seed={14} dots={[[930, 730], [550, 850]]} dotR={14} />
       <Line d="M 550 1130 L 650 1130" color={P.yellow} width={10} at={t.book - 4} dur={6} seed={15} dots={[[550, 1130], [650, 1130]]} dotR={14} />
     </Push>
   );
@@ -414,7 +414,7 @@ const Collage: React.FC = () => {
         </AbsoluteFill>
       </RGBSplit>
       {chunks.map((c, i) => <StudioSubtitle key={i} text={c.text} at={c.at} until={chunks[i + 1]?.at ?? COLLAGE_TOTAL} />)}
-      <Grain opacity={0.05} />
+      <Grain opacity={0.08} />
     </AbsoluteFill>
   );
 };

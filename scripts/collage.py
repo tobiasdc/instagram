@@ -71,7 +71,7 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     # the colourways of reference 2 (orange and mustard on black) plus a red and a cream for the other palettes
     marble(3, "#FF5A2B", "#0F0B08", freq=7, coverage=0.30).save(f"{out}/marble-orange.png")
-    marble(7, "#E8A014", "#0F0B08", freq=8, coverage=0.50, vertical=True).save(f"{out}/marble-mustard.png")
+    marble(7, "#E8A014", "#0F0B08", freq=5, coverage=0.44, warp=0.13).save(f"{out}/marble-mustard.png")
     marble(5, "#D93A4B", "#2A0A0E", freq=9, coverage=0.32).save(f"{out}/marble-red.png")
     marble(9, "#F4E4D2", "#2A0A0E", freq=11, coverage=0.30, vertical=True).save(f"{out}/marble-cream.png")
     ground().save(f"{out}/ground.png")

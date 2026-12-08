@@ -113,7 +113,10 @@ export const Cut: React.FC<Common & { color?: string; bg?: string; tex?: "orange
     : bg ? { background: bg } : { background: color };
   return (
     <Shell {...c}>
-      <div style={{ position: "absolute", inset: 0, ...fill, ...shapeStyle(shape, c.w, c.h, seed), ...(round ? { borderRadius: round } : {}) }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, ...fill, ...shapeStyle(shape, c.w, c.h, seed), ...(round ? { borderRadius: round } : {}), overflow: "hidden" }}>
+        {c.w * c.h > 14000 && !tex && <div style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity: 0.85, backgroundImage: url("collage/ground.png"), backgroundSize: "1080px 1920px", backgroundPosition: `${-Math.round(rand(seed + 5) * 600)}px ${-Math.round(rand(seed + 6) * 1200)}px` }} />}
+        {children}
+      </div>
     </Shell>
   );
 };
@@ -144,7 +147,7 @@ export const Duo: React.FC<Common & { src: string; paper: string; ink: string; v
 /** A photograph in its own colours (the landing). Flat, no border, no shadow. */
 export const Photo: React.FC<Common & { src: string; pos?: string }> = ({ src, pos = "50% 50%", ...c }) => (
   <Shell {...c}>
-    <div style={{ position: "absolute", inset: 0, backgroundImage: url(`assets/${src}`), backgroundSize: "cover", backgroundPosition: pos }} />
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}><div style={{ position: "absolute", inset: 0, backgroundImage: url(`assets/${src}`), backgroundSize: "cover", backgroundPosition: pos, transform: "scale(1.04)" }} /></div>
   </Shell>
 );
 
