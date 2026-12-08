@@ -22,7 +22,7 @@ export const FLEX4: Opt3[] = [
 /* 5. Empty-handed, in the round 1 style: black label, a big red cut    */
 /* glyph, a newsprint slip, on the mauve newsprint ground.              */
 /* ================================================================== */
-const Glyph: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; color?: string; rotate?: number }> = ({ x, y, size, children, color = brand.rood, rotate = 0 }) => (
+export const Glyph: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; color?: string; rotate?: number }> = ({ x, y, size, children, color = brand.rood, rotate = 0 }) => (
   <div style={{ position: "absolute", left: x, top: y, fontFamily: fonts.sans, fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: "-0.04em", whiteSpace: "nowrap", color, transform: `rotate(${rotate}deg)`,
     filter: "url(#cut-3) drop-shadow(0 3px 3px rgba(13,12,11,.3)) drop-shadow(0 12px 16px rgba(13,12,11,.15))" }}>{children}</div>
 );
@@ -103,18 +103,18 @@ export const VIRGIL4: Opt3[] = [
 /* ================================================================== */
 /* 10. The point: rings, labels gone, a plain white candle.             */
 /* ================================================================== */
-const Candle: React.FC<{ cx: number; cy: number }> = ({ cx, cy }) => (
+export const Candle: React.FC<{ cx: number; cy: number; w?: number }> = ({ cx, cy, w = 60 }) => (
   <>
-    <PaperPiece color={brand.wit} seed={cx + 9} lift={0.5} print="normal" style={{ left: cx - 30, top: cy - 44, width: 60, height: 88 }} />
+    <PaperPiece color={brand.wit} seed={cx + 9} lift={0.5} print="normal" style={{ left: cx - w / 2, top: cy - 44, width: w, height: 88 }} />
     <div style={{ position: "absolute", left: cx - 1.5, top: cy - 56, width: 3, height: 13, background: INK, borderRadius: 2 }} />
-    <Shape x={cx - 13} y={cy - 92} w={26} h={40} color={brand.geel} seed={4} lift={0.3} d="M 50 0 C 66 30, 100 52, 100 74 C 100 90, 78 100, 50 100 C 22 100, 0 90, 0 74 C 0 52, 34 30, 50 0 Z" />
+    <Shape x={cx - w * 0.22} y={cy - 92} w={w * 0.43} h={40} color={brand.geel} seed={4} lift={0.3} d="M 50 0 C 66 30, 100 52, 100 74 C 100 90, 78 100, 50 100 C 22 100, 0 90, 0 74 C 0 52, 34 30, 50 0 Z" />
   </>
 );
-const Rings: React.FC<{ cx: number; cy: number; hit: 0 | 2; title: string; c: string }> = ({ cx, cy, hit, title, c }) => (
+export const Rings: React.FC<{ cx: number; cy: number; hit: 0 | 2; title: string; c: string; cw?: number }> = ({ cx, cy, hit, title, c, cw }) => (
   <>
     {[230, 150, 72].map((r, i) => (
       <PaperPiece key={r} color={(2 - i) === hit ? c : i === 2 ? brand.wit : brand.creme} seed={cx + i} radius="50%" lift={0.4} print="normal" style={{ left: cx - r, top: cy - r, width: r * 2, height: r * 2 }} />))}
-    {hit === 0 ? <Candle cx={cx} cy={cy + 10} /> : <Cover x={cx - 30} y={cy - 44} w={60} h={88} seed={cx} />}
+    {hit === 0 ? <Candle cx={cx} cy={cy + 10} w={cw} /> : <Cover x={cx - 30} y={cy - 44} w={60} h={88} seed={cx} />}
     <Txt x={cx - 400} y={cy - 310} w={800} size={46} weight={600} align="center" color={INK}>{title}</Txt>
   </>
 );
@@ -141,17 +141,17 @@ const toBlue = (bias = 0) => (c: string, k: number) => {
   const i = Math.round(lum(c) * (BLUES.length - 1) + (rand(k * 3 + 1) - 0.5) * 3 + bias);
   return BLUES[Math.max(0, Math.min(BLUES.length - 1, i))];
 };
-const Vignette: React.FC<{ a?: number; c?: string }> = ({ a = 0.55, c = "36,52,58" }) => (
+export const Vignette: React.FC<{ a?: number; c?: string }> = ({ a = 0.55, c = "36,52,58" }) => (
   <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "multiply", background: `radial-gradient(ellipse 78% 58% at 50% 44%, rgba(${c},0) 45%, rgba(${c},${a * 0.6}) 80%, rgba(${c},${a}) 100%)` }} />
 );
 const TEAL_SHADE = "inset 0 10px 16px rgba(20,40,48,.5), inset 6px 0 10px rgba(20,40,48,.25)";
 const lookA: CaseLook = { back: "#24343A", frame: "#5F99AE", pal: toBlue(), shade: TEAL_SHADE,
   lit: { glow: ["#F3FBFE", "#CDEEFB", "#82D5F4"], stand: "#3C5C68", book: brand.geel, shade: "#E6F7FD" } };
-const lookB: CaseLook = { back: "#304851", frame: "#CDEEFB", pal: toBlue(1), shade: TEAL_SHADE,
+export const lookB: CaseLook = { back: "#304851", frame: "#CDEEFB", pal: toBlue(1), shade: TEAL_SHADE,
   lit: { glow: ["#FFFFFF", "#DAF2FC", "#9BDDF6"], stand: "#487180", book: brand.geel, shade: "#F3FBFE" } };
-const lookC: CaseLook = { back: "#24343A", frame: "#304851", pal: toBlue(2), shade: TEAL_SHADE,
+export const lookC: CaseLook = { back: "#24343A", frame: "#304851", pal: toBlue(2), shade: TEAL_SHADE,
   lit: { glow: ["#E6F7FD", "#9BDDF6", "#538597"], stand: "#24343A", book: brand.geel, shade: "#CDEEFB" } };
-const CY = 160; // case top: centred in the 0 to 1500 band above the subtitle (case is 1178 tall)
+export const CY = 160; // case top: centred in the 0 to 1500 band above the subtitle (case is 1178 tall)
 export const TURN4: Opt3[] = [
   { t: "Blues, pale aqua ground", n: "Your B, 'this one' gone, the case centred. Every spine re-cut in a shade of Hemel blue (dark books deep teal, light ones pale sky), a mid-blue frame on a deep teal back, pale aqua ground with a soft dark teal vignette. The one book is the only yellow. Red loop kept.", C: () => (
     <><PaperGround color="#B4E6F8" kind="card" />

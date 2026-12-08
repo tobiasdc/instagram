@@ -1,0 +1,38 @@
+{
+  "asterisk": {
+    "letter": "F",
+    "title": "In the bag: [  ]",
+    "note": "but remove the text under it, only in the bag [ ]"
+  },
+  "flex": {
+    "letter": "A",
+    "title": "Your B, heading gone",
+    "note": ""
+  },
+  "morioka": {
+    "letter": "A",
+    "title": "One grid, barely there",
+    "note": ""
+  },
+  "virgil": {
+    "letter": null,
+    "title": null,
+    "note": "",
+    "chat": "here is the virgil video. just put it on white with margins at the sides and border radius, no shadow."
+  },
+  "point": {
+    "letter": null,
+    "title": null,
+    "note": "make the candle less thick"
+  },
+  "turn": {
+    "letter": "C",
+    "title": "Deep blues, glowing cubby",
+    "note": "okay good but make the bg not blue but like bordeaux red"
+  },
+  "landing": {
+    "letter": "A",
+    "title": "Just the photo",
+    "note": ""
+  }
+}

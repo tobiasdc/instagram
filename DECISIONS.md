@@ -217,6 +217,11 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Round 4 lives on the same picker page and saves to collection `picks4`. Each scene's dashed card shows the round 3 pick with both the page note and any chat note; scenes with no round 3 pick show what round 3 showed. A scene can now have up to eight options (the empty-handed beat has six).
 - **Status**: active
 
+### D-116 · Picker round 5
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: Round 5 is on the same picker page, collection `picks5`, and only holds the four scenes still open. A scene option can now be a clip with its own sound (`own: true` in r5.tsx), in which case the beat's voice-over and subtitle are left out.
+- **Status**: active
+
 ## Project: one-book ("Why does this bookstore only sell one book?")
 
 ### D-201 · Keep the paper direction, ignore the script's style notes
@@ -293,6 +298,26 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Round 3's layered grid sheets were too busy. The Morioka chain sits on one plain sheet with a single block grid at about 5 to 8% strength.
 - **Status**: active
 
+### D-216 · Locked scenes after round 4
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Flex = round 4 A (desktop week, no heading). Morioka = round 4 A (one faint grid). Landing = round 4 A (the photo alone, medium size). Empty-handed = round 4 F ('in the bag' over two red brackets) with the line under it removed. The picks and notes are in `projects/one-book/picks-round4.json`.
+- **Status**: active
+
+### D-217 · Virgil is his own clip, on white
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Supersedes the dark ground in D-214. Tobias supplied the clip (`public/one-book/assets/virgil-clip.mp4`, 640x360, 33 s, XQ watermark bottom right, source unknown). It sits 16:9 on plain white with a 70 px margin each side and rounded corners, no shadow. His line runs from 7.7 s to 16.3 s of the source, so the clip starts at 7.46 s with his own sound. The Kokoro line for this beat then needs re-timing (a short intro, then his clip), which has not been done: see O-011.
+- **Status**: active
+
+### D-218 · The turn: bordeaux ground
+- **Date**: 2026-12-08 · **Decided by**: Tobias (colour), Claude (shade)
+- **Decision**: Amends D-210: the turn is round 4 C (deep blues, glowing cubby) with the ground changed from blue to bordeaux. The colour system has no bordeaux (Donkerrood is brown), so the candidates are cut from Rood #A41C25: #6E1220 and #4A0C18, plus Donkerrood #641602 as the in-system option.
+- **Status**: active, shade open
+
+### D-219 · The point: a slimmer candle
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: Amends D-211: the candle is thinner than the red book (round 5 tries 40 px and 28 px against the book's 60). The brown for the circle is still open (chestnut #6B3F1F or bos #473C2B).
+- **Status**: active, details open
+
 ---
 
 ## Open items (need Tobias)
@@ -304,7 +329,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-005 · Price tag.** The ¥3,000 on the candle (beat "point") was invented as a placeholder. Real price or no price?
 - ~~O-006 · Ransom letters.~~ Resolved by D-011. Was: The cut-out ransom numbers still mix display faces (Alfa Slab, Anton and others), as in the 1984/2005 frame Tobias liked. Should they stay as an exception to D-008, or become Söhne in mixed weights and papers?
 - **O-007 · Underbush in the repo.** The Underbush font files are committed to the private repo (D-009). Fine, or gitignore them like Söhne?
-- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 done (`picks-round3.json`); round 4 waiting, collection `picks4` (D-115).
+- **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 done (`picks-round3.json`); round 4 done (`picks-round4.json`); round 5 waiting, collection `picks5` (D-116): candle width and brown, bordeaux shade.
 - **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.
 - **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
-- **O-011 · Abloh clip.** D-214 needs the actual video of Abloh saying the candle line: the file, where it comes from, and whether we may use it (and the credit). This also settles the wording in D-205.
+- **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the animatic does not yet use the clip. His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.

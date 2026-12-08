@@ -3,7 +3,7 @@
 Reads option titles and notes from the option files (in composition order), the narration per beat
 from a beats.json dump of timing.ts, and the rendered stills. Writes out/picker<N>/index.html and img/.
 
-usage: python3 scripts/build-picker.py <beats.json> [--round 2|3|4]
+usage: python3 scripts/build-picker.py <beats.json> [--round 2|3|4|5]
 Round 2 also shows the round 1 pick per scene (projects/one-book/picks-round1.json) and saves to "picks2".
 Round 3 shows the round 2 pick (projects/one-book/picks-round2.json, else the round 1 pick), carries clips from
 out/clips3/clip-<n>.mp4 for options marked `anim: true`, and saves to "picks3". Beats come from the option file order.
@@ -40,6 +40,12 @@ CFG = {
             title="One book, round 4: the last few",
             lede="Built from your round 3 picks and notes, and the four notes you sent in chat. Locked and not shown: cold open B, the room C, the problem A, the usual fix B and the jam B. The flex is locked too and shown once more without 'This week'. Virgil is a placeholder for his clip on dark until we have the footage. The dashed card in each row is your last pick and note.",
             footer="Stills at two thirds of 1080 by 1920. Store photos: supplied by you (source to confirm before publishing). Map: AMS L902 sheet 12, 1946, US Army Map Service, public domain (University of Texas PCL). Virgil placeholder still: Wikimedia Commons (Virgil Abloh, CC BY-SA 4.0, Myles Kalus Anak Jihem). The turn's blues and yellow: your Hemel and Geel ramps."),
+    5: dict(order=[("r5.tsx", ["ASTERISK5", "VIRGIL5", "POINT5", "TURN5"])],
+            ids=["asterisk", "virgil", "point", "turn"],
+            stills="out/options5", out="out/picker5", col="picks5", clips="out/clips5",
+            title="One book, round 5: last tweaks",
+            lede="Built from your round 4 picks and notes. Locked and not shown: cold open B, the room C, the problem A, the usual fix B, the jam B, the flex A, Morioka A (one faint grid) and the landing A (the photo alone). Here: your F with the line removed, the Virgil clip on white (tap it for sound), a slimmer candle, and the turn with a bordeaux ground. The dashed card in each row is your last pick and note.",
+            footer="Stills at two thirds of 1080 by 1920, the clip at half size. Virgil clip: supplied by you (source and rights to confirm before publishing; it carries an XQ watermark bottom right). Turn: blues from your Hemel ramp, yellow book from Geel; bordeaux cut from Rood, since the system has none."),
 }[RND]
 OUT = ROOT / CFG["out"]
 
@@ -50,12 +56,13 @@ for fname, consts in CFG["order"]:
     for c in consts:
         start = src.index(f"export const {c}: Opt")
         end = src.find("\n];", start)
-        groups.append(re.findall(r'\{ t: "(.*?)", n: "(.*?)",( f: \d+,)?( anim: true,)? C:', src[start:end]))
-assert len(groups) == {3: 10, 4: 7}.get(RND, 12) and all(1 <= len(g) <= 8 for g in groups), [len(g) for g in groups]
+        groups.append(re.findall(r'\{ t: "(.*?)", n: "(.*?)",( f: \d+,)?( anim: true,)?(?: own: true,)?(?: frames: \d+,)? C:', src[start:end]))
+assert len(groups) == {3: 10, 4: 7, 5: 4}.get(RND, 12) and all(1 <= len(g) <= 8 for g in groups), [len(g) for g in groups]
 prev = json.load(open(ROOT / "projects/one-book/picks-round1.json")) if RND in (2, 3, 4) else {}
 prev2 = json.load(open(ROOT / "projects/one-book/picks-round2.json")) if RND in (3, 4) else {}
-prev3 = json.load(open(ROOT / "projects/one-book/picks-round3.json")) if RND == 4 else {}
-if RND in (3, 4):
+prev3 = json.load(open(ROOT / "projects/one-book/picks-round3.json")) if RND in (4, 5) else {}
+prev4 = json.load(open(ROOT / "projects/one-book/picks-round4.json")) if RND == 5 else {}
+if RND in (3, 4, 5):
     by = {b["id"]: b for b in beats}
     beats = [by[i] for i in CFG["ids"]]
     NAMES = [NAMES_BY_ID[i] for i in CFG["ids"]]
@@ -66,10 +73,11 @@ for i, (b, g) in enumerate(zip(beats, groups)):
     opts = []
     for j, (t, n, _f, anim) in enumerate(g):
         name = f"{b['id']}-{'abcdefgh'[j]}.jpeg"
-        shutil.copy(ROOT / f"{CFG['stills']}/element-{k:02d}.jpeg", OUT / "img" / name)
+        still = ROOT / f"{CFG['stills']}/element-{k:02d}.jpeg"
+        shutil.copy(still if still.exists() else ROOT / f"{CFG['stills']}/element-{k}.jpeg", OUT / "img" / name)
         opts.append({"t": t, "n": n, "img": f"img/{name}"})
         if anim:
-            shutil.copy(ROOT / f"out/clips3/clip-{k}.mp4", OUT / "img" / f"{b['id']}-{'abcdefgh'[j]}.mp4")
+            shutil.copy(ROOT / f"{CFG.get('clips', 'out/clips3')}/clip-{k}.mp4", OUT / "img" / f"{b['id']}-{'abcdefgh'[j]}.mp4")
             opts[-1]["vid"] = f"img/{b['id']}-{'abcdefgh'[j]}.mp4"
         k += 1
     entry = {"id": b["id"], "name": NAMES[i], "line": b["text"], "opts": opts}
@@ -101,12 +109,25 @@ for i, (b, g) in enumerate(zip(beats, groups)):
         if src.exists():
             shutil.copy(src, OUT / "img" / f"prev-{b['id']}.jpeg")
             entry["prev"]["img"] = f"img/prev-{b['id']}.jpeg"
+    if RND == 5:
+        p4 = prev4.get(b["id"], {})
+        note = " / ".join(x for x in (p4.get("note"), p4.get("chat")) if x)
+        entry["prev"] = {"letter": p4.get("letter"), "t": p4.get("title"), "note": note, "img": None, "label": "Round 4"}
+        src = ROOT / f"out/picker4/img/{b['id']}-{(p4.get('letter') or '').lower()}.jpeg"
+        if not p4.get("letter"):  # no round 4 pick: fall back to the round 3 pick that round 4 showed
+            p3 = prev3.get(b["id"], {})
+            src = ROOT / f"out/picker4/img/prev-{b['id']}.jpeg"
+            if p3.get("letter"):
+                entry["prev"].update(letter=p3["letter"], t=p3["title"], label="Round 3")
+        if src.exists():
+            shutil.copy(src, OUT / "img" / f"prev-{b['id']}.jpeg")
+            entry["prev"]["img"] = f"img/prev-{b['id']}.jpeg"
     data.append(entry)
 
 page = (ROOT / "scripts/picker-template.html").read_text()
 for key in ("title", "lede", "footer"):
     page = page.replace(f"/*{key.upper()}*/", CFG[key])
-page = page.replace("/*COL*/", CFG["col"]).replace("/*PREV*/", {1: "Round 1", 2: "Round 1", 3: "Round 2", 4: "Round 3"}[RND])
+page = page.replace("/*COL*/", CFG["col"]).replace("/*PREV*/", {1: "Round 1", 2: "Round 1", 3: "Round 2", 4: "Round 3", 5: "Round 4"}[RND])
 page = page.replace("/*DATA*/[]", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
 (OUT / "index.html").write_text(page)
 print("wrote", OUT / "index.html", "with", k, "stills")
