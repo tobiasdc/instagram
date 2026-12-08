@@ -1,0 +1,65 @@
+[
+ {
+  "mod": "Oswald",
+  "family": "Oswald",
+  "style": "normal",
+  "weight": "600",
+  "file": "fonts/Oswald-600.woff2"
+ },
+ {
+  "mod": "Oswald",
+  "family": "Oswald",
+  "style": "normal",
+  "weight": "700",
+  "file": "fonts/Oswald-700.woff2"
+ },
+ {
+  "mod": "BebasNeue",
+  "family": "Bebas Neue",
+  "style": "normal",
+  "weight": "400",
+  "file": "fonts/BebasNeue-400.woff2"
+ },
+ {
+  "mod": "PlayfairDisplay",
+  "family": "Playfair Display",
+  "style": "italic",
+  "weight": "900",
+  "file": "fonts/PlayfairDisplay-900i.woff2"
+ },
+ {
+  "mod": "Newsreader",
+  "family": "Newsreader",
+  "style": "normal",
+  "weight": "400",
+  "file": "fonts/Newsreader-400.woff2"
+ },
+ {
+  "mod": "Newsreader",
+  "family": "Newsreader",
+  "style": "normal",
+  "weight": "600",
+  "file": "fonts/Newsreader-600.woff2"
+ },
+ {
+  "mod": "IBMPlexMono",
+  "family": "IBM Plex Mono",
+  "style": "normal",
+  "weight": "500",
+  "file": "fonts/IBMPlexMono-500.woff2"
+ },
+ {
+  "mod": "ArchivoBlack",
+  "family": "Archivo Black",
+  "style": "normal",
+  "weight": "400",
+  "file": "fonts/ArchivoBlack-400.woff2"
+ },
+ {
+  "mod": "Caveat",
+  "family": "Caveat",
+  "style": "normal",
+  "weight": "700",
+  "file": "fonts/Caveat-700.woff2"
+ }
+]

@@ -5,3 +5,10 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Licensed fonts: never commit
+public/fonts/soehne/
+
+# Scratch renders and Python caches
+*.pyc
+__pycache__/
