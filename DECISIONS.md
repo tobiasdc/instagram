@@ -331,16 +331,31 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 ### D-222 · Studio palette
 - **Date**: 2026-12-08 · **Decided by**: Claude, from the moodboard
 - **Decision**: Olive #5C6338, terracotta (brand #A74025), burgundy #4E1625, oat, linen, cotton, walnut #2B1D14, tobacco and a little brass. The one book stays Geel -20 #CF9B14, so it is the only saturated yellow. The Hemel blues are not used in this cut. Burgundy is cut by hand: Tobias's system has no bordeaux (see D-218).
-- **Status**: active
+- **Status**: superseded by D-226 (one palette per setting, from the references)
 
 ### D-223 · Studio: the pool of light is the story
 - **Date**: 2026-12-08 · **Decided by**: Claude
 - **Decision**: Everything is shot on one bench under one lamp, and a soft pool of light (multiply gradient) narrows onto the one book as the reel goes: wide on the clutter, tight on the cubby in the turn, opening again on the photograph at the end. In the turn the case is warm (walnut, olive, terracotta, oat) on the bordeaux felt, with the book still Geel and glowing. This amends D-210 and D-218 for the Studio cut only: the deep blues are gone. The Virgil beat has no vignette, because he asked for plain white (D-217).
-- **Status**: active, blues can come back on request
+- **Status**: superseded by D-225 (no lighting, no pool of light)
 
 ### D-224 · Studio: Virgil is in the timeline
 - **Date**: 2026-12-08 · **Decided by**: Claude
 - **Decision**: The Studio cut re-times the Virgil beat: Kokoro says "The designer Virgil Abloh once put it like this." (62 frames over the first frame of the clip), then his clip plays with his own sound (222 frames, from 7.46 s of the source). Every later beat moves 33 frames, so the reel is 2210 frames (92.1 s). The subtitles for the clip are his words, from the transcript. The paper cut still has the old timing. The source and rights of the clip stay open (O-011).
+- **Status**: active
+
+### D-225 · Collage cut: own the full collage style
+- **Date**: 2026-12-08 · **Decided by**: Tobias
+- **Decision**: After the Studio cut Tobias said the lighting made it "uncanny and fake" and asked for the real Vox explainer look: no vignette, no soft shadows, no lighting, no props that imply a camera filmed a desk (pencil, ruler: "just show the bar chart"), and characters and books as paper cut, with rich textures or real photos. Built as a third composition, `OneBookCollage` (`src/projects/one-book/collage/`): flat grounds with print grain, hard-edged cut shapes, translucent multiply overlaps, marbled ink, halftone photographs, stepped placement and the lens fringe kept. Same voice-over, timing, Virgil beat and subtitles as the Studio cut (D-224). The paper cut and the Studio cut stay in the repo.
+- **Status**: active, awaiting his reaction
+
+### D-226 · Collage: one colour combination per setting
+- **Date**: 2026-12-08 · **Decided by**: Tobias (references), Claude (assignment)
+- **Decision**: Four combinations taken from the four references he attached, each setting uses one and nothing else: A olive, red, cream, maroon (cold open, jam, point); B deep green, orange, mustard, black (problem, room, landing); C red, cream, tan, with a printed grid (flex, empty-handed); D blue, yellow routed lines, orange, teal, navy (usual fix, Morioka, turn). The one book is the same yellow (#EBA716) in every setting. The references themselves are not used as assets, only their colours.
+- **Status**: active
+
+### D-227 · Collage: what the real photographs are
+- **Date**: 2026-12-08 · **Decided by**: Claude
+- **Decision**: The real-photo layer is the shop's own photographs and the 1946 map as one-colour halftone prints (the existing `*-halftone.png`, ink coloured per setting over a sheet of paper colour, cropped into strips), plus the old Ginza, bookshop and jars halftones. Marbled ink shapes are generated (`scripts/collage.py`). No AI images. Archive photographs of strangers were tried and dropped: Wikimedia rate-limits the proxy and the Library of Congress set is wartime portraits of named people with no link to the story.
 - **Status**: active
 
 ---
@@ -357,4 +372,5 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-008 · Scene picks.** Waiting on Tobias's picks in the "One book scene picker" page (artifact slug 8c5cf316-87af-4429-baa7-a8a37412c201; picks are in its db collection `picks`). Round 1 done (`projects/one-book/picks-round1.json`); round 2 done (`picks-round2.json`); round 3 done (`picks-round3.json`); round 4 done (`picks-round4.json`); round 5 waiting, collection `picks5` (D-116): candle width and brown, bordeaux shade.
 - **O-009 · Store photo credit.** Where do the Morioka Shoten photos come from (photographer, press kit, own photos), and what credit line do they need? Needed before publishing.
 - **O-010 · Landing photo of Morioka.** Tobias would like Morioka himself in front of the shop. None of the supplied photos is confirmed to show him; a usable, credited photo of him is needed for that version.
+- **O-012 · Hands and cut-out photographs.** The Vox look leans on cut-out hands and faces as halftone photographs. We have none that belong to this story. Options: Tobias supplies a few (hands, a reader), or he approves spending Figma AI credits on a few cut-out plates (D-225). Until then the Collage cut uses the shop photographs, marbled ink and paper-cut figures.
 - **O-011 · Abloh clip.** Tobias supplied the clip (D-217). Still needed: where it comes from, whether we may use it, and the credit; it carries an XQ watermark. The Kokoro line for this beat must be re-timed around his own voice (intro, then his 8.6 s), and the paper animatic does not yet use the clip (the Studio cut does, D-224). His wording ("if I put this candle in an all white gallery space, it looks like a piece of art. If I put it in a garage, it looks like a piece of trash") settles D-205.

@@ -20,22 +20,22 @@ import { S, Ground, Pool, useKeys, Card, Print, Photo, Book, Pencil, Ruler, Stud
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9%]/g, "");
 /** Local frame of the nth word in a beat that starts with `key`. */
-const wf = (b: Beat, key: string, n = 0) => {
+export const wf = (b: Beat, key: string, n = 0) => {
   const k = norm(key);
   const hits = b.words.filter((w) => norm(w.w).startsWith(k));
   return (hits[n] ?? hits[hits.length - 1] ?? { f: 0 }).f;
 };
 
 /** Virgil: Kokoro says the intro, then Tobias's clip plays with his own voice. The beat grows, everything after it moves. */
-const VIRGIL_SRC = "one-book/assets/virgil-clip.mp4";
-const V_FROM = 179;        // frames into the source (7.46 s), a breath before "if I put this candle"
-const V_INTRO = 62;        // Kokoro: "The designer Virgil Abloh once put it like this."
-const V_CLIP = 222;        // his line, 7.7 s to 16.3 s of the source, plus a breath
-const orig = BEATS.find((b) => b.id === "virgil")!;
+export const VIRGIL_SRC = "one-book/assets/virgil-clip.mp4";
+export const V_FROM = 179;        // frames into the source (7.46 s), a breath before "if I put this candle"
+export const V_INTRO = 62;        // Kokoro: "The designer Virgil Abloh once put it like this."
+export const V_CLIP = 222;        // his line, 7.7 s to 16.3 s of the source, plus a breath
+export const orig = BEATS.find((b) => b.id === "virgil")!;
 const DELTA = V_INTRO + V_CLIP - orig.dur;
 export const TL: Beat[] = BEATS.map((b) => b.id === "virgil" ? { ...b, dur: V_INTRO + V_CLIP } : b.from > orig.from ? { ...b, from: b.from + DELTA } : b);
 export const STUDIO_TOTAL = TL[TL.length - 1].from + TL[TL.length - 1].dur;
-const tl = (id: string) => TL.find((b) => b.id === id)!;
+export const tl = (id: string) => TL.find((b) => b.id === id)!;
 
 /* ---------------- shared bits ---------------- */
 
@@ -421,7 +421,7 @@ const fixWords = (t: string) =>
     .replace(/Yashiyuki/g, "Yoshiyuki").replace(/Jinza/g, "Ginza").replace(/LeBlot/g, "Abloh");
 
 /** Subtitles: clause-sized chunks from the word timings. Virgil's beat is his own words, timed from the clip. */
-const chunks = (() => {
+export const chunks = (() => {
   const out: { text: string; at: number }[] = [];
   const glue = (w?: string) => !!w && /^[,%\-]/.test(w);
   TL.forEach((b) => {
