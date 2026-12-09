@@ -12,7 +12,7 @@ import { CUT_FPS } from "./timing-cut";
 import { Stage } from "./Scenes";
 import { Dashed, Tape, Starburst, Barcode, Ghost, prog } from "./kit2";
 
-const P = PAL.C;
+export const P = PAL.C;
 const NO = { x: 0, y: 0, r: 0 };
 const sec = (s: number) => Math.round(s * CUT_FPS);
 
@@ -34,7 +34,7 @@ const PH: Record<string, Ph> = {
   map: { src: "assets/map-ginza-1946.jpg", iw: 1350, ih: 1750 },
 };
 const ph = (k: string) => PH[k];
-const hOf = (k: string, w: number) => Math.round((w * ph(k).ih) / ph(k).iw);
+export const hOf = (k: string, w: number) => Math.round((w * ph(k).ih) / ph(k).iw);
 
 /* ---------------- film ---------------- */
 
@@ -107,7 +107,7 @@ const Film: React.FC<{ k: string; w: number; seed: number; leak?: "l" | "r" | "t
 };
 
 /** A print: the film photograph on a cream mount, picked up and placed on 2s like the rest of the cut. */
-const Print: React.FC<{ k: string; x: number; y: number; w: number; mount?: number; rotate?: number; at?: number; seed: number; paper?: string; leak?: "l" | "r" | "t" | "b" | null; reveal?: number; from?: { x?: number; y?: number; r?: number }; bottom?: number }> = ({
+export const Print: React.FC<{ k: string; x: number; y: number; w: number; mount?: number; rotate?: number; at?: number; seed: number; paper?: string; leak?: "l" | "r" | "t" | "b" | null; reveal?: number; from?: { x?: number; y?: number; r?: number }; bottom?: number }> = ({
   k, x, y, w, mount = 22, rotate = 0, at = 0, seed, paper = P.cream, leak = null, reveal = 1, from, bottom,
 }) => {
   const h = hOf(k, w);
@@ -124,8 +124,8 @@ const Print: React.FC<{ k: string; x: number; y: number; w: number; mount?: numb
   );
 };
 
-const bar = (x: number, y: number, w: number, h: number, c: string, at: number, seed: number) => <Cut key={seed} x={x} y={y} w={w} h={h} color={c} at={at} seed={seed} rough={false} from={NO} />;
-const RedGround = () => <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />;
+export const bar = (x: number, y: number, w: number, h: number, c: string, at: number, seed: number) => <Cut key={seed} x={x} y={y} w={w} h={h} color={c} at={at} seed={seed} rough={false} from={NO} />;
+export const RedGround = () => <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />;
 const DUR = sec(7.0);
 
 /* ---------------- the seven clips ---------------- */
