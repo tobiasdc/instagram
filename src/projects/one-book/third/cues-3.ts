@@ -49,7 +49,7 @@ add(th.from + wf(th, "Morioka"), "place", -2); add(th.from + wf(th, "Shoten"), "
 
 // POSITIONING: for everyone, flattened into inventory, for no one
 const p = (k: string, n = 0, off = 0) => at("positioning", k, n, off);
-add(p("real"), "place", -2);
+add(p("That", 0, 2), "place", -4); add(p("real"), "place", -2);
 add(p("brands"), "rustle", -2); add(p("try"), "rustle", -3); add(p("be"), "rustle", -3);
 add(p("everyone"), "place", -2); add(p("everyone", 0, 4), "set", -4);
 add(p("flattened", 0, -4), "slide", -2); add(p("flattened"), "set", -1); add(p("flattened", 0, 3), "place", -3);

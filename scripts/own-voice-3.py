@@ -33,12 +33,13 @@ V_CLIP = 222              # Virgil's own line (frames), silent in the voice trac
 # The edit. A part = (memo start, memo end, curated text, pause before in seconds, options).
 # options: "mode" both|head|tail|none (which ends are trimmed to the first/last frame above -34 dBFS), "cam" (this part is on camera:
 # its video is cut from the same moment of the phone video), "snap" (move the start to the quietest 10 ms within 80 ms: a cut between
-# two words with no pause).
+# two words with no pause), "even" (ignore the recogniser's word times for this part and spread the words over the part by length:
+# for a phrase that Whisper smeared across a pause, so its word times sit up to 0.5 s off the real speech).
 # Chosen from the two full run-throughs of the memo (islands 0-1020 s and 1031-1321 s): the clean read of each line with the widest
 # pitch movement and the least hesitation; the second run-through is his latest and gives most of the lines.
 # ---------------------------------------------------------------------------------------------------------------------
-def P(a, b, text, gap=0.0, mode="both", cam=False, snap=False):
-    return dict(a=a, b=b, text=text, gap=gap, mode=mode, cam=cam, snap=snap)
+def P(a, b, text, gap=0.0, mode="both", cam=False, snap=False, even=False):
+    return dict(a=a, b=b, text=text, gap=gap, mode=mode, cam=cam, snap=snap, even=even)
 
 EDL = [
     dict(id="hook", tail=0.22, parts=[
@@ -54,7 +55,10 @@ EDL = [
         P(266.70, 272.82, "So think about it, if I'm going to Tokyo, I'm not going out of my way for a normal bookstore.", 0, cam=True),
         P(273.14, 274.81, "I would go to Morioka Shoten.", 0.28)]),
     dict(id="positioning", parts=[
-        P(1174.18, 1177.39, "That is what real positioning does.", 0),
+        # one sentence with a 0.8 s hesitation and an inhale in the middle ("That is what ... real positioning does."): cut in two, 0.34 s
+        # between them. Whisper put "That" 1.1 s late, so the word times come from the energy (D-259).
+        P(1174.18, 1175.06, "That is what", 0, even=True),
+        P(1175.84, 1177.39, "real positioning does.", 0.34, even=True),
         P(1195.90, 1198.33, "Most brands try to be for everyone.", 0.40, "head"),
         P(1200.10, 1204.92, "But by doing it, you've flattened everything into inventory.", 0.35, "both"),
         P(1205.64, 1207.99, "You become for no one.", 0.40)]),
@@ -64,7 +68,9 @@ EDL = [
     dict(id="virgil", clip=True, tail=0.3, parts=[
         P(464.98, 466.49, "This guy said this.", 0, cam=True)]),
     dict(id="marketing", parts=[
-        P(1289.50, 1293.05, "Most founders try to treat positioning as marketing.", 0, "both", snap=True),
+        # a 0.6 s hesitation with an inhale between "to" and "treat": cut in two, 0.12 s between them (D-259)
+        P(1289.50, 1290.70, "Most founders try to", 0, "both", snap=True, even=True),
+        P(1291.36, 1293.05, "treat positioning as marketing.", 0.12, "both"),
         P(1293.40, 1297.78, "They try to sound different, they have a different slogan, new text on the website.", 0.30, "both")]),
     dict(id="question", parts=[
         P(1298.73, 1299.64, "But actually,", 0, cam=True),
@@ -184,7 +190,7 @@ def main():
             seg = x[int(a * SR):int(b * SR)].copy()
             seg = ov.apply_match(seg, gains)
             seg *= 10 ** (np.clip(TARGET_RMS - ov.speech_rms_db(seg), -6, 6) / 20)
-            ws = [w for w in words_all if a - 0.3 <= w["s"] <= b + 0.1]
+            ws = [] if p["even"] else [w for w in words_all if a - 0.3 <= w["s"] <= b + 0.1]
             for w, off in zip(p["text"].split(), ov.word_times(p["text"], a, b, ws)):
                 words.append(dict(w=w, f=int(round((t + off) * FPS))))
             pieces.append((int(round(t * SR)), fade(seg)))

@@ -137,13 +137,14 @@ const Think: React.FC<{ b: T3Beat }> = ({ b }) => {
 
 const Positioning: React.FC<{ b: T3Beat }> = ({ b }) => {
   const P = PAL.C;
-  const real = wf(b, "real"), brands = wf(b, "brands"), every = wf(b, "everyone"), flat = wf(b, "flattened"), inv = wf(b, "inventory"), you = wf(b, "You", 1), no = wf(b, "no");
+  const that = wf(b, "That"), real = wf(b, "real"), brands = wf(b, "brands"), every = wf(b, "everyone"), flat = wf(b, "flattened"), inv = wf(b, "inventory"), you = wf(b, "You", 1), no = wf(b, "no");
   const heads = [P.cream, P.tan, P.gold, P.cream], bodies = [P.tan, P.cream, P.cream, P.gold];
   const grid = Array.from({ length: 12 }).map((_, i) => ({ x: 180 + (i % 4) * 215, y: 560 + Math.floor(i / 4) * 190, i }));
   return (
     <Push dur={b.dur} amt={0.03}>
       <Ground color={P.ground} grid={{ color: P.grid, cell: 90 }} />
       <Show to={you - 4}>
+        <Show to={brands}><Dot x={540} y={860} r={64} color={P.tan} at={that + 2} seed={48} /></Show>
         <Tag x={SX} y={236} bg={P.cream} ink={P.ink} size={64} at={real} seed={41}>real positioning</Tag>
         {grid.map(({ x, y, i }) => (
           <Person key={i} x={x} y={y} s={1.25} head={heads[i % 4]} body={bodies[(i + 1) % 4]} at={brands + Math.floor(i * (every - brands) / 12)} seed={50 + i * 2} />
