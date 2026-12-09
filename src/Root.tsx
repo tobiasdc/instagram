@@ -15,6 +15,7 @@ import { OneBookQuestionComp } from "./projects/one-book/question/Question";
 import { OneBookThirdComp } from "./projects/one-book/third/Third";
 import { OneBookPiecesComp } from "./projects/one-book/pieces/Scenes";
 import { OneBookExtrasComp } from "./projects/one-book/pieces/Extras";
+import { OneBookRedPhotosComp } from "./projects/one-book/pieces/RedPhotos";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -36,6 +37,7 @@ export const RemotionRoot: React.FC = () => {
       <OneBookThirdComp />
       <OneBookPiecesComp />
       <OneBookExtrasComp />
+      <OneBookRedPhotosComp />
     </>
   );
 };

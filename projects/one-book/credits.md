@@ -20,3 +20,7 @@ Facts: taken as given per Tobias, 2026-12-08. Jam study: Iyengar & Lepper, publi
 - "View of Ginza from Sukiyabashi, Tokyo", postcard. loc.gov/item/2025713298. File: `ginza-night-halftone.png`. Check the rights statement on the item page before publishing; the postcard's date is not confirmed.
 - "Thurbers' fruit preserves and jellies", trade card, 19th century. loc.gov/item/93506660. File: `jars-halftone.png`
 
+## Derived photo files for the red clips (D-268)
+
+- `public/one-book/pieces/photos/building-clean.jpg`, `visitor-clean.jpg`: crops of the supplied Morioka Shoten photos (credit and rights as O-009).
+- `public/one-book/pieces/photos/ginza1900.jpg`, `ginza-night.jpg`: greyscale reconstructions of the two Library of Congress photographs above, made from their halftones by `scripts/film-photos.py`. Same credit lines as above.
