@@ -524,6 +524,31 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: A scan of the rendered video for stretches where the picture area (above the subtitles) is nearly empty for 0.8 s or more found two more beats that open on bare ground while the sentence is already being said: "chose" (1 s before "chose" lands) and "tenk" (1 s before "10,000" lands, and 0.8 s at the turn to "And nobody is going to fly"). Fixed with paper slips on the word being said, no new picture: "Morioka Shoten" on "Morioka" (stays above the book), "you" on "you" (swapped for the big "10,000" when it lands), and "nobody" on the second "nobody" (swapped for the small "10,000" before "different"). Sound cues on each. 110 cues now (replaces D-259's 107); mix figures unchanged: 1987 frames = 82.8 s, -14.0 LUFS, 2.6 LU, -1.5 dBTP. The positioning beat keeps its single dot (D-259) as the only picture for its first 1.3 s: kept on purpose, it is the held breath before "real positioning".
 - **Status**: active
 
+### D-261 · Pieces for his Premiere cut
+- **Date**: 2026-12-09 · **Decided by**: Tobias (asked for it), Claude (approach)
+- **Decision**: Tobias edits the final in Premiere from here (`One-Book-Reel-Cut.mp4`, 73.3 s, 23.976 fps, his colour grade and audio). The motion design is delivered as separate clips: 1080x1920, 23.976 fps (the compositions run at 24000/1001, so no retime), no sound, no subtitles, everything on the centre axis. Timing comes from his cut: faster-whisper on its audio, aligned word by word to the third version's words (180 of 204 matched, the rest interpolated; his added lines "in many copies" and "I mean, look at it" are appended to the beat before them). Each clip starts 0.10 s before the first word of its line and ends 0.45 s after the last (`scripts/cut-timing.py` writes `pieces/timing-cut.ts`; `scripts/pieces-table.py` writes the timecode table). His on-camera lines (the hook, "This guy said this.") get no clip. The "one" clip runs 2.2 s past the end of his cut (3 s minimum so the book can land): trim it. Compositions are `OBP-*` (`pieces/Scenes.tsx`, `pieces/Extras.tsx`, helpers in `pieces/kit2.tsx`).
+- **Status**: active
+
+### D-262 · Text became picture
+- **Date**: 2026-12-09 · **Decided by**: Tobias (asked for text that enhances), Claude (devices)
+- **Decision**: Where the third version wrote out what he says and crossed it out, each clip now uses a device: absence (a shelf, a wall of covers and a stack of notebooks leave, a dashed ghost stays), morioka (room measured with dimension lines, a pin on Tokyo, a week strip, then the same book many times), think (a plane flies past ordinary shops to one pin, then crop marks around the shop front), positioning (one exact dot, the same person everywhere, a slab presses them into stock, an empty outline), chose (twelve books, one kept and grown with a sticker; the shop front turns into a pin everyone routes to), marketing (the dot is not the megaphone: waves, banner, web page), question (a question mark whose dot becomes a person), tenk (a counter that runs to 10,000 and drains, a plane that turns back), one (a giant 1). The type that remains is Söhne Kräftig only, used as a number or sticker ("1929", the counter, ART, TRASH).
+- **Status**: active
+
+### D-263 · The room, redone
+- **Date**: 2026-12-09 · **Decided by**: Tobias (asked: less busy, an experience, the room with things on the wall and prints, the background may change), Claude (design)
+- **Decision**: The room clip is now one room in elevation inside a black frame: wall, floor, a plinth, the book. On "rebuilds" the wall, the sheet behind it and the book flip five times 9 frames apart (stop-motion), then three settled weeks: ceramics (two shelves, nine pieces, calm), prints (five halftone prints on the wall), the author (table, author, two visitors). The ground sheet changes colour with every wall. It replaces the plan view of the collage's Room beat for the Premiere pieces; the collage itself is unchanged.
+- **Status**: active
+
+### D-264 · Virgil clip: one big frame, his audio only
+- **Date**: 2026-12-09 · **Decided by**: Tobias (asked), Claude (details)
+- **Decision**: A 4:5 crop of the 640x360 source (288x360 px from x=150, around him; the "33" counter and the XQ mark fall outside the crop), upscaled to 840x1050 (lanczos, light unsharp), centered in a cream border on the red grid, 10.05 s (source 6.70 s to 16.75 s). Sound: his voice only, no music (high-pass 70 Hz, light denoise, -16 LUFS, -1.5 dBTP). The same words sit 37.04 s later in his cut (cross-correlation of the two audio tracks, peak 0.78), so the clip placed at 00:00:43:17 lines up with the Virgil audio already in his cut. ART, TRASH and the two tags are kept from the third version, now on Whisper word times of the source (gallery 10.28 s, art 12.16 s, garage 14.40 s, trash 15.94 s). The crop hides the watermark; where the clip comes from and whether it may be used is still O-011.
+- **Status**: active
+
+### D-265 · Start plates and photo clips
+- **Date**: 2026-12-09 · **Decided by**: Tobias (asked), Claude (design)
+- **Decision**: Three start plates (blue, olive, green; 8 s) for laying himself over: the shop front in a big frame, around it more frames (photo frames that swap their print every 2.5 s, empty dashed ones), crop and registration marks, measuring lines, tape, a barcode, plus signs. Seven photo clips (7 s): shop front with three details pulled out, a cluster (lamp, round window, desk), the building rising with its floors ticked off and a 1929 sticker, the interior with an empty dashed frame where a portrait of Morioka would go, night, a pinned wall of all nine store photos, Ginza (1900 photograph, 1946 map). All from the existing halftones. There is no photo of Morioka himself or of his books in the project, and none in the essay folder in Dropbox, so none was made up (O-030). Three store photos are tiny (316 to 332 px wide); they are used small.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -557,3 +582,5 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-027 · Ending and loop.** The reel ends on the "One." card and does not loop back to the hook (D-253). Keep, or end on "They only fly for one." (memo 979.62 to 981.1), or add a loop back to frame 0?
 - **O-028 · Length and the two spots left out.** 82.8 s (D-259, was 83.8 s in D-257). Should "In many copies" or "I mean, look at it. I want to go there." come back (about 4 s together), or cut harder toward 75 s (O-014, O-023)?
 - **O-029 · Listen to the two joins.** "That is what | real positioning does." (0.34 s between) and "try to | treat positioning" (0.12 s between) are cuts inside a sentence, set at the pause where he took a breath (D-259). Claude can see the level at the join, not hear it. If either sounds chopped, say which and the pause is lengthened or the original hesitation put back.
+- **O-030 · Morioka himself and his books.** Tobias asked for photos of Morioka and of his books. There are none (see O-010). Send them, with credit (O-009), and the photo clips get two more; until then the interior clip holds an empty dashed frame for the portrait.
+- **O-031 · Listen to the Virgil clip.** The clip's sound is levelled from a low-bitrate source (raw level -33.8 LUFS, lifted about 18 dB, lightly denoised). Claude can measure it, not hear it: say if the hiss or the lift is audible in your mix.
