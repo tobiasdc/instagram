@@ -58,7 +58,7 @@ add(p("You", 1), "slide", -3); add(p("no"), "place", -2); add(p("one", 0, 2), "s
 
 // CHOSE: one thing, exceptional, a store, a destination
 const c = (k: string, n = 0, off = 0) => at("chose", k, n, off);
-add(c("chose"), "slide", -2); add(c("chose", 0, 3), "set", -4); add(c("thing"), "place", -2);
+add(c("Morioka"), "place", -3); add(c("chose"), "slide", -2); add(c("chose", 0, 3), "set", -4); add(c("thing"), "place", -2);
 add(c("exceptional"), "place", -2);
 add(c("store"), "place", -3); add(c("store", 0, 6), "draw", -3);
 add(c("destination", 0, -2), "slide", -2); add(c("destination"), "set", -2); add(c("destination", 0, 3), "chime", 0, 2);
@@ -78,7 +78,7 @@ add(k("new"), "slide", -2); add(k("new", 0, 4), "set", -4); add(k("website", 0, 
 
 // TEN THOUSAND: nobody remembers, nobody flies
 const t = (key: string, n = 0, off = 0) => at("tenk", key, n, off);
-add(t("10,000"), "place", -2);
+add(t("you"), "place", -3); add(t("10,000"), "place", -2); add(t("nobody", 1), "place", -3);
 add(t("things"), "rustle", -2); add(t("things", 0, 4), "rustle", -3); add(t("things", 0, 8), "rustle", -3); add(t("things", 0, 12), "rustle", -4);
 add(t("remember"), "set", -3); add(t("remember", 0, 2), "place", -3);
 add(t("fly"), "draw", -2); add(t("world"), "place", -3);

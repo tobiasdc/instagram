@@ -170,10 +170,11 @@ const Positioning: React.FC<{ b: T3Beat }> = ({ b }) => {
 
 const Chose: React.FC<{ b: T3Beat }> = ({ b }) => {
   const P = PAL.D;
-  const chose = wf(b, "chose"), thing = wf(b, "thing"), exc = wf(b, "exceptional"), store = wf(b, "store"), dest = wf(b, "destination");
+  const mor = wf(b, "Morioka"), chose = wf(b, "chose"), thing = wf(b, "thing"), exc = wf(b, "exceptional"), store = wf(b, "store"), dest = wf(b, "destination");
   return (
     <Push dur={b.dur} amt={0.03}>
       <Ground color={P.ground} />
+      <Tag x={SX} y={110} bg={P.cream} ink={P.ink} size={64} at={mor} seed={68} rotate={-0.8}>Morioka Shoten</Tag>
       <Book x={SX} y={260} w={330} h={460} rotate={-3} at={chose} seed={61} />
       <T x={450} y={290} size={190} color={P.cream} at={chose + 4} seed={62}>One</T>
       <T x={450} y={480} size={190} color={P.cream} at={thing} seed={63}>thing.</T>
@@ -253,12 +254,13 @@ const Question: React.FC<{ b: T3Beat }> = ({ b }) => <CamSeq b={b} zoom={0.04} s
 
 const TenK: React.FC<{ b: T3Beat }> = ({ b }) => {
   const P = PAL.B;
-  const ten = wf(b, "10,000"), things = wf(b, "things"), rem = wf(b, "remember"), fly = wf(b, "fly"), world = wf(b, "world"), diff = wf(b, "different"), and = wf(b, "And");
+  const you = wf(b, "you"), nobody = wf(b, "nobody", 1), ten = wf(b, "10,000"), things = wf(b, "things"), rem = wf(b, "remember"), fly = wf(b, "fly"), world = wf(b, "world"), diff = wf(b, "different"), and = wf(b, "And");
   const cols = [P.mustard, P.orange, P.cream, P.leaf];
   return (
     <Push dur={b.dur} amt={0.03}>
       <Ground color={P.ground} />
       <Show to={and - 2}>
+        <Show to={ten}><Tag x={SX} y={236} bg={P.cream} ink={P.ink} size={96} at={you} seed={89} rotate={-1}>you</Tag></Show>
         <T x={SX} y={236} size={230} color={P.cream} at={ten} seed={81}>10,000</T>
         {Array.from({ length: 60 }).map((_, i) => (
           <Cut key={i} x={SX + (i % 10) * 88} y={560 + Math.floor(i / 10) * 92} w={70} h={70} color={cols[(i * 7) % 4]} at={things + Math.floor(i / 10) * 2 + (i % 10) / 3} seed={90 + i} rotate={((i * 5) % 7 - 3) * 0.6} />
@@ -269,6 +271,7 @@ const TenK: React.FC<{ b: T3Beat }> = ({ b }) => {
         </Show>
       </Show>
       <Show from={and - 2}>
+        <Show to={diff - 20}><Tag x={SX} y={236} bg={P.cream} ink={P.ink} size={80} at={nobody} seed={79} rotate={-1}>nobody</Tag></Show>
         <T x={SX} y={236} size={150} color={P.cream} at={diff - 20} seed={84}>10,000</T>
         <Line d="M 120 1150 C 260 980, 420 860, 560 700 S 800 480, 880 420" color={P.mustard} width={12} at={fly} dur={16} seed={85} dots={[[120, 1150], [880, 420]]} dotR={18} />
         <Tag x={430} y={1010} bg={P.cream} ink={P.ink} size={54} at={world} seed={86} rotate={1.5}>across the world</Tag>
