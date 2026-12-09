@@ -484,6 +484,36 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **Decision**: Same recipe as the Collage (serene pad bed, soft paper sounds on the frame their picture lands, voice about 22 dB over the bed, -14 LUFS, -1.5 dBTP). 154 cues in `cues-q.ts`, computed from the same word times as the scenes. `scripts/collage-audio.py` now takes a plan without a clip and with its own `out` path, so the second mix is `public/one-book/question/mix-q.mp3`: -14.0 LUFS, 1.7 LU range, -1.5 dBTP.
 - **Status**: active
 
+### D-253 · Third version from the new recording
+- **Date**: 2026-12-09 · **Decided by**: Claude (Tobias asked for a new version from the new audio and video, "choose the most engaging parts")
+- **Decision**: New composition `OneBookThird` (`src/projects/one-book/third/`), 1080x1920, 24 fps, 2011 frames = 83.8 s. Source: the voice memo `Damasstraat_65_2.m4a` and the video `IMG_7413.MOV` (recorded separately). The words are what he says in the recording, cut down to the most engaging parts: hook, absence, Morioka, the room, "so think about it", real positioning, one thing, Virgil, marketing, the real question, 10,000 things, "You do for one." The reel ends on the red "One." card; there is no loop back to frame 0 in this version (O-027). Script: `scripts/own-voice-3.py` (`python3 -I scripts/own-voice-3.py <memo> <video> <workdir> <selection json> <ltas json>`), which also writes `src/projects/one-book/third/timing-3.ts`.
+- **Status**: active
+
+### D-254 · Take selection by measurement
+- **Date**: 2026-12-09 · **Decided by**: Claude
+- **Decision**: The memo holds two full run-throughs and loose retakes. The second run-through is the base, because it is the most recent and the cleanest read; a line from another pass is used only where a take there measured better. Claude cannot hear, so each candidate was scored on what can be measured: pitch movement (F0 spread), level, length and placement of gaps, voicing, and whether the island starts or ends inside a word. Whisper (medium.en, word level on the chosen spans only) gave the words; its timestamps are about 0.2 s early at the head of an island, so the cut edges are found from the audio energy, not from the transcript. "You do for one." measured flat in pitch but loud; the alternative "They only fly for one." (memo 979.62 to 981.1, last word soft) was left out.
+- **Status**: active
+
+### D-255 · Voice chain of the third version
+- **Date**: 2026-12-09 · **Decided by**: Claude (follows D-243; Tobias asked to remove breaths in the way and to sound like a better microphone)
+- **Decision**: iPhone 12 memo, in this order per cut: high-pass 75 Hz, rnnoise (`cb.rnnn`, mix 0.6); breath removal on a 10 ms level track (frames below -34 dBFS with nothing above -30 dBFS within 50 ms get -18 dB, 20 ms ramps), plus trimming each cut to its first and last frame above -34 dBFS, so inhales before a sentence and exhales after it are gone while the breath inside a sentence is only softened; matching EQ toward the median spectrum of the nine reference reels (limit plus or minus 3.5 dB, no boost below 125 Hz, so the room does not turn into mud); level to -23 dBFS speech RMS (plus or minus 6 dB per cut); pauses rebuilt by hand (0.28 to 0.55 s) instead of kept from the memo; 2:1 compressor and limiter on the assembled track. Measured result: breath-to-speech ratio about 11 dB better on average. It is a clean-up and a tonal match, not a microphone swap: the room and the phone capsule are still there.
+- **Status**: active
+
+### D-256 · Camera shots on the real voice
+- **Date**: 2026-12-09 · **Decided by**: Claude (follows D-245; the film-yourself option of O-020)
+- **Decision**: The memo and the video were recorded together: memo time = video time + 5.515 s (checked at every shot, within 5 ms). Five lines stay on camera, each cut per part from the video so that lips and the memo's voice are the same frame: the hook, "So think about it...", "This guy said this.", "But actually, the real question to answer is for who are you?" and "You do for one." The shots are 24 fps h264, tone-mapped from the phone's HLG to SDR (`zscale` + `tonemap=hable`), which makes the colours a little warmer than the phone's own preview. Each shot sits in a cream paper border with a scissor-cut edge and a stepped push-in. Everything else is pictures.
+- **Status**: active
+
+### D-257 · What was cut, and the length
+- **Date**: 2026-12-09 · **Decided by**: Claude
+- **Decision**: Dropped, because they are the loose or repeated spots: "In many copies", "I mean, look at it. I want to go there." (an ad lib, memo 1165 to 1170), "to have something for everyone", and the lesson lead-in "I think the lesson here is that". The Virgil clip is back, as in the first version (his four lines are timed on the clip, 222 frames). 83.8 s is longer than v2 (74 s) and shorter than the first collage (101 s); the words are what the recording says, the pauses are 0.28 to 0.55 s. Open: O-026.
+- **Status**: active
+
+### D-258 · Pictures and sound of the third version
+- **Date**: 2026-12-09 · **Decided by**: Claude (follows D-234, D-251, D-252)
+- **Decision**: Pictures are the collage kit's: "No." with struck-out shelves, the room that rebuilds itself, the map with a route to the shop, twelve people in a crowd that turns into "inventory", "for no one.", the book and "One thing.", the Virgil clip, 10,000 with a crossed-out route. Subtitles are cut-paper slips set low, one clause at a time. Sound as before: serene pad bed, soft paper sounds on the frame their picture lands (about 106 cues in `cues-3.ts`, none on camera shots), voice about 22 dB over the bed. `public/one-book/third/mix-3.mp3`: -14.0 LUFS, 3.0 LU range, -1.5 dBTP, 83.8 s. Frame 0 is the hook camera shot; the last frame is the red "One." card.
+- **Status**: active
+
 ---
 
 ## Open items (need Tobias)
@@ -512,3 +542,7 @@ Style detail lives in `style/` (the "how"). This file is the "what and why", wit
 - **O-022 · Listen to the second voice.** Claude cannot hear it. Things to listen for: "Choice has a ceiling." (the recogniser hears "Joyce"), "First, the markets." (plural, as said), "Six jams got 30%." (it heard "called 30"), and the last words "around it." (the pitch tracker says it lifts a little). If one of them sounds off, say which and it is re-picked, or re-record it (the second memo's take list is in `scripts/own-voice-q.py`).
 - **O-023 · Length.** 74.3 s against the 55 s of the template: the words fit the budget, the pace does not (Proof is 38 s instead of 27, Mechanic 15 s instead of 13). To get closer to 55 s: drop "More shelves. More titles and more stuff at checkout." (3 s), drop "Psychologists still debate the numbers." (2 s), or tighten every pause by a third (about 4 s). Which?
 - **O-024 · Virgil in the second version.** The clip is out (D-251). Want it back as the proof for "the same object feels different", or is the candle in two rooms enough?
+- **O-025 · Listen to the third voice.** Claude measured it (-23 LUFS speech, -14 LUFS master, breaths about 11 dB lower) but cannot hear it. Things to listen for: any breath that still sticks out before a cut, a voice that is too clean or thin after the noise reduction, "You do for one." (flat in pitch, loud) and the start of "But actually,". Say which and the cut or chain is changed (`scripts/own-voice-3.py`).
+- **O-026 · Subtitle words I could not confirm.** "doing it" or "doing that" in "by doing it, you've flattened everything into inventory", "You become for no one", "You do for one." (or "You do it for one."), and "for who are you?" (kept as you said it). Tell me the real words and the subtitles are fixed; if the sentence should be grammatical, say so, then the line is re-picked or re-recorded.
+- **O-027 · Ending and loop.** The reel ends on the "One." card and does not loop back to the hook (D-253). Keep, or end on "They only fly for one." (memo 979.62 to 981.1), or add a loop back to frame 0?
+- **O-028 · Length and the two spots left out.** 83.8 s (D-257). Should "In many copies" or "I mean, look at it. I want to go there." come back (about 4 s together), or cut harder toward 75 s (O-014, O-023)?
